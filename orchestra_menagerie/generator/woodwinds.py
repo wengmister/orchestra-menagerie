@@ -188,6 +188,10 @@ def ring(pt,axis,radius,n=24,angle=0):
     # Start at the same side of the stock in every plane so that strips never twist.
     x,y = pt
     u,v = axis
+    # A ring on the straight stock already lies in the YZ plane. Avoid
+    # rotating it twice, which leaves platform-dependent residuals at zero.
+    if angle and y == 0 and u == 1 and abs(v) < 1e-15:
+        angle = v = 0
     return [turned(angle,(x-v*radius*math.cos(a), y+u*radius*math.cos(a),radius*math.sin(a)))
             for a in (math.tau*i/n-math.radians(angle) for i in range(n))]
 
