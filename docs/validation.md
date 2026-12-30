@@ -17,6 +17,50 @@ To run the checks, follow the [test setup](../CONTRIBUTING.md#set-up). Most chec
 same inputs as the models. Independent measurements are needed to estimate how closely a
 particular instrument will match.
 
+## Touch and sound
+
+Can you tell how hard a player presses from the note alone? Once the valve reaches its stop,
+pressing harder changes the force on the fingertip while the note stays the same.
+
+After [setting up audio](audio.md#play-the-trumpet), run the [experiment](../benchmarks/valve_touch.py).
+Add `--miss` to either command to repeat the stroke 50 mm to one side.
+
+```sh
+python benchmarks/valve_touch.py trumpet --out build/touch
+python benchmarks/valve_touch.py tuba --out build/touch
+```
+
+A spring pushes a 10 g spherical probe down onto the first button. The instrument is fixed
+upright. Gravity acts on the piston. The probe compensates for its own weight. A
+[MuJoCo touch sensor](https://mujoco.readthedocs.io/en/stable/XMLreference.html#sensor-touch)
+sums normal contact forces on the probe. Only the measured piston positions change the sound.
+Breath pressure and free lip resonance stay fixed at 3700 Pa and 308 Hz for trumpet, 4100 Pa
+and 103 Hz for tuba.
+
+Each step lasts 600 ms including a 100 ms ramp. The CSV records the spring target relative to
+the unpressed button, touch and travel every millisecond. The WAV adds 240 ms for the end of the
+breath and decay. Each file has its own playback gain. The table shows mean force and travel
+and the strongest frequency in the last 250 ms of each step, rounded from runs with MuJoCo
+4.0.1 and 4.2.0.
+
+| Action | Trumpet force | Travel | Peak | Tuba force | Travel | Peak |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Clear of the button | 0 N | 0 mm | 350 Hz | 0 N | 0 mm | 117 Hz |
+| Touch lightly | 0.23 N | 0 mm | 350 Hz | 0.23 N | 0 mm | 117 Hz |
+| Press partway | 0.99 N | 7.88 mm | 332 Hz | 1.96 N | 12.84 mm | 111 Hz |
+| Reach the stop | 1.88 N | 16 mm | 320 Hz | 3.90 N | 25.8 mm | 107 Hz |
+| Press harder | 2.83 N | 16 mm | 320 Hz | 4.88 N | 25.8 mm | 107 Hz |
+| Release | 0 N | 0 mm | 350 Hz | 0 N | 0 mm | 117 Hz |
+
+With `--miss`, both instruments keep their open tone throughout. The [test](../tests/test_valve_touch.py)
+checks this control against the exported recordings. These results show what a controller can
+observe in simulation. The probe measures a single force and has no skin or pressure map.
+
+The sound model gradually lengthens the tube as the piston moves. In a real trumpet,
+[Widholm and Campidell, p. 55](https://www.widholm.at/wp-content/uploads/2021/01/1996_Ventile.pdf#page=4)
+found that the impulse response at half travel resembled a tube ending at the valve.
+Use the partial press to test sensitivity to travel. A real half-pressed valve can sound quite different.
+
 ## Valves and levers
 
 The trumpet's 16 mm travel comes from a measurement used to build the model. Getting the same

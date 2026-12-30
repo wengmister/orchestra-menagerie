@@ -45,7 +45,14 @@ model. Please include the make and model, how it was held and measured, and the 
 ## Versions
 
 We follow [Semantic Versioning](https://semver.org/) and tag releases as `vMAJOR.MINOR.PATCH`.
-During initial development, use a minor bump for changes that break a public Python API or a
-documented model interface such as joint names, site names, axes or units. Use a patch bump for
-compatible fixes. Record changes in the changelog and update the catalog version and citation
-together. For reproducible experiments, record the release tag, MuJoCo version and model variant.
+During initial development, use minor releases such as 0.2.0 for new capabilities, substantial
+validation studies or changes to the Python API, joint names, site names, axes or units.
+Use patch releases for compatible fixes. Update the changelog, catalog version, README citation
+and CITATION.cff together. Record the release tag, MuJoCo version and variant in each experiment.
+
+For 1.0.0 we want stable interfaces and independent checks for every instrument. For each
+playing action, define the range and acceptable error before testing. Compare motion, contact
+force and the resulting sound with measurements kept out of tuning. Include missed or
+incomplete actions. Report the inputs, reference, uncertainty, results and limits so someone
+else can repeat the comparison. A successful robot performance shows that the pieces work
+together. It cannot establish the accuracy of an individual mechanism.

@@ -1,5 +1,5 @@
 {
-  "version": "0.0.1",
+  "version": "0.1.0",
   "models": {
     "violin": {
       "family": "bowed", "scale_mm": 325, "body_mm": 356, "tailpiece_mm": 114,

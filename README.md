@@ -33,7 +33,7 @@ spec = om.get("trumpet").spec()    # Editable instrument for your scene
 
 - **Add a hand or bow.** [Compose a scene](docs/mechanics.md#compose-a-scene) and check the time step and contact settings.
 - **Generate sound.** [Try the trumpet example](docs/audio.md) or stream contacts from your simulation.
-- **Design a benchmark.** Check the [model assumptions and limits](docs/validation.md) before choosing force or timing targets.
+- **Measure touch.** [Press a valve](docs/validation.md#touch-and-sound) and compare force, travel and sound.
 
 ## Models
 
@@ -74,8 +74,16 @@ spec = om.get("trumpet").spec()    # Editable instrument for your scene
 
 ## Citation and license
 
-Use [CITATION.cff](CITATION.cff) to cite the project. Record the Menagerie and MuJoCo versions
-alongside your results.
+Cite the version you used and report your MuJoCo version. See [CITATION.cff](CITATION.cff).
+
+```bibtex
+@software{weng_orchestra_menagerie,
+  author  = {Weng, Zhengyang Kris},
+  title   = {{Orchestra Menagerie: Physically Playable Musical Instruments for Robotic Manipulation in MuJoCo}},
+  version = {0.1.0},
+  url     = {https://github.com/wengmister/orchestra-menagerie}
+}
+```
 
 Copyright 2026 Zhengyang Kris Weng. Released under the [Apache License 2.0](LICENSE).
 The layout follows [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie).
