@@ -17,9 +17,11 @@ to the instrument into audio, including the mistakes.
 [Get started](#get-started) · [Models](#models) · [Sound](docs/audio.md) · [Evidence](docs/evidence.md) ·
 [Contributing](CONTRIBUTING.md)
 
-[Orchestra Concert](https://github.com/wengmister/orchestra-concert) brings the oboe, French horn,
-cello and grand piano together in an interactive browser performance of Pachelbel’s Canon in D.
-Its players use scripted gestures. Robot hands and controllers can supply their own physical inputs.
+**[Play Canon in D in your browser](https://wengmister.github.io/orchestra-concert/)** · [Concert source](https://github.com/wengmister/orchestra-concert)
+
+Join the oboe, French horn, cello and grand piano in Pachelbel’s Canon in D. Press a piano or oboe key,
+move a horn lever, or change the cello’s bow weight to hear how the instruments respond.
+The demo uses scripted gestures. Robot hands and controllers can supply their own physical inputs.
 
 ## Get started
 
