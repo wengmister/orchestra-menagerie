@@ -1,10 +1,11 @@
-# Orchestra Menagerie
+# [![Orchestra Menagerie](docs/banner.svg)](https://wengmister.github.io/orchestra-concert/ "Try the demo in your browser")
 
 **28 instruments and four bows for [MuJoCo](https://mujoco.org).** Build a scene for a robot hand,
 press a valve or pluck a string, and hear how the instrument responds. The models have no motors.
 Your controller supplies the motion and forces.
 
-**[Play Canon in D in your browser](https://wengmister.github.io/orchestra-concert/)** · [Concert source](https://github.com/wengmister/orchestra-concert)
+Play along with **[Pachelbel’s *Canon in D*](https://wengmister.github.io/orchestra-concert/)** in your browser.
+Press a piano key or adjust the cello’s bow pressure as the quartet plays. [Concert source](https://github.com/wengmister/orchestra-concert)
 
 [Models](#models) · [Simulation](docs/mechanics.md) · [Sound](docs/audio.md) · [Performance](docs/performance.md) · [Validation](docs/validation.md) · [Contributing](CONTRIBUTING.md)
 
@@ -39,6 +40,8 @@ spec = om.get("trumpet").spec()    # Editable instrument for your scene
 
 ### Bowed strings
 
+References · [Instrument dimensions](docs/modeling/bowed_strings.md#setup) · [Bows](docs/modeling/bowed_strings.md#bows) · [String measurements](docs/modeling/bowed_strings.md#string-measurements)
+
 | | | | |
 | :---: | :---: | :---: | :---: |
 | <a href="models/violin"><img src="models/violin/violin.png" width="200" alt="Violin"></a><br>[Violin](models/violin) | <a href="models/viola"><img src="models/viola/viola.png" width="200" alt="Viola"></a><br>[Viola](models/viola) | <a href="models/cello"><img src="models/cello/cello.png" width="200" alt="Cello"></a><br>[Cello](models/cello) | <a href="models/double_bass"><img src="models/double_bass/double_bass.png" width="200" alt="Double bass"></a><br>[Double bass](models/double_bass) |
@@ -46,12 +49,16 @@ spec = om.get("trumpet").spec()    # Editable instrument for your scene
 
 ### Brass
 
+References · [Trumpet and tuba](docs/modeling/piston_valves.md) · [French horn](docs/modeling/rotary_valves.md) · [Trombones](docs/modeling/trombones.md)
+
 | | | | |
 | :---: | :---: | :---: | :---: |
 | <a href="models/trumpet"><img src="models/trumpet/trumpet.png" width="200" alt="Trumpet"></a><br>[Trumpet](models/trumpet) | <a href="models/french_horn"><img src="models/french_horn/french_horn.png" width="200" alt="French horn"></a><br>[French horn](models/french_horn) | <a href="models/trombone"><img src="models/trombone/trombone.png" width="200" alt="Tenor trombone"></a><br>[Tenor trombone](models/trombone) | <a href="models/bass_trombone"><img src="models/bass_trombone/bass_trombone.png" width="200" alt="Bass trombone"></a><br>[Bass trombone](models/bass_trombone) |
 | <a href="models/tuba"><img src="models/tuba/tuba.png" width="200" alt="Tuba"></a><br>[Tuba](models/tuba) |  |  |  |
 
 ### Woodwinds
+
+References · [Tube dimensions and mass](docs/modeling/woodwinds.md#tube-and-mass-inputs) · [Key mechanisms](docs/modeling/woodwinds.md#mechanical-inputs-and-transfer-rules)
 
 | | | | |
 | :---: | :---: | :---: | :---: |
@@ -61,11 +68,15 @@ spec = om.get("trumpet").spec()    # Editable instrument for your scene
 
 ### Harp and keyboards
 
+References · [Harp](docs/modeling/keyboards.md#harp) · [Piano and celesta](docs/modeling/keyboards.md#keyboard-dimensions-and-action)
+
 | | | | |
 | :---: | :---: | :---: | :---: |
 | <a href="models/harp"><img src="models/harp/harp.png" width="200" alt="Harp"></a><br>[Harp](models/harp) | <a href="models/piano"><img src="models/piano/piano.png" width="200" alt="Grand piano"></a><br>[Grand piano](models/piano) | <a href="models/celesta"><img src="models/celesta/celesta.png" width="200" alt="Celesta"></a><br>[Celesta](models/celesta) |  |
 
 ### Percussion
+
+References · [Drums](docs/modeling/percussion.md#drums) · [Cymbal](docs/modeling/percussion.md#suspended-cymbal) · [Glockenspiel](docs/modeling/percussion.md#glockenspiel)
 
 | | | | |
 | :---: | :---: | :---: | :---: |
@@ -86,5 +97,3 @@ Cite the version you used and report your MuJoCo version. See [CITATION.cff](CIT
 ```
 
 Copyright 2026 Zhengyang Kris Weng. Released under the [Apache License 2.0](LICENSE).
-The layout follows [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie).
-This project is independent of MuJoCo Menagerie and the instrument makers named in the documentation.

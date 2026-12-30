@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1280" height="380" viewBox="0 0 1280 380" role="img" aria-labelledby="title desc">
+  <title id="title">Orchestra Menagerie</title>
+  <desc id="desc">Try the interactive demo with a simulated French horn, cello, oboe and piano.</desc>
+  <defs>
+    <linearGradient id="night" x2="1" y2=".3">
+      <stop stop-color="#0b2029"/>
+      <stop offset="1" stop-color="#103d44"/>
+    </linearGradient>
+    <linearGradient id="staff">
+      <stop stop-color="#72d1bc" stop-opacity="0"/>
+      <stop offset=".4" stop-color="#72d1bc" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#72d1bc" stop-opacity=".2"/>
+    </linearGradient>
+    <path id="line" d="M340 355C612 422 590 5 844 29S1177 245 1320 18"/>
+    <g id="octave">
+      <path fill="#fff1ce" d="M0 0H238V179H0Z"/>
+      <path stroke="#16262c" stroke-width="3" d="M0 0V180M34 0V180M68 0V180M102 0V180M136 0V180M170 0V180M204 0V180M238 0V180"/>
+      <path stroke="#101e27" stroke-width="20" d="M31 0V110M71 0V110M131 0V110M170 0V110M209 0V110"/>
+    </g>
+    <path id="bout" d="M0 -152C56 -152 102 -122 98 -70Q98 -56 105 -45
+      C62 -51 55 35 96 48Q108 52 121 49C115 64 134 79 139 114
+      C150 184 90 227 0 227"/>
+    <g id="f-hole" fill="#281f25">
+      <path d="M66 -21C38 -10 73 66 45 75C84 74 47 -11 66 -21"/>
+      <circle cx="66" cy="-17" r="6"/>
+      <circle cx="45" cy="70" r="7"/>
+      <path d="M49 31L71 22L62 31Z"/>
+    </g>
+    <g id="valve">
+      <path stroke="#fff0ad" stroke-width="5" d="M-2 -4L-10 -54"/>
+      <rect x="-19" y="-59" width="19" height="10" rx="5" fill="#ffefd2"/>
+      <circle r="13" fill="#b56426"/>
+      <circle cy="-3" r="11" fill="#ffd16a"/>
+      <path stroke="#8a4b1e" stroke-width="4" stroke-linecap="round" d="M-3 -6L3 0"/>
+    </g>
+    <g id="pad" fill="#fff5d8">
+      <path stroke="#d7ecda" stroke-width="4" d="M-16 4L0 0L16 7"/>
+      <circle r="8"/>
+      <circle r="4" fill="#417376"/>
+      <circle cx="15" cy="7" r="4"/>
+    </g>
+    <path id="glint" d="M0 -20Q2 0 15 0Q2 1 0 20Q-2 1 -15 0Q-2 0 0 -20"/>
+  </defs>
+
+  <path fill="url(#night)" d="M0 0H1280V380H0Z"/>
+  <circle cx="1060" cy="230" r="343" fill="#195962"/>
+  <g fill="none" stroke="url(#staff)" stroke-width="1.6">
+    <use xlink:href="#line" y="-34"/>
+    <use xlink:href="#line" y="-17"/>
+    <use xlink:href="#line"/>
+    <use xlink:href="#line" y="17"/>
+    <use xlink:href="#line" y="34"/>
+  </g>
+
+  <g fill="#ffe89d">
+    <use xlink:href="#glint" transform="translate(552 97) scale(.9)"/>
+    <use xlink:href="#glint" transform="translate(823 32) scale(.65)"/>
+    <use xlink:href="#glint" transform="translate(698 353) scale(.6)"/>
+    <use xlink:href="#glint" transform="translate(1108 51)"/>
+  </g>
+
+  <!-- Piano -->
+  <g transform="translate(809 404) rotate(-30)">
+    <path fill="#101e27" d="M0 -35H600V350H0Z"/>
+    <path stroke="#e5794e" stroke-width="6" d="M0 -5H600"/>
+    <use xlink:href="#octave"/>
+    <use xlink:href="#octave" x="238"/>
+    <use xlink:href="#octave" x="476"/>
+  </g>
+
+  <!-- Oboe -->
+  <g transform="translate(1272 6) rotate(54)">
+    <path fill="#0b1c26" d="M-17 -150H17L24 247C24 280 31 300 44 334H-44C-31 300 -24 280 -24 247Z"/>
+    <path fill="#28626a" d="M-15 -150H-9L-11 262L-19 331H-35Q-19 288 -19 262Z"/>
+    <path stroke="#ffcc65" stroke-width="7" d="M-23 75H23M-26 257H26"/>
+    <path stroke="#94c9bd" stroke-width="3" d="M-15 -120V224M15 -120V224M-22 63H22M-24 244H24"/>
+    <use xlink:href="#pad" y="-17"/>
+    <use xlink:href="#pad" y="14"/>
+    <use xlink:href="#pad" y="45"/>
+    <use xlink:href="#pad" y="106"/>
+    <use xlink:href="#pad" y="139"/>
+    <use xlink:href="#pad" y="172"/>
+    <use xlink:href="#pad" y="205"/>
+  </g>
+
+  <!-- French horn -->
+  <g transform="translate(690 151) rotate(7)">
+    <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <circle r="106" stroke="#c57a27" stroke-width="18"/>
+      <path stroke="#ffbd43" stroke-width="16" d="M-105 15A106 106 0 1 1 -6 106"/>
+      <path stroke="#fff1aa" stroke-width="3.5" d="M-106 -22A108 108 0 0 1 46 -98"/>
+      <path stroke="#f19831" stroke-width="10" d="M-65 65C-106 26 -72 -59 -41 -72C-19 -82 18 -75 35 -61L132 -15"/>
+      <path stroke="#ffe6a5" stroke-width="12" d="M122 -20L136 -13"/>
+      <path stroke="#fff3d7" stroke-width="20" stroke-linecap="butt" d="M135 -14L141 -11"/>
+      <g transform="rotate(31)">
+        <path stroke="#cc7324" stroke-width="11" d="M-48 -38H38Q72 -38 72 -5V31Q72 52 54 52H33"/>
+        <path stroke="#f0a22a" stroke-width="12" d="M-50 -15V46A12 12 0 0 0 -26 46V-15M-15 -15V68A12 12 0 0 0 9 68V-15M20 -15V42A12 12 0 0 0 44 42V-15"/>
+        <path stroke="#ffdf84" stroke-width="4" d="M-52 -13V46A14 14 0 0 0 -38 60M-17 -13V68A14 14 0 0 0 -3 82M18 -13V42A14 14 0 0 0 32 56"/>
+        <path stroke="#ffcb5a" stroke-width="11" d="M-75 26V-4Q-75 -18 -61 -18H77"/>
+        <use xlink:href="#valve" x="-48" y="-18"/>
+        <use xlink:href="#valve" x="-16" y="-18"/>
+        <use xlink:href="#valve" x="16" y="-18"/>
+        <use xlink:href="#valve" x="48" y="-18"/>
+      </g>
+    </g>
+    <path fill="#f3a332" d="M-115 -5C-115 78 -142 137 -224 164L30 164C-53 136 -96 72 -97 -5Z"/>
+    <path fill="#ffce60" d="M-115 -5C-115 78 -142 137 -224 164H-97V-5Z"/>
+    <path fill="#fff1a0" d="M-110 14Q-122 122 -193 160H-161Q-106 109 -110 14"/>
+    <ellipse cx="-97" cy="164" rx="126" ry="33" fill="#954321" stroke="#ffd566" stroke-width="6"/>
+    <ellipse cx="-97" cy="156" rx="79" ry="19" fill="#682c23"/>
+  </g>
+
+  <!-- Cello -->
+  <g transform="translate(932 235) rotate(24)">
+    <use xlink:href="#bout" x="13" y="7" transform="scale(-1 1)" fill="#7a3025"/>
+    <use xlink:href="#bout" fill="#ce442e"/>
+    <use xlink:href="#bout" transform="scale(-1 1)" fill="#f36e43"/>
+    <g fill="none" stroke="#ffaf66" stroke-width="2">
+      <use xlink:href="#bout" transform="scale(-.956 .962)"/>
+      <use xlink:href="#bout" transform="scale(.956 .962)"/>
+    </g>
+    <use xlink:href="#f-hole" transform="translate(0 7) scale(.84)"/>
+    <use xlink:href="#f-hole" transform="translate(0 7) scale(-.84 .84)"/>
+    <path fill="#4a2726" d="M-32 -32L-15 -350H15L32 -32Z"/>
+    <path fill="#141e27" d="M-31 -37L-14 -350H14L31 -37Q0 -43 -31 -37"/>
+    <path fill="#ffc77a" d="M-39 36L-35 23Q0 15 35 23L39 36Q0 30 -39 36"/>
+    <path fill="#121f27" d="M-30 107Q0 99 30 107Q14 173 16 220H-16Q-14 173 -30 107"/>
+    <path fill="none" stroke="#ffe5aa" stroke-width="1.7" d="M-9 -350L-20 24L-17 113M-3 -350L-7 24L-6 110M3 -350L7 24L6 110M9 -350L20 24L17 113"/>
+  </g>
+
+  <!-- Title and concert link -->
+  <g font-family="Georgia, 'Times New Roman', serif" font-size="101" letter-spacing="-4" fill="#fff4da">
+    <text x="62" y="118" textLength="410" lengthAdjust="spacingAndGlyphs">Orchestra</text>
+    <text x="60" y="215" textLength="456" lengthAdjust="spacingAndGlyphs" font-style="italic">Menagerie</text>
+  </g>
+  <g transform="translate(69 266)">
+    <rect width="287" height="67" rx="33.5" fill="#ffcb65"/>
+    <path fill="#10272e" d="M31 20Q31 17 34 19L55 32Q57 33.5 55 35L34 48Q31 50 31 47Z"/>
+    <text x="69" y="44" textLength="185" lengthAdjust="spacingAndGlyphs"
+          font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="bold" fill="#10272e">Try the demo</text>
+  </g>
+</svg>
