@@ -1,0 +1,2711 @@
+<mujoco model="cello">
+  <compiler angle="radian" />
+  <option timestep="6.25e-06" integrator="Euler" cone="elliptic" impratio="10" ccd_tolerance="1e-10" ccd_iterations="150" />
+  <worldbody>
+    <body name="cello">
+      <freejoint name="root" />
+      <site name="origin" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <inertial pos="0.5580582524 0 -0.1269801214" mass="3.2" diaginertia="0.03077165067 0.1843424667 0.212073984" />
+      <site name="string0_nut" pos="0 -0.011 -0.0009836087596" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <site name="string0_bridge" pos="0.6898771495 -0.0235 -0.004626225503" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <body name="string0_0" pos="0 -0.011 -0.0009836087596">
+        <inertial pos="0 0 0" mass="0.0003657" diaginertia="7.5831552e-11 7.5831552e-11 7.5831552e-11" />
+      </body>
+      <body name="string0_1" pos="0.03449385747 -0.011625 -0.001165739597">
+        <inertial pos="0 0 0" mass="0.0004547051901" diaginertia="9.428766823e-11 9.428766823e-11 9.428766823e-11" />
+        <joint name="string0_1_down" type="slide" axis="-0.00527828833 9.563819323e-05 -0.9999860652" />
+        <joint name="string0_1_side" type="slide" axis="0.01811619448 0.9998358883 0" />
+      </body>
+      <body name="string0_2" pos="0.04288907854 -0.01177711442 -0.00121006716">
+        <inertial pos="0 0 0" mass="0.0001979155818" diaginertia="4.103977504e-11 4.103977504e-11 4.103977504e-11" />
+        <joint name="string0_2_down" type="slide" axis="-0.00527828833 9.563819323e-05 -0.9999860652" />
+        <joint name="string0_2_side" type="slide" axis="0.01811619448 0.9998358883 0" />
+      </body>
+      <body name="string0_3" pos="0.05316181446 -0.01196324785 -0.001264308179">
+        <inertial pos="0 0 0" mass="0.0002412600839" diaginertia="5.002769099e-11 5.002769099e-11 5.002769099e-11" />
+        <joint name="string0_3_down" type="slide" axis="-0.00527828833 9.563819323e-05 -0.9999860652" />
+        <joint name="string0_3_side" type="slide" axis="0.01811619448 0.9998358883 0" />
+      </body>
+      <body name="string0_4" pos="0.06564541145 -0.01218944024 -0.001330222755">
+        <inertial pos="0 0 0" mass="0.00029183958" diaginertia="6.051585531e-11 6.051585531e-11 6.051585531e-11" />
+        <joint name="string0_4_down" type="slide" axis="-0.00527828833 9.563819323e-05 -0.9999860652" />
+        <joint name="string0_4_side" type="slide" axis="0.01811619448 0.9998358883 0" />
+      </body>
+      <body name="string0_5" pos="0.08068894839 -0.01246201662 -0.001409654056">
+        <inertial pos="0 0 0" mass="0.000349753878" diaginertia="7.252496415e-11 7.252496415e-11 7.252496415e-11" />
+        <joint name="string0_5_down" type="slide" axis="-0.00527828833 9.563819323e-05 -0.9999860652" />
+        <joint name="string0_5_side" type="slide" axis="0.01811619448 0.9998358883 0" />
+      </body>
+      <body name="string0_6" pos="0.09863518564 -0.0127871875 -0.00150441189">
+        <inertial pos="0 0 0" mass="0.0004145240405" diaginertia="8.595570504e-11 8.595570504e-11 8.595570504e-11" />
+        <joint name="string0_6_down" type="slide" axis="-0.00527828833 9.563819323e-05 -0.9999860652" />
+        <joint name="string0_6_side" type="slide" axis="0.01811619448 0.9998358883 0" />
+      </body>
+      <body name="string0_7" pos="0.1197880273 -0.0131704594 -0.001616100899">
+        <inertial pos="0 0 0" mass="0.0004848703241" diaginertia="1.005427104e-10 1.005427104e-10 1.005427104e-10" />
+        <joint name="string0_7_down" type="slide" axis="-0.00527828833 9.563819323e-05 -0.9999860652" />
+        <joint name="string0_7_side" type="slide" axis="0.01811619448 0.9998358883 0" />
+      </body>
+      <body name="string0_8" pos="0.1443695249 -0.01361585568 -0.001745893536">
+        <inertial pos="0 0 0" mass="0.0005585207977" diaginertia="1.158148726e-10 1.158148726e-10 1.158148726e-10" />
+        <joint name="string0_8_down" type="slide" axis="-0.00527828833 9.563819323e-05 -0.9999860652" />
+        <joint name="string0_8_side" type="slide" axis="0.01811619448 0.9998358883 0" />
+      </body>
+      <body name="string0_9" pos="0.1724692874 -0.014125 -0.001894262946">
+        <inertial pos="0 0 0" mass="0.0006153958022" diaginertia="1.276084736e-10 1.276084736e-10 1.276084736e-10" />
+        <joint name="string0_9_down" type="slide" axis="-0.00527828833 9.563819323e-05 -0.9999860652" />
+        <joint name="string0_9_side" type="slide" axis="0.01811619448 0.9998358883 0" />
+      </body>
+      <body name="string0_10" pos="0.202415396 -0.01466759858 -0.002052381238">
+        <inertial pos="0 0 0" mass="0.0006650376966" diaginertia="1.379022168e-10 1.379022168e-10 1.379022168e-10" />
+        <joint name="string0_10_down" type="slide" axis="-0.00527828833 9.563819323e-05 -0.9999860652" />
+        <joint name="string0_10_side" type="slide" axis="0.01811619448 0.9998358883 0" />
+      </body>
+      <body name="string0_11" pos="0.2351975223 -0.01526158343 -0.002225473972">
+        <inertial pos="0 0 0" mass="0.000720175619" diaginertia="1.493356163e-10 1.493356163e-10 1.493356163e-10" />
+        <joint name="string0_11_down" type="slide" axis="-0.00527828833 9.563819323e-05 -0.9999860652" />
+        <joint name="string0_11_side" type="slide" axis="0.01811619448 0.9998358883 0" />
+      </body>
+      <body name="string0_12" pos="0.2703443956 -0.01589841553 -0.002411052795">
+        <inertial pos="0 0 0" mass="0.0007633083801" diaginertia="1.582796257e-10 1.582796257e-10 1.582796257e-10" />
+        <joint name="string0_12_down" type="slide" axis="-0.00527828833 9.563819323e-05 -0.9999860652" />
+        <joint name="string0_12_side" type="slide" axis="0.01811619448 0.9998358883 0" />
+      </body>
+      <body name="string0_13" pos="0.3071949258 -0.01656611648 -0.002605627088">
+        <inertial pos="0 0 0" mass="0.0007908391027" diaginertia="1.639883963e-10 1.639883963e-10 1.639883963e-10" />
+        <joint name="string0_13_down" type="slide" axis="-0.00527828833 9.563819323e-05 -0.9999860652" />
+        <joint name="string0_13_side" type="slide" axis="0.01811619448 0.9998358883 0" />
+      </body>
+      <body name="string0_14" pos="0.3449385747 -0.01725 -0.002804917131">
+        <inertial pos="0 0 0" mass="0.0008003078466" diaginertia="1.659518351e-10 1.659518351e-10 1.659518351e-10" />
+        <joint name="string0_14_down" type="slide" axis="-0.00527828833 9.563819323e-05 -0.9999860652" />
+        <joint name="string0_14_side" type="slide" axis="0.01811619448 0.9998358883 0" />
+      </body>
+      <body name="string0_15" pos="0.3826822236 -0.01793388352 -0.003004207175">
+        <inertial pos="0 0 0" mass="0.0007908391027" diaginertia="1.639883963e-10 1.639883963e-10 1.639883963e-10" />
+        <joint name="string0_15_down" type="slide" axis="-0.00527828833 9.563819323e-05 -0.9999860652" />
+        <joint name="string0_15_side" type="slide" axis="0.01811619448 0.9998358883 0" />
+      </body>
+      <body name="string0_16" pos="0.4195327538 -0.01860158447 -0.003198781468">
+        <inertial pos="0 0 0" mass="0.0007633083801" diaginertia="1.582796257e-10 1.582796257e-10 1.582796257e-10" />
+        <joint name="string0_16_down" type="slide" axis="-0.00527828833 9.563819323e-05 -0.9999860652" />
+        <joint name="string0_16_side" type="slide" axis="0.01811619448 0.9998358883 0" />
+      </body>
+      <body name="string0_17" pos="0.4546796271 -0.01923841657 -0.003384360291">
+        <inertial pos="0 0 0" mass="0.000720175619" diaginertia="1.493356163e-10 1.493356163e-10 1.493356163e-10" />
+        <joint name="string0_17_down" type="slide" axis="-0.00527828833 9.563819323e-05 -0.9999860652" />
+        <joint name="string0_17_side" type="slide" axis="0.01811619448 0.9998358883 0" />
+      </body>
+      <body name="string0_18" pos="0.4874617534 -0.01983240142 -0.003557453025">
+        <inertial pos="0 0 0" mass="0.0006650376966" diaginertia="1.379022168e-10 1.379022168e-10 1.379022168e-10" />
+        <joint name="string0_18_down" type="slide" axis="-0.00527828833 9.563819323e-05 -0.9999860652" />
+        <joint name="string0_18_side" type="slide" axis="0.01811619448 0.9998358883 0" />
+      </body>
+      <body name="string0_19" pos="0.5174078621 -0.020375 -0.003715571317">
+        <inertial pos="0 0 0" mass="0.0006153958022" diaginertia="1.276084736e-10 1.276084736e-10 1.276084736e-10" />
+        <joint name="string0_19_down" type="slide" axis="-0.00527828833 9.563819323e-05 -0.9999860652" />
+        <joint name="string0_19_side" type="slide" axis="0.01811619448 0.9998358883 0" />
+      </body>
+      <body name="string0_20" pos="0.5455076246 -0.02088414432 -0.003863940727">
+        <inertial pos="0 0 0" mass="0.0005585207977" diaginertia="1.158148726e-10 1.158148726e-10 1.158148726e-10" />
+        <joint name="string0_20_down" type="slide" axis="-0.00527828833 9.563819323e-05 -0.9999860652" />
+        <joint name="string0_20_side" type="slide" axis="0.01811619448 0.9998358883 0" />
+      </body>
+      <body name="string0_21" pos="0.5700891221 -0.0213295406 -0.003993733364">
+        <inertial pos="0 0 0" mass="0.0004848703241" diaginertia="1.005427104e-10 1.005427104e-10 1.005427104e-10" />
+        <joint name="string0_21_down" type="slide" axis="-0.00527828833 9.563819323e-05 -0.9999860652" />
+        <joint name="string0_21_side" type="slide" axis="0.01811619448 0.9998358883 0" />
+      </body>
+      <body name="string0_22" pos="0.5912419638 -0.0217128125 -0.004105422373">
+        <inertial pos="0 0 0" mass="0.0004145240405" diaginertia="8.595570504e-11 8.595570504e-11 8.595570504e-11" />
+        <joint name="string0_22_down" type="slide" axis="-0.00527828833 9.563819323e-05 -0.9999860652" />
+        <joint name="string0_22_side" type="slide" axis="0.01811619448 0.9998358883 0" />
+      </body>
+      <body name="string0_23" pos="0.6091882011 -0.02203798338 -0.004200180207">
+        <inertial pos="0 0 0" mass="0.000349753878" diaginertia="7.252496415e-11 7.252496415e-11 7.252496415e-11" />
+        <joint name="string0_23_down" type="slide" axis="-0.00527828833 9.563819323e-05 -0.9999860652" />
+        <joint name="string0_23_side" type="slide" axis="0.01811619448 0.9998358883 0" />
+      </body>
+      <body name="string0_24" pos="0.624231738 -0.02231055976 -0.004279611508">
+        <inertial pos="0 0 0" mass="0.00029183958" diaginertia="6.051585531e-11 6.051585531e-11 6.051585531e-11" />
+        <joint name="string0_24_down" type="slide" axis="-0.00527828833 9.563819323e-05 -0.9999860652" />
+        <joint name="string0_24_side" type="slide" axis="0.01811619448 0.9998358883 0" />
+      </body>
+      <body name="string0_25" pos="0.636715335 -0.02253675215 -0.004345526084">
+        <inertial pos="0 0 0" mass="0.0002412600839" diaginertia="5.002769099e-11 5.002769099e-11 5.002769099e-11" />
+        <joint name="string0_25_down" type="slide" axis="-0.00527828833 9.563819323e-05 -0.9999860652" />
+        <joint name="string0_25_side" type="slide" axis="0.01811619448 0.9998358883 0" />
+      </body>
+      <body name="string0_26" pos="0.6469880709 -0.02272288558 -0.004399767103">
+        <inertial pos="0 0 0" mass="0.0001979155818" diaginertia="4.103977504e-11 4.103977504e-11 4.103977504e-11" />
+        <joint name="string0_26_down" type="slide" axis="-0.00527828833 9.563819323e-05 -0.9999860652" />
+        <joint name="string0_26_side" type="slide" axis="0.01811619448 0.9998358883 0" />
+      </body>
+      <body name="string0_27" pos="0.655383292 -0.022875 -0.004444094666">
+        <inertial pos="0 0 0" mass="0.0004547051901" diaginertia="9.428766823e-11 9.428766823e-11 9.428766823e-11" />
+        <joint name="string0_27_down" type="slide" axis="-0.00527828833 9.563819323e-05 -0.9999860652" />
+        <joint name="string0_27_side" type="slide" axis="0.01811619448 0.9998358883 0" />
+      </body>
+      <body name="string0_28" pos="0.6898771495 -0.0235 -0.004626225503">
+        <inertial pos="0 0 0" mass="0.0003657" diaginertia="7.5831552e-11 7.5831552e-11 7.5831552e-11" />
+      </body>
+      <site name="string1_nut" pos="0 -0.003666666667 -0.0001085179079" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <site name="string1_bridge" pos="0.6899873101 -0.007833333333 -0.000496838383" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <body name="string1_0" pos="0 -0.003666666667 -0.0001085179079">
+        <inertial pos="0 0 0" mass="0.00010626" diaginertia="1.55575266e-11 1.55575266e-11 1.55575266e-11" />
+      </body>
+      <body name="string1_1" pos="0.0344993655 -0.003875 -0.0001279339317">
+        <inertial pos="0 0 0" mass="0.0001321218854" diaginertia="1.934396525e-11 1.934396525e-11 1.934396525e-11" />
+        <joint name="string1_1_down" type="slide" axis="-0.0005627730361 3.398450401e-06 -0.9999998416" />
+        <joint name="string1_1_side" type="slide" axis="0.006038648299 0.9999817672 0" />
+      </body>
+      <body name="string1_2" pos="0.04289592713 -0.003925704807 -0.0001326594632">
+        <inertial pos="0 0 0" mass="5.750754641e-05" diaginertia="8.41967987e-12 8.41967987e-12 8.41967987e-12" />
+        <joint name="string1_2_down" type="slide" axis="-0.0005627730361 3.398450401e-06 -0.9999998416" />
+        <joint name="string1_2_side" type="slide" axis="0.006038648299 0.9999817672 0" />
+      </body>
+      <body name="string1_3" pos="0.05317030342 -0.003987749283 -0.0001384418169">
+        <inertial pos="0 0 0" mass="7.010198664e-05" diaginertia="1.026363186e-11 1.026363186e-11 1.026363186e-11" />
+        <joint name="string1_3_down" type="slide" axis="-0.0005627730361 3.398450401e-06 -0.9999998416" />
+        <joint name="string1_3_side" type="slide" axis="0.006038648299 0.9999817672 0" />
+      </body>
+      <body name="string1_4" pos="0.06565589381 -0.004063146747 -0.0001454686279">
+        <inertial pos="0 0 0" mass="8.479867041e-05" diaginertia="1.241537333e-11 1.241537333e-11 1.241537333e-11" />
+        <joint name="string1_4_down" type="slide" axis="-0.0005627730361 3.398450401e-06 -0.9999998416" />
+        <joint name="string1_4_side" type="slide" axis="0.006038648299 0.9999817672 0" />
+      </body>
+      <body name="string1_5" pos="0.08070183292 -0.004154005538 -0.0001539363868">
+        <inertial pos="0 0 0" mass="0.0001016265985" diaginertia="1.487915029e-11 1.487915029e-11 1.487915029e-11" />
+        <joint name="string1_5_down" type="slide" axis="-0.0005627730361 3.398450401e-06 -0.9999998416" />
+        <joint name="string1_5_side" type="slide" axis="0.006038648299 0.9999817672 0" />
+      </body>
+      <body name="string1_6" pos="0.09865093586 -0.004262395835 -0.0001640380279">
+        <inertial pos="0 0 0" mass="0.000120446608" diaginertia="1.763458788e-11 1.763458788e-11 1.763458788e-11" />
+        <joint name="string1_6_down" type="slide" axis="-0.0005627730361 3.398450401e-06 -0.9999998416" />
+        <joint name="string1_6_side" type="slide" axis="0.006038648299 0.9999817672 0" />
+      </body>
+      <body name="string1_7" pos="0.1198071553 -0.004390153132 -0.0001759446138">
+        <inertial pos="0 0 0" mass="0.0001408868489" diaginertia="2.062724354e-11 2.062724354e-11 2.062724354e-11" />
+        <joint name="string1_7_down" type="slide" axis="-0.0005627730361 3.398450401e-06 -0.9999998416" />
+        <joint name="string1_7_side" type="slide" axis="0.006038648299 0.9999817672 0" />
+      </body>
+      <body name="string1_8" pos="0.144392578 -0.00453861856 -0.0001897811336">
+        <inertial pos="0 0 0" mass="0.0001622871752" diaginertia="2.376046532e-11 2.376046532e-11 2.376046532e-11" />
+        <joint name="string1_8_down" type="slide" axis="-0.0005627730361 3.398450401e-06 -0.9999998416" />
+        <joint name="string1_8_side" type="slide" axis="0.006038648299 0.9999817672 0" />
+      </body>
+      <body name="string1_9" pos="0.1724968275 -0.004708333333 -0.0002055980267">
+        <inertial pos="0 0 0" mass="0.0001788131199" diaginertia="2.618002888e-11 2.618002888e-11 2.618002888e-11" />
+        <joint name="string1_9_down" type="slide" axis="-0.0005627730361 3.398450401e-06 -0.9999998416" />
+        <joint name="string1_9_side" type="slide" axis="0.006038648299 0.9999817672 0" />
+      </body>
+      <body name="string1_10" pos="0.202447718 -0.004889199525 -0.0002224541976">
+        <inertial pos="0 0 0" mass="0.0001932373684" diaginertia="2.829188311e-11 2.829188311e-11 2.829188311e-11" />
+        <joint name="string1_10_down" type="slide" axis="-0.0005627730361 3.398450401e-06 -0.9999998416" />
+        <joint name="string1_10_side" type="slide" axis="0.006038648299 0.9999817672 0" />
+      </body>
+      <body name="string1_11" pos="0.235235079 -0.005087194477 -0.0002409067161">
+        <inertial pos="0 0 0" mass="0.0002092585761" diaginertia="3.063754812e-11 3.063754812e-11 3.063754812e-11" />
+        <joint name="string1_11_down" type="slide" axis="-0.0005627730361 3.398450401e-06 -0.9999998416" />
+        <joint name="string1_11_side" type="slide" axis="0.006038648299 0.9999817672 0" />
+      </body>
+      <body name="string1_12" pos="0.2703875647 -0.005299471845 -0.0002606903117">
+        <inertial pos="0 0 0" mass="0.0002217914916" diaginertia="3.247249228e-11 3.247249228e-11 3.247249228e-11" />
+        <joint name="string1_12_down" type="slide" axis="-0.0005627730361 3.398450401e-06 -0.9999998416" />
+        <joint name="string1_12_side" type="slide" axis="0.006038648299 0.9999817672 0" />
+      </body>
+      <body name="string1_13" pos="0.3072439792 -0.005522038828 -0.0002814328677">
+        <inertial pos="0 0 0" mass="0.0002297909845" diaginertia="3.364369805e-11 3.364369805e-11 3.364369805e-11" />
+        <joint name="string1_13_down" type="slide" axis="-0.0005627730361 3.398450401e-06 -0.9999998416" />
+        <joint name="string1_13_side" type="slide" axis="0.006038648299 0.9999817672 0" />
+      </body>
+      <body name="string1_14" pos="0.344993655 -0.00575 -0.0003026781454">
+        <inertial pos="0 0 0" mass="0.00023254228" diaginertia="3.404651521e-11 3.404651521e-11 3.404651521e-11" />
+        <joint name="string1_14_down" type="slide" axis="-0.0005627730361 3.398450401e-06 -0.9999998416" />
+        <joint name="string1_14_side" type="slide" axis="0.006038648299 0.9999817672 0" />
+      </body>
+      <body name="string1_15" pos="0.3827433309 -0.005977961172 -0.0003239234232">
+        <inertial pos="0 0 0" mass="0.0002297909845" diaginertia="3.364369805e-11 3.364369805e-11 3.364369805e-11" />
+        <joint name="string1_15_down" type="slide" axis="-0.0005627730361 3.398450401e-06 -0.9999998416" />
+        <joint name="string1_15_side" type="slide" axis="0.006038648299 0.9999817672 0" />
+      </body>
+      <body name="string1_16" pos="0.4195997454 -0.006200528155 -0.0003446659792">
+        <inertial pos="0 0 0" mass="0.0002217914916" diaginertia="3.247249228e-11 3.247249228e-11 3.247249228e-11" />
+        <joint name="string1_16_down" type="slide" axis="-0.0005627730361 3.398450401e-06 -0.9999998416" />
+        <joint name="string1_16_side" type="slide" axis="0.006038648299 0.9999817672 0" />
+      </body>
+      <body name="string1_17" pos="0.4547522311 -0.006412805523 -0.0003644495748">
+        <inertial pos="0 0 0" mass="0.0002092585761" diaginertia="3.063754812e-11 3.063754812e-11 3.063754812e-11" />
+        <joint name="string1_17_down" type="slide" axis="-0.0005627730361 3.398450401e-06 -0.9999998416" />
+        <joint name="string1_17_side" type="slide" axis="0.006038648299 0.9999817672 0" />
+      </body>
+      <body name="string1_18" pos="0.4875395921 -0.006610800475 -0.0003829020933">
+        <inertial pos="0 0 0" mass="0.0001932373684" diaginertia="2.829188311e-11 2.829188311e-11 2.829188311e-11" />
+        <joint name="string1_18_down" type="slide" axis="-0.0005627730361 3.398450401e-06 -0.9999998416" />
+        <joint name="string1_18_side" type="slide" axis="0.006038648299 0.9999817672 0" />
+      </body>
+      <body name="string1_19" pos="0.5174904826 -0.006791666667 -0.0003997582642">
+        <inertial pos="0 0 0" mass="0.0001788131199" diaginertia="2.618002888e-11 2.618002888e-11 2.618002888e-11" />
+        <joint name="string1_19_down" type="slide" axis="-0.0005627730361 3.398450401e-06 -0.9999998416" />
+        <joint name="string1_19_side" type="slide" axis="0.006038648299 0.9999817672 0" />
+      </body>
+      <body name="string1_20" pos="0.5455947321 -0.00696138144 -0.0004155751573">
+        <inertial pos="0 0 0" mass="0.0001622871752" diaginertia="2.376046532e-11 2.376046532e-11 2.376046532e-11" />
+        <joint name="string1_20_down" type="slide" axis="-0.0005627730361 3.398450401e-06 -0.9999998416" />
+        <joint name="string1_20_side" type="slide" axis="0.006038648299 0.9999817672 0" />
+      </body>
+      <body name="string1_21" pos="0.5701801548 -0.007109846868 -0.0004294116771">
+        <inertial pos="0 0 0" mass="0.0001408868489" diaginertia="2.062724354e-11 2.062724354e-11 2.062724354e-11" />
+        <joint name="string1_21_down" type="slide" axis="-0.0005627730361 3.398450401e-06 -0.9999998416" />
+        <joint name="string1_21_side" type="slide" axis="0.006038648299 0.9999817672 0" />
+      </body>
+      <body name="string1_22" pos="0.5913363742 -0.007237604165 -0.000441318263">
+        <inertial pos="0 0 0" mass="0.000120446608" diaginertia="1.763458788e-11 1.763458788e-11 1.763458788e-11" />
+        <joint name="string1_22_down" type="slide" axis="-0.0005627730361 3.398450401e-06 -0.9999998416" />
+        <joint name="string1_22_side" type="slide" axis="0.006038648299 0.9999817672 0" />
+      </body>
+      <body name="string1_23" pos="0.6092854772 -0.007345994462 -0.0004514199041">
+        <inertial pos="0 0 0" mass="0.0001016265985" diaginertia="1.487915029e-11 1.487915029e-11 1.487915029e-11" />
+        <joint name="string1_23_down" type="slide" axis="-0.0005627730361 3.398450401e-06 -0.9999998416" />
+        <joint name="string1_23_side" type="slide" axis="0.006038648299 0.9999817672 0" />
+      </body>
+      <body name="string1_24" pos="0.6243314163 -0.007436853253 -0.000459887663">
+        <inertial pos="0 0 0" mass="8.479867041e-05" diaginertia="1.241537333e-11 1.241537333e-11 1.241537333e-11" />
+        <joint name="string1_24_down" type="slide" axis="-0.0005627730361 3.398450401e-06 -0.9999998416" />
+        <joint name="string1_24_side" type="slide" axis="0.006038648299 0.9999817672 0" />
+      </body>
+      <body name="string1_25" pos="0.6368170067 -0.007512250717 -0.000466914474">
+        <inertial pos="0 0 0" mass="7.010198664e-05" diaginertia="1.026363186e-11 1.026363186e-11 1.026363186e-11" />
+        <joint name="string1_25_down" type="slide" axis="-0.0005627730361 3.398450401e-06 -0.9999998416" />
+        <joint name="string1_25_side" type="slide" axis="0.006038648299 0.9999817672 0" />
+      </body>
+      <body name="string1_26" pos="0.647091383 -0.007574295193 -0.0004726968277">
+        <inertial pos="0 0 0" mass="5.750754641e-05" diaginertia="8.41967987e-12 8.41967987e-12 8.41967987e-12" />
+        <joint name="string1_26_down" type="slide" axis="-0.0005627730361 3.398450401e-06 -0.9999998416" />
+        <joint name="string1_26_side" type="slide" axis="0.006038648299 0.9999817672 0" />
+      </body>
+      <body name="string1_27" pos="0.6554879446 -0.007625 -0.0004774223592">
+        <inertial pos="0 0 0" mass="0.0001321218854" diaginertia="1.934396525e-11 1.934396525e-11 1.934396525e-11" />
+        <joint name="string1_27_down" type="slide" axis="-0.0005627730361 3.398450401e-06 -0.9999998416" />
+        <joint name="string1_27_side" type="slide" axis="0.006038648299 0.9999817672 0" />
+      </body>
+      <body name="string1_28" pos="0.6899873101 -0.007833333333 -0.000496838383">
+        <inertial pos="0 0 0" mass="0.00010626" diaginertia="1.55575266e-11 1.55575266e-11 1.55575266e-11" />
+      </body>
+      <site name="string2_nut" pos="0 0.003666666667 -0.0001085179079" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <site name="string2_bridge" pos="0.6899873101 0.007833333333 -0.000496838383" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <body name="string2_0" pos="0 0.003666666667 -0.0001085179079">
+        <inertial pos="0 0 0" mass="4.3125e-05" diaginertia="3.3396e-12 3.3396e-12 3.3396e-12" />
+      </body>
+      <body name="string2_1" pos="0.0344993655 0.003875 -0.0001279339317">
+        <inertial pos="0 0 0" mass="5.362089506e-05" diaginertia="4.152402114e-12 4.152402114e-12 4.152402114e-12" />
+        <joint name="string2_1_down" type="slide" axis="-0.0005627730361 -3.398450401e-06 -0.9999998416" />
+        <joint name="string2_1_side" type="slide" axis="-0.006038648299 0.9999817672 0" />
+      </body>
+      <body name="string2_2" pos="0.04289592713 0.003925704807 -0.0001326594632">
+        <inertial pos="0 0 0" mass="2.333910163e-05" diaginertia="1.80738003e-12 1.80738003e-12 1.80738003e-12" />
+        <joint name="string2_2_down" type="slide" axis="-0.0005627730361 -3.398450401e-06 -0.9999998416" />
+        <joint name="string2_2_side" type="slide" axis="-0.006038648299 0.9999817672 0" />
+      </body>
+      <body name="string2_3" pos="0.05317030342 0.003987749283 -0.0001384418169">
+        <inertial pos="0 0 0" mass="2.845048159e-05" diaginertia="2.203205294e-12 2.203205294e-12 2.203205294e-12" />
+        <joint name="string2_3_down" type="slide" axis="-0.0005627730361 -3.398450401e-06 -0.9999998416" />
+        <joint name="string2_3_side" type="slide" axis="-0.006038648299 0.9999817672 0" />
+      </body>
+      <body name="string2_4" pos="0.06565589381 0.004063146747 -0.0001454686279">
+        <inertial pos="0 0 0" mass="3.441504481e-05" diaginertia="2.66510107e-12 2.66510107e-12 2.66510107e-12" />
+        <joint name="string2_4_down" type="slide" axis="-0.0005627730361 -3.398450401e-06 -0.9999998416" />
+        <joint name="string2_4_side" type="slide" axis="-0.006038648299 0.9999817672 0" />
+      </body>
+      <body name="string2_5" pos="0.08070183292 0.004154005538 -0.0001539363868">
+        <inertial pos="0 0 0" mass="4.124456109e-05" diaginertia="3.193978811e-12 3.193978811e-12 3.193978811e-12" />
+        <joint name="string2_5_down" type="slide" axis="-0.0005627730361 -3.398450401e-06 -0.9999998416" />
+        <joint name="string2_5_side" type="slide" axis="-0.006038648299 0.9999817672 0" />
+      </body>
+      <body name="string2_6" pos="0.09865093586 0.004262395835 -0.0001640380279">
+        <inertial pos="0 0 0" mass="4.888255194e-05" diaginertia="3.785464823e-12 3.785464823e-12 3.785464823e-12" />
+        <joint name="string2_6_down" type="slide" axis="-0.0005627730361 -3.398450401e-06 -0.9999998416" />
+        <joint name="string2_6_side" type="slide" axis="-0.006038648299 0.9999817672 0" />
+      </body>
+      <body name="string2_7" pos="0.1198071553 0.004390153132 -0.0001759446138">
+        <inertial pos="0 0 0" mass="5.717810425e-05" diaginertia="4.427872393e-12 4.427872393e-12 4.427872393e-12" />
+        <joint name="string2_7_down" type="slide" axis="-0.0005627730361 -3.398450401e-06 -0.9999998416" />
+        <joint name="string2_7_side" type="slide" axis="-0.006038648299 0.9999817672 0" />
+      </body>
+      <body name="string2_8" pos="0.144392578 0.00453861856 -0.0001897811336">
+        <inertial pos="0 0 0" mass="6.586330162e-05" diaginertia="5.100454077e-12 5.100454077e-12 5.100454077e-12" />
+        <joint name="string2_8_down" type="slide" axis="-0.0005627730361 -3.398450401e-06 -0.9999998416" />
+        <joint name="string2_8_side" type="slide" axis="-0.006038648299 0.9999817672 0" />
+      </body>
+      <body name="string2_9" pos="0.1724968275 0.004708333333 -0.0002055980267">
+        <inertial pos="0 0 0" mass="7.25702597e-05" diaginertia="5.619840911e-12 5.619840911e-12 5.619840911e-12" />
+        <joint name="string2_9_down" type="slide" axis="-0.0005627730361 -3.398450401e-06 -0.9999998416" />
+        <joint name="string2_9_side" type="slide" axis="-0.006038648299 0.9999817672 0" />
+      </body>
+      <body name="string2_10" pos="0.202447718 0.004889199525 -0.0002224541976">
+        <inertial pos="0 0 0" mass="7.842425667e-05" diaginertia="6.073174437e-12 6.073174437e-12 6.073174437e-12" />
+        <joint name="string2_10_down" type="slide" axis="-0.0005627730361 -3.398450401e-06 -0.9999998416" />
+        <joint name="string2_10_side" type="slide" axis="-0.006038648299 0.9999817672 0" />
+      </body>
+      <body name="string2_11" pos="0.235235079 0.005087194477 -0.0002409067161">
+        <inertial pos="0 0 0" mass="8.492637016e-05" diaginertia="6.576698105e-12 6.576698105e-12 6.576698105e-12" />
+        <joint name="string2_11_down" type="slide" axis="-0.0005627730361 -3.398450401e-06 -0.9999998416" />
+        <joint name="string2_11_side" type="slide" axis="-0.006038648299 0.9999817672 0" />
+      </body>
+      <body name="string2_12" pos="0.2703875647 0.005299471845 -0.0002606903117">
+        <inertial pos="0 0 0" mass="9.001278067e-05" diaginertia="6.970589735e-12 6.970589735e-12 6.970589735e-12" />
+        <joint name="string2_12_down" type="slide" axis="-0.0005627730361 -3.398450401e-06 -0.9999998416" />
+        <joint name="string2_12_side" type="slide" axis="-0.006038648299 0.9999817672 0" />
+      </body>
+      <body name="string2_13" pos="0.3072439792 0.005522038828 -0.0002814328677">
+        <inertial pos="0 0 0" mass="9.325932814e-05" diaginertia="7.222002371e-12 7.222002371e-12 7.222002371e-12" />
+        <joint name="string2_13_down" type="slide" axis="-0.0005627730361 -3.398450401e-06 -0.9999998416" />
+        <joint name="string2_13_side" type="slide" axis="-0.006038648299 0.9999817672 0" />
+      </body>
+      <body name="string2_14" pos="0.344993655 0.00575 -0.0003026781454">
+        <inertial pos="0 0 0" mass="9.437592531e-05" diaginertia="7.308471656e-12 7.308471656e-12 7.308471656e-12" />
+        <joint name="string2_14_down" type="slide" axis="-0.0005627730361 -3.398450401e-06 -0.9999998416" />
+        <joint name="string2_14_side" type="slide" axis="-0.006038648299 0.9999817672 0" />
+      </body>
+      <body name="string2_15" pos="0.3827433309 0.005977961172 -0.0003239234232">
+        <inertial pos="0 0 0" mass="9.325932814e-05" diaginertia="7.222002371e-12 7.222002371e-12 7.222002371e-12" />
+        <joint name="string2_15_down" type="slide" axis="-0.0005627730361 -3.398450401e-06 -0.9999998416" />
+        <joint name="string2_15_side" type="slide" axis="-0.006038648299 0.9999817672 0" />
+      </body>
+      <body name="string2_16" pos="0.4195997454 0.006200528155 -0.0003446659792">
+        <inertial pos="0 0 0" mass="9.001278067e-05" diaginertia="6.970589735e-12 6.970589735e-12 6.970589735e-12" />
+        <joint name="string2_16_down" type="slide" axis="-0.0005627730361 -3.398450401e-06 -0.9999998416" />
+        <joint name="string2_16_side" type="slide" axis="-0.006038648299 0.9999817672 0" />
+      </body>
+      <body name="string2_17" pos="0.4547522311 0.006412805523 -0.0003644495748">
+        <inertial pos="0 0 0" mass="8.492637016e-05" diaginertia="6.576698105e-12 6.576698105e-12 6.576698105e-12" />
+        <joint name="string2_17_down" type="slide" axis="-0.0005627730361 -3.398450401e-06 -0.9999998416" />
+        <joint name="string2_17_side" type="slide" axis="-0.006038648299 0.9999817672 0" />
+      </body>
+      <body name="string2_18" pos="0.4875395921 0.006610800475 -0.0003829020933">
+        <inertial pos="0 0 0" mass="7.842425667e-05" diaginertia="6.073174437e-12 6.073174437e-12 6.073174437e-12" />
+        <joint name="string2_18_down" type="slide" axis="-0.0005627730361 -3.398450401e-06 -0.9999998416" />
+        <joint name="string2_18_side" type="slide" axis="-0.006038648299 0.9999817672 0" />
+      </body>
+      <body name="string2_19" pos="0.5174904826 0.006791666667 -0.0003997582642">
+        <inertial pos="0 0 0" mass="7.25702597e-05" diaginertia="5.619840911e-12 5.619840911e-12 5.619840911e-12" />
+        <joint name="string2_19_down" type="slide" axis="-0.0005627730361 -3.398450401e-06 -0.9999998416" />
+        <joint name="string2_19_side" type="slide" axis="-0.006038648299 0.9999817672 0" />
+      </body>
+      <body name="string2_20" pos="0.5455947321 0.00696138144 -0.0004155751573">
+        <inertial pos="0 0 0" mass="6.586330162e-05" diaginertia="5.100454077e-12 5.100454077e-12 5.100454077e-12" />
+        <joint name="string2_20_down" type="slide" axis="-0.0005627730361 -3.398450401e-06 -0.9999998416" />
+        <joint name="string2_20_side" type="slide" axis="-0.006038648299 0.9999817672 0" />
+      </body>
+      <body name="string2_21" pos="0.5701801548 0.007109846868 -0.0004294116771">
+        <inertial pos="0 0 0" mass="5.717810425e-05" diaginertia="4.427872393e-12 4.427872393e-12 4.427872393e-12" />
+        <joint name="string2_21_down" type="slide" axis="-0.0005627730361 -3.398450401e-06 -0.9999998416" />
+        <joint name="string2_21_side" type="slide" axis="-0.006038648299 0.9999817672 0" />
+      </body>
+      <body name="string2_22" pos="0.5913363742 0.007237604165 -0.000441318263">
+        <inertial pos="0 0 0" mass="4.888255194e-05" diaginertia="3.785464823e-12 3.785464823e-12 3.785464823e-12" />
+        <joint name="string2_22_down" type="slide" axis="-0.0005627730361 -3.398450401e-06 -0.9999998416" />
+        <joint name="string2_22_side" type="slide" axis="-0.006038648299 0.9999817672 0" />
+      </body>
+      <body name="string2_23" pos="0.6092854772 0.007345994462 -0.0004514199041">
+        <inertial pos="0 0 0" mass="4.124456109e-05" diaginertia="3.193978811e-12 3.193978811e-12 3.193978811e-12" />
+        <joint name="string2_23_down" type="slide" axis="-0.0005627730361 -3.398450401e-06 -0.9999998416" />
+        <joint name="string2_23_side" type="slide" axis="-0.006038648299 0.9999817672 0" />
+      </body>
+      <body name="string2_24" pos="0.6243314163 0.007436853253 -0.000459887663">
+        <inertial pos="0 0 0" mass="3.441504481e-05" diaginertia="2.66510107e-12 2.66510107e-12 2.66510107e-12" />
+        <joint name="string2_24_down" type="slide" axis="-0.0005627730361 -3.398450401e-06 -0.9999998416" />
+        <joint name="string2_24_side" type="slide" axis="-0.006038648299 0.9999817672 0" />
+      </body>
+      <body name="string2_25" pos="0.6368170067 0.007512250717 -0.000466914474">
+        <inertial pos="0 0 0" mass="2.845048159e-05" diaginertia="2.203205294e-12 2.203205294e-12 2.203205294e-12" />
+        <joint name="string2_25_down" type="slide" axis="-0.0005627730361 -3.398450401e-06 -0.9999998416" />
+        <joint name="string2_25_side" type="slide" axis="-0.006038648299 0.9999817672 0" />
+      </body>
+      <body name="string2_26" pos="0.647091383 0.007574295193 -0.0004726968277">
+        <inertial pos="0 0 0" mass="2.333910163e-05" diaginertia="1.80738003e-12 1.80738003e-12 1.80738003e-12" />
+        <joint name="string2_26_down" type="slide" axis="-0.0005627730361 -3.398450401e-06 -0.9999998416" />
+        <joint name="string2_26_side" type="slide" axis="-0.006038648299 0.9999817672 0" />
+      </body>
+      <body name="string2_27" pos="0.6554879446 0.007625 -0.0004774223592">
+        <inertial pos="0 0 0" mass="5.362089506e-05" diaginertia="4.152402114e-12 4.152402114e-12 4.152402114e-12" />
+        <joint name="string2_27_down" type="slide" axis="-0.0005627730361 -3.398450401e-06 -0.9999998416" />
+        <joint name="string2_27_side" type="slide" axis="-0.006038648299 0.9999817672 0" />
+      </body>
+      <body name="string2_28" pos="0.6899873101 0.007833333333 -0.000496838383">
+        <inertial pos="0 0 0" mass="4.3125e-05" diaginertia="3.3396e-12 3.3396e-12 3.3396e-12" />
+      </body>
+      <site name="string3_nut" pos="0 0.011 -0.0009836087596" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <site name="string3_bridge" pos="0.6898771495 0.0235 -0.004626225503" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <body name="string3_0" pos="0 0.011 -0.0009836087596">
+        <inertial pos="0 0 0" mass="2.8635e-05" diaginertia="1.61071875e-12 1.61071875e-12 1.61071875e-12" />
+      </body>
+      <body name="string3_1" pos="0.03449385747 0.011625 -0.001165739597">
+        <inertial pos="0 0 0" mass="3.560427432e-05" diaginertia="2.002740431e-12 2.002740431e-12 2.002740431e-12" />
+        <joint name="string3_1_down" type="slide" axis="-0.00527828833 -9.563819323e-05 -0.9999860652" />
+        <joint name="string3_1_side" type="slide" axis="-0.01811619448 0.9998358883 0" />
+      </body>
+      <body name="string3_2" pos="0.04288907854 0.01177711442 -0.00121006716">
+        <inertial pos="0 0 0" mass="1.549716348e-05" diaginertia="8.717154458e-13 8.717154458e-13 8.717154458e-13" />
+        <joint name="string3_2_down" type="slide" axis="-0.00527828833 -9.563819323e-05 -0.9999860652" />
+        <joint name="string3_2_side" type="slide" axis="-0.01811619448 0.9998358883 0" />
+      </body>
+      <body name="string3_3" pos="0.05316181446 0.01196324785 -0.001264308179">
+        <inertial pos="0 0 0" mass="1.889111978e-05" diaginertia="1.062625487e-12 1.062625487e-12 1.062625487e-12" />
+        <joint name="string3_3_down" type="slide" axis="-0.00527828833 -9.563819323e-05 -0.9999860652" />
+        <joint name="string3_3_side" type="slide" axis="-0.01811619448 0.9998358883 0" />
+      </body>
+      <body name="string3_4" pos="0.06564541145 0.01218944024 -0.001330222755">
+        <inertial pos="0 0 0" mass="2.285158975e-05" diaginertia="1.285401924e-12 1.285401924e-12 1.285401924e-12" />
+        <joint name="string3_4_down" type="slide" axis="-0.00527828833 -9.563819323e-05 -0.9999860652" />
+        <joint name="string3_4_side" type="slide" axis="-0.01811619448 0.9998358883 0" />
+      </body>
+      <body name="string3_5" pos="0.08068894839 0.01246201662 -0.001409654056">
+        <inertial pos="0 0 0" mass="2.738638856e-05" diaginertia="1.540484357e-12 1.540484357e-12 1.540484357e-12" />
+        <joint name="string3_5_down" type="slide" axis="-0.00527828833 -9.563819323e-05 -0.9999860652" />
+        <joint name="string3_5_side" type="slide" axis="-0.01811619448 0.9998358883 0" />
+      </body>
+      <body name="string3_6" pos="0.09863518564 0.0127871875 -0.00150441189">
+        <inertial pos="0 0 0" mass="3.245801449e-05" diaginertia="1.825763315e-12 1.825763315e-12 1.825763315e-12" />
+        <joint name="string3_6_down" type="slide" axis="-0.00527828833 -9.563819323e-05 -0.9999860652" />
+        <joint name="string3_6_side" type="slide" axis="-0.01811619448 0.9998358883 0" />
+      </body>
+      <body name="string3_7" pos="0.1197880273 0.0131704594 -0.001616100899">
+        <inertial pos="0 0 0" mass="3.796626122e-05" diaginertia="2.135602194e-12 2.135602194e-12 2.135602194e-12" />
+        <joint name="string3_7_down" type="slide" axis="-0.00527828833 -9.563819323e-05 -0.9999860652" />
+        <joint name="string3_7_side" type="slide" axis="-0.01811619448 0.9998358883 0" />
+      </body>
+      <body name="string3_8" pos="0.1443695249 0.01361585568 -0.001745893536">
+        <inertial pos="0 0 0" mass="4.373323228e-05" diaginertia="2.459994315e-12 2.459994315e-12 2.459994315e-12" />
+        <joint name="string3_8_down" type="slide" axis="-0.00527828833 -9.563819323e-05 -0.9999860652" />
+        <joint name="string3_8_side" type="slide" axis="-0.01811619448 0.9998358883 0" />
+      </body>
+      <body name="string3_9" pos="0.1724692874 0.014125 -0.001894262946">
+        <inertial pos="0 0 0" mass="4.818665244e-05" diaginertia="2.7104992e-12 2.7104992e-12 2.7104992e-12" />
+        <joint name="string3_9_down" type="slide" axis="-0.00527828833 -9.563819323e-05 -0.9999860652" />
+        <joint name="string3_9_side" type="slide" axis="-0.01811619448 0.9998358883 0" />
+      </body>
+      <body name="string3_10" pos="0.202415396 0.01466759858 -0.002052381238">
+        <inertial pos="0 0 0" mass="5.207370643e-05" diaginertia="2.929145987e-12 2.929145987e-12 2.929145987e-12" />
+        <joint name="string3_10_down" type="slide" axis="-0.00527828833 -9.563819323e-05 -0.9999860652" />
+        <joint name="string3_10_side" type="slide" axis="-0.01811619448 0.9998358883 0" />
+      </body>
+      <body name="string3_11" pos="0.2351975223 0.01526158343 -0.002225473972">
+        <inertial pos="0 0 0" mass="5.639110979e-05" diaginertia="3.171999926e-12 3.171999926e-12 3.171999926e-12" />
+        <joint name="string3_11_down" type="slide" axis="-0.00527828833 -9.563819323e-05 -0.9999860652" />
+        <joint name="string3_11_side" type="slide" axis="-0.01811619448 0.9998358883 0" />
+      </body>
+      <body name="string3_12" pos="0.2703443956 0.01589841553 -0.002411052795">
+        <inertial pos="0 0 0" mass="5.976848637e-05" diaginertia="3.361977358e-12 3.361977358e-12 3.361977358e-12" />
+        <joint name="string3_12_down" type="slide" axis="-0.00527828833 -9.563819323e-05 -0.9999860652" />
+        <joint name="string3_12_side" type="slide" axis="-0.01811619448 0.9998358883 0" />
+      </body>
+      <body name="string3_13" pos="0.3071949258 0.01656611648 -0.002605627088">
+        <inertial pos="0 0 0" mass="6.192419389e-05" diaginertia="3.483235906e-12 3.483235906e-12 3.483235906e-12" />
+        <joint name="string3_13_down" type="slide" axis="-0.00527828833 -9.563819323e-05 -0.9999860652" />
+        <joint name="string3_13_side" type="slide" axis="-0.01811619448 0.9998358883 0" />
+      </body>
+      <body name="string3_14" pos="0.3449385747 0.01725 -0.002804917131">
+        <inertial pos="0 0 0" mass="6.26656144e-05" diaginertia="3.52494081e-12 3.52494081e-12 3.52494081e-12" />
+        <joint name="string3_14_down" type="slide" axis="-0.00527828833 -9.563819323e-05 -0.9999860652" />
+        <joint name="string3_14_side" type="slide" axis="-0.01811619448 0.9998358883 0" />
+      </body>
+      <body name="string3_15" pos="0.3826822236 0.01793388352 -0.003004207175">
+        <inertial pos="0 0 0" mass="6.192419389e-05" diaginertia="3.483235906e-12 3.483235906e-12 3.483235906e-12" />
+        <joint name="string3_15_down" type="slide" axis="-0.00527828833 -9.563819323e-05 -0.9999860652" />
+        <joint name="string3_15_side" type="slide" axis="-0.01811619448 0.9998358883 0" />
+      </body>
+      <body name="string3_16" pos="0.4195327538 0.01860158447 -0.003198781468">
+        <inertial pos="0 0 0" mass="5.976848637e-05" diaginertia="3.361977358e-12 3.361977358e-12 3.361977358e-12" />
+        <joint name="string3_16_down" type="slide" axis="-0.00527828833 -9.563819323e-05 -0.9999860652" />
+        <joint name="string3_16_side" type="slide" axis="-0.01811619448 0.9998358883 0" />
+      </body>
+      <body name="string3_17" pos="0.4546796271 0.01923841657 -0.003384360291">
+        <inertial pos="0 0 0" mass="5.639110979e-05" diaginertia="3.171999926e-12 3.171999926e-12 3.171999926e-12" />
+        <joint name="string3_17_down" type="slide" axis="-0.00527828833 -9.563819323e-05 -0.9999860652" />
+        <joint name="string3_17_side" type="slide" axis="-0.01811619448 0.9998358883 0" />
+      </body>
+      <body name="string3_18" pos="0.4874617534 0.01983240142 -0.003557453025">
+        <inertial pos="0 0 0" mass="5.207370643e-05" diaginertia="2.929145987e-12 2.929145987e-12 2.929145987e-12" />
+        <joint name="string3_18_down" type="slide" axis="-0.00527828833 -9.563819323e-05 -0.9999860652" />
+        <joint name="string3_18_side" type="slide" axis="-0.01811619448 0.9998358883 0" />
+      </body>
+      <body name="string3_19" pos="0.5174078621 0.020375 -0.003715571317">
+        <inertial pos="0 0 0" mass="4.818665244e-05" diaginertia="2.7104992e-12 2.7104992e-12 2.7104992e-12" />
+        <joint name="string3_19_down" type="slide" axis="-0.00527828833 -9.563819323e-05 -0.9999860652" />
+        <joint name="string3_19_side" type="slide" axis="-0.01811619448 0.9998358883 0" />
+      </body>
+      <body name="string3_20" pos="0.5455076246 0.02088414432 -0.003863940727">
+        <inertial pos="0 0 0" mass="4.373323228e-05" diaginertia="2.459994315e-12 2.459994315e-12 2.459994315e-12" />
+        <joint name="string3_20_down" type="slide" axis="-0.00527828833 -9.563819323e-05 -0.9999860652" />
+        <joint name="string3_20_side" type="slide" axis="-0.01811619448 0.9998358883 0" />
+      </body>
+      <body name="string3_21" pos="0.5700891221 0.0213295406 -0.003993733364">
+        <inertial pos="0 0 0" mass="3.796626122e-05" diaginertia="2.135602194e-12 2.135602194e-12 2.135602194e-12" />
+        <joint name="string3_21_down" type="slide" axis="-0.00527828833 -9.563819323e-05 -0.9999860652" />
+        <joint name="string3_21_side" type="slide" axis="-0.01811619448 0.9998358883 0" />
+      </body>
+      <body name="string3_22" pos="0.5912419638 0.0217128125 -0.004105422373">
+        <inertial pos="0 0 0" mass="3.245801449e-05" diaginertia="1.825763315e-12 1.825763315e-12 1.825763315e-12" />
+        <joint name="string3_22_down" type="slide" axis="-0.00527828833 -9.563819323e-05 -0.9999860652" />
+        <joint name="string3_22_side" type="slide" axis="-0.01811619448 0.9998358883 0" />
+      </body>
+      <body name="string3_23" pos="0.6091882011 0.02203798338 -0.004200180207">
+        <inertial pos="0 0 0" mass="2.738638856e-05" diaginertia="1.540484357e-12 1.540484357e-12 1.540484357e-12" />
+        <joint name="string3_23_down" type="slide" axis="-0.00527828833 -9.563819323e-05 -0.9999860652" />
+        <joint name="string3_23_side" type="slide" axis="-0.01811619448 0.9998358883 0" />
+      </body>
+      <body name="string3_24" pos="0.624231738 0.02231055976 -0.004279611508">
+        <inertial pos="0 0 0" mass="2.285158975e-05" diaginertia="1.285401924e-12 1.285401924e-12 1.285401924e-12" />
+        <joint name="string3_24_down" type="slide" axis="-0.00527828833 -9.563819323e-05 -0.9999860652" />
+        <joint name="string3_24_side" type="slide" axis="-0.01811619448 0.9998358883 0" />
+      </body>
+      <body name="string3_25" pos="0.636715335 0.02253675215 -0.004345526084">
+        <inertial pos="0 0 0" mass="1.889111978e-05" diaginertia="1.062625487e-12 1.062625487e-12 1.062625487e-12" />
+        <joint name="string3_25_down" type="slide" axis="-0.00527828833 -9.563819323e-05 -0.9999860652" />
+        <joint name="string3_25_side" type="slide" axis="-0.01811619448 0.9998358883 0" />
+      </body>
+      <body name="string3_26" pos="0.6469880709 0.02272288558 -0.004399767103">
+        <inertial pos="0 0 0" mass="1.549716348e-05" diaginertia="8.717154458e-13 8.717154458e-13 8.717154458e-13" />
+        <joint name="string3_26_down" type="slide" axis="-0.00527828833 -9.563819323e-05 -0.9999860652" />
+        <joint name="string3_26_side" type="slide" axis="-0.01811619448 0.9998358883 0" />
+      </body>
+      <body name="string3_27" pos="0.655383292 0.022875 -0.004444094666">
+        <inertial pos="0 0 0" mass="3.560427432e-05" diaginertia="2.002740431e-12 2.002740431e-12 2.002740431e-12" />
+        <joint name="string3_27_down" type="slide" axis="-0.00527828833 -9.563819323e-05 -0.9999860652" />
+        <joint name="string3_27_side" type="slide" axis="-0.01811619448 0.9998358883 0" />
+      </body>
+      <body name="string3_28" pos="0.6898771495 0.0235 -0.004626225503">
+        <inertial pos="0 0 0" mass="2.8635e-05" diaginertia="1.61071875e-12 1.61071875e-12 1.61071875e-12" />
+      </body>
+      <geom name="fingerboard0" type="mesh" mesh="fingerboard0" rgba=".14 .095 .08 1" group="1" contype="4" conaffinity="3" solref=".002 1" solimp=".99 .999 .0001" mass="0" />
+      <geom name="fingerboard1" type="mesh" mesh="fingerboard1" rgba=".14 .095 .08 1" group="1" contype="4" conaffinity="3" solref=".002 1" solimp=".99 .999 .0001" mass="0" />
+      <geom name="fingerboard2" type="mesh" mesh="fingerboard2" rgba=".14 .095 .08 1" group="1" contype="4" conaffinity="3" solref=".002 1" solimp=".99 .999 .0001" mass="0" />
+      <geom name="fingerboard3" type="mesh" mesh="fingerboard3" rgba=".14 .095 .08 1" group="1" contype="4" conaffinity="3" solref=".002 1" solimp=".99 .999 .0001" mass="0" />
+      <geom name="fingerboard4" type="mesh" mesh="fingerboard4" rgba=".14 .095 .08 1" group="1" contype="4" conaffinity="3" solref=".002 1" solimp=".99 .999 .0001" mass="0" />
+      <geom name="fingerboard5" type="mesh" mesh="fingerboard5" rgba=".14 .095 .08 1" group="1" contype="4" conaffinity="3" solref=".002 1" solimp=".99 .999 .0001" mass="0" />
+      <geom name="nut" type="mesh" mesh="nut" rgba=".14 .095 .08 1" group="0" contype="2" conaffinity="1" solref=".002 1" solimp=".99 .999 .0001" mass="0" />
+      <geom name="foot0" type="box" size="0.003 0.0135 0.003" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0.692 -0.0315 -0.09829012139" rgba=".84 .59 .3 1" />
+      <geom name="foot1" type="box" size="0.003 0.0135 0.003" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0.692 0.0315 -0.09829012139" rgba=".84 .59 .3 1" />
+      <geom name="bridge" type="mesh" mesh="bridge" rgba=".84 .59 .3 1" group="0" contype="2" conaffinity="1" solref=".002 1" solimp=".99 .999 .0001" mass="0" />
+      <geom name="neck" type="capsule" size="0.01344" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" group="3" rgba="0 0 0 0" fromto="-0.1173 0 -0.02169078268 0.3015048544 0 -0.02169078268" />
+      <geom name="heel" type="capsule" size="0.01344" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" fromto="0.3015048544 0 -0.02169078268 0.3015048544 0 -0.1269801214" rgba=".57 .195 .052 1" />
+      <site name="thumb" pos="0.1518 0 -0.03513078268" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="upper" type="ellipsoid" size="0.1466019417 0.16422 0.03775" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" group="3" rgba="0 0 0 0" pos="0.4041262136 0 -0.1269801214" />
+      <geom name="waist" type="ellipsoid" size="0.1466019417 0.09936 0.03775" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" group="3" rgba="0 0 0 0" pos="0.609368932 0 -0.1269801214" />
+      <geom name="lower" type="ellipsoid" size="0.1759223301 0.207 0.03775" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" group="3" rgba="0 0 0 0" pos="0.8366019417 0 -0.1269801214" />
+      <geom name="endpin" type="capsule" size="0.006" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" fromto="0.9905339806 0 -0.1269801214 1.286524272 0 -0.1269801214" friction=".9 .005 .0001" rgba=".25 .26 .28 1" />
+      <site name="endpin_tip" pos="1.292524272 0 -0.1269801214" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <site name="chest" pos="0.4041262136 0 -0.1647301214" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <site name="knee_negative" pos="0.8366019417 -0.207 -0.1269801214" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <site name="knee_positive" pos="0.8366019417 0.207 -0.1269801214" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom type="mesh" mesh="body" rgba=".57 .195 .052 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.2575243 -0.0069 -0.09829012 0.2648544 -0.0621 -0.09829012" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.2648544 -0.0621 -0.09829012 0.2868447 -0.1104 -0.09829012" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.2868447 -0.1104 -0.09829012 0.3234951 -0.14559 -0.09829012" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.3234951 -0.14559 -0.09829012 0.3674757 -0.16422 -0.09829012" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.3674757 -0.16422 -0.09829012 0.4041262 -0.1656 -0.09829012" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.4041262 -0.1656 -0.09829012 0.4554369 -0.15594 -0.09829012" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.4554369 -0.15594 -0.09829012 0.4994175 -0.13248 -0.09829012" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.4994175 -0.13248 -0.09829012 0.5214078 -0.13317 -0.09829012" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.5214078 -0.13317 -0.09829012 0.5287379 -0.14352 -0.09829012" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.5287379 -0.14352 -0.09829012 0.5433981 -0.11799 -0.09829012" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.5433981 -0.11799 -0.09829012 0.5653883 -0.10557 -0.09829012" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.5653883 -0.10557 -0.09829012 0.5947087 -0.10212 -0.09829012" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.5947087 -0.10212 -0.09829012 0.6240291 -0.10557 -0.09829012" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.6240291 -0.10557 -0.09829012 0.6533495 -0.1173 -0.09829012" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.6533495 -0.1173 -0.09829012 0.6680097 -0.1449 -0.09829012" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.6680097 -0.1449 -0.09829012 0.6753398 -0.13248 -0.09829012" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.6753398 -0.13248 -0.09829012 0.7046602 -0.15663 -0.09829012" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.7046602 -0.15663 -0.09829012 0.7559709 -0.18699 -0.09829012" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.7559709 -0.18699 -0.09829012 0.8072816 -0.20286 -0.09829012" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.8072816 -0.20286 -0.09829012 0.8585922 -0.207 -0.09829012" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.8585922 -0.207 -0.09829012 0.9025728 -0.2001 -0.09829012" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.9025728 -0.2001 -0.09829012 0.9465534 -0.17664 -0.09829012" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.9465534 -0.17664 -0.09829012 0.9832039 -0.13455 -0.09829012" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.9832039 -0.13455 -0.09829012 1.005194 -0.08142 -0.09829012" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="1.005194 -0.08142 -0.09829012 1.012524 -0.0069 -0.09829012" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.2575243 -0.0069 -0.1647301 0.2648544 -0.0621 -0.1647301" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.2648544 -0.0621 -0.1647301 0.2868447 -0.1104 -0.1647301" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.2868447 -0.1104 -0.1647301 0.3234951 -0.14559 -0.1647301" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.3234951 -0.14559 -0.1647301 0.3674757 -0.16422 -0.1647301" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.3674757 -0.16422 -0.1647301 0.4041262 -0.1656 -0.1647301" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.4041262 -0.1656 -0.1647301 0.4554369 -0.15594 -0.1647301" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.4554369 -0.15594 -0.1647301 0.4994175 -0.13248 -0.1647301" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.4994175 -0.13248 -0.1647301 0.5214078 -0.13317 -0.1647301" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.5214078 -0.13317 -0.1647301 0.5287379 -0.14352 -0.1647301" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.5287379 -0.14352 -0.1647301 0.5433981 -0.11799 -0.1647301" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.5433981 -0.11799 -0.1647301 0.5653883 -0.10557 -0.1647301" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.5653883 -0.10557 -0.1647301 0.5947087 -0.10212 -0.1647301" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.5947087 -0.10212 -0.1647301 0.6240291 -0.10557 -0.1647301" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.6240291 -0.10557 -0.1647301 0.6533495 -0.1173 -0.1647301" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.6533495 -0.1173 -0.1647301 0.6680097 -0.1449 -0.1647301" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.6680097 -0.1449 -0.1647301 0.6753398 -0.13248 -0.1647301" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.6753398 -0.13248 -0.1647301 0.7046602 -0.15663 -0.1647301" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.7046602 -0.15663 -0.1647301 0.7559709 -0.18699 -0.1647301" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.7559709 -0.18699 -0.1647301 0.8072816 -0.20286 -0.1647301" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.8072816 -0.20286 -0.1647301 0.8585922 -0.207 -0.1647301" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.8585922 -0.207 -0.1647301 0.9025728 -0.2001 -0.1647301" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.9025728 -0.2001 -0.1647301 0.9465534 -0.17664 -0.1647301" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.9465534 -0.17664 -0.1647301 0.9832039 -0.13455 -0.1647301" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.9832039 -0.13455 -0.1647301 1.005194 -0.08142 -0.1647301" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="1.005194 -0.08142 -0.1647301 1.012524 -0.0069 -0.1647301" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.5844466 -0.06624 -0.09346012 0.5903107 -0.05796 -0.09346012" size="0.0041400000000000005" rgba=".09 .073 .069 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.5903107 -0.05796 -0.09346012 0.5983738 -0.05796 -0.09346012" size="0.0041400000000000005" rgba=".09 .073 .069 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.5983738 -0.05796 -0.09346012 0.6218301 -0.07107 -0.09346012" size="0.0041400000000000005" rgba=".09 .073 .069 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.6218301 -0.07107 -0.09346012 0.689267 -0.08142 -0.09346012" size="0.0041400000000000005" rgba=".09 .073 .069 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.689267 -0.08142 -0.09346012 0.7266505 -0.10074 -0.09346012" size="0.0041400000000000005" rgba=".09 .073 .069 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.7266505 -0.10074 -0.09346012 0.7266505 -0.1104 -0.09346012" size="0.0041400000000000005" rgba=".09 .073 .069 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.7266505 -0.1104 -0.09346012 0.7207864 -0.11316 -0.09346012" size="0.0041400000000000005" rgba=".09 .073 .069 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.2575243 0.0069 -0.09829012 0.2648544 0.0621 -0.09829012" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.2648544 0.0621 -0.09829012 0.2868447 0.1104 -0.09829012" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.2868447 0.1104 -0.09829012 0.3234951 0.14559 -0.09829012" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.3234951 0.14559 -0.09829012 0.3674757 0.16422 -0.09829012" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.3674757 0.16422 -0.09829012 0.4041262 0.1656 -0.09829012" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.4041262 0.1656 -0.09829012 0.4554369 0.15594 -0.09829012" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.4554369 0.15594 -0.09829012 0.4994175 0.13248 -0.09829012" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.4994175 0.13248 -0.09829012 0.5214078 0.13317 -0.09829012" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.5214078 0.13317 -0.09829012 0.5287379 0.14352 -0.09829012" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.5287379 0.14352 -0.09829012 0.5433981 0.11799 -0.09829012" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.5433981 0.11799 -0.09829012 0.5653883 0.10557 -0.09829012" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.5653883 0.10557 -0.09829012 0.5947087 0.10212 -0.09829012" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.5947087 0.10212 -0.09829012 0.6240291 0.10557 -0.09829012" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.6240291 0.10557 -0.09829012 0.6533495 0.1173 -0.09829012" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.6533495 0.1173 -0.09829012 0.6680097 0.1449 -0.09829012" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.6680097 0.1449 -0.09829012 0.6753398 0.13248 -0.09829012" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.6753398 0.13248 -0.09829012 0.7046602 0.15663 -0.09829012" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.7046602 0.15663 -0.09829012 0.7559709 0.18699 -0.09829012" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.7559709 0.18699 -0.09829012 0.8072816 0.20286 -0.09829012" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.8072816 0.20286 -0.09829012 0.8585922 0.207 -0.09829012" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.8585922 0.207 -0.09829012 0.9025728 0.2001 -0.09829012" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.9025728 0.2001 -0.09829012 0.9465534 0.17664 -0.09829012" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.9465534 0.17664 -0.09829012 0.9832039 0.13455 -0.09829012" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.9832039 0.13455 -0.09829012 1.005194 0.08142 -0.09829012" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="1.005194 0.08142 -0.09829012 1.012524 0.0069 -0.09829012" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.2575243 0.0069 -0.1647301 0.2648544 0.0621 -0.1647301" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.2648544 0.0621 -0.1647301 0.2868447 0.1104 -0.1647301" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.2868447 0.1104 -0.1647301 0.3234951 0.14559 -0.1647301" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.3234951 0.14559 -0.1647301 0.3674757 0.16422 -0.1647301" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.3674757 0.16422 -0.1647301 0.4041262 0.1656 -0.1647301" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.4041262 0.1656 -0.1647301 0.4554369 0.15594 -0.1647301" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.4554369 0.15594 -0.1647301 0.4994175 0.13248 -0.1647301" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.4994175 0.13248 -0.1647301 0.5214078 0.13317 -0.1647301" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.5214078 0.13317 -0.1647301 0.5287379 0.14352 -0.1647301" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.5287379 0.14352 -0.1647301 0.5433981 0.11799 -0.1647301" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.5433981 0.11799 -0.1647301 0.5653883 0.10557 -0.1647301" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.5653883 0.10557 -0.1647301 0.5947087 0.10212 -0.1647301" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.5947087 0.10212 -0.1647301 0.6240291 0.10557 -0.1647301" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.6240291 0.10557 -0.1647301 0.6533495 0.1173 -0.1647301" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.6533495 0.1173 -0.1647301 0.6680097 0.1449 -0.1647301" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.6680097 0.1449 -0.1647301 0.6753398 0.13248 -0.1647301" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.6753398 0.13248 -0.1647301 0.7046602 0.15663 -0.1647301" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.7046602 0.15663 -0.1647301 0.7559709 0.18699 -0.1647301" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.7559709 0.18699 -0.1647301 0.8072816 0.20286 -0.1647301" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.8072816 0.20286 -0.1647301 0.8585922 0.207 -0.1647301" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.8585922 0.207 -0.1647301 0.9025728 0.2001 -0.1647301" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.9025728 0.2001 -0.1647301 0.9465534 0.17664 -0.1647301" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.9465534 0.17664 -0.1647301 0.9832039 0.13455 -0.1647301" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.9832039 0.13455 -0.1647301 1.005194 0.08142 -0.1647301" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="1.005194 0.08142 -0.1647301 1.012524 0.0069 -0.1647301" size="0.0027600000000000003" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.5844466 0.06624 -0.09346012 0.5903107 0.05796 -0.09346012" size="0.0041400000000000005" rgba=".09 .073 .069 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.5903107 0.05796 -0.09346012 0.5983738 0.05796 -0.09346012" size="0.0041400000000000005" rgba=".09 .073 .069 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.5983738 0.05796 -0.09346012 0.6218301 0.07107 -0.09346012" size="0.0041400000000000005" rgba=".09 .073 .069 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.6218301 0.07107 -0.09346012 0.689267 0.08142 -0.09346012" size="0.0041400000000000005" rgba=".09 .073 .069 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.689267 0.08142 -0.09346012 0.7266505 0.10074 -0.09346012" size="0.0041400000000000005" rgba=".09 .073 .069 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.7266505 0.10074 -0.09346012 0.7266505 0.1104 -0.09346012" size="0.0041400000000000005" rgba=".09 .073 .069 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.7266505 0.1104 -0.09346012 0.7207864 0.11316 -0.09346012" size="0.0041400000000000005" rgba=".09 .073 .069 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="-0.1173 0 -0.02169078 0.3015049 0 -0.02169078" size="0.01344" rgba=".57 .195 .052 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="-0.14835 0 -0.02169078 -0.1311 0 -0.02169078" size="0.021504000000000002" rgba=".86 .49 .17 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.7799691 0 -0.07678612 0.9880891 0 -0.08485012" size="0.01344" rgba=".09 .073 .069 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="-0.0276 0 -0.02169078 -0.0276 0.048384 -0.02169078" size="0.0043008000000000005" rgba=".09 .073 .069 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0 -0.011 -0.0009836088 -0.0276 0 -0.02169078" size="0.0007199999999999999" rgba=".99 .76 .36 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.6898771 -0.0235 -0.004626226 0.7799691 -0.00893 -0.06670612" size="0.0007199999999999999" rgba=".99 .76 .36 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="-0.05313 0 -0.02169078 -0.05313 -0.048384 -0.02169078" size="0.0043008000000000005" rgba=".09 .073 .069 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0 -0.003666667 -0.0001085179 -0.05313 0 -0.02169078" size="0.000605" rgba=".99 .76 .36 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.6899873 -0.007833333 -0.0004968384 0.7799691 -0.002976667 -0.06670612" size="0.000605" rgba=".99 .76 .36 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="-0.07866 0 -0.02169078 -0.07866 0.048384 -0.02169078" size="0.0043008000000000005" rgba=".09 .073 .069 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0 0.003666667 -0.0001085179 -0.07866 0 -0.02169078" size="0.00044" rgba=".99 .76 .36 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.6899873 0.007833333 -0.0004968384 0.7799691 0.002976667 -0.06670612" size="0.00044" rgba=".99 .76 .36 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="-0.10419 0 -0.02169078 -0.10419 -0.048384 -0.02169078" size="0.0043008000000000005" rgba=".09 .073 .069 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0 0.011 -0.0009836088 -0.10419 0 -0.02169078" size="0.000375" rgba=".99 .76 .36 1" contype="0" conaffinity="0" density="0" group="2" />
+      <geom type="capsule" fromto="0.6898771 0.0235 -0.004626226 0.7799691 0.00893 -0.06670612" size="0.000375" rgba=".99 .76 .36 1" contype="0" conaffinity="0" density="0" group="2" />
+    </body>
+  </worldbody>
+  <deformable>
+    <flex name="string0" dim="1" radius="0.00072" rgba=".94 .78 .46 1" body="string0_0 string0_1 string0_2 string0_3 string0_4 string0_5 string0_6 string0_7 string0_8 string0_9 string0_10 string0_11 string0_12 string0_13 string0_14 string0_15 string0_16 string0_17 string0_18 string0_19 string0_20 string0_21 string0_22 string0_23 string0_24 string0_25 string0_26 string0_27 string0_28" element="0 1 1 2 2 3 3 4 4 5 5 6 6 7 7 8 8 9 9 10 10 11 11 12 12 13 13 14 14 15 15 16 16 17 17 18 18 19 19 20 20 21 21 22 22 23 23 24 24 25 25 26 26 27 27 28">
+      <edge damping="0.01" />
+      <contact priority="4" contype="2" conaffinity="1" selfcollide="none" solref="0.0001 1" solimp="0.9999 0.9999 1e-05" friction="0.35 0.001 0.0001" />
+    </flex>
+    <flex name="string1" dim="1" radius="0.000605" rgba=".94 .78 .46 1" body="string1_0 string1_1 string1_2 string1_3 string1_4 string1_5 string1_6 string1_7 string1_8 string1_9 string1_10 string1_11 string1_12 string1_13 string1_14 string1_15 string1_16 string1_17 string1_18 string1_19 string1_20 string1_21 string1_22 string1_23 string1_24 string1_25 string1_26 string1_27 string1_28" element="0 1 1 2 2 3 3 4 4 5 5 6 6 7 7 8 8 9 9 10 10 11 11 12 12 13 13 14 14 15 15 16 16 17 17 18 18 19 19 20 20 21 21 22 22 23 23 24 24 25 25 26 26 27 27 28">
+      <edge damping="0.01" />
+      <contact priority="4" contype="2" conaffinity="1" selfcollide="none" solref="0.0001 1" solimp="0.9999 0.9999 1e-05" friction="0.35 0.001 0.0001" />
+    </flex>
+    <flex name="string2" dim="1" radius="0.00044" rgba=".94 .78 .46 1" body="string2_0 string2_1 string2_2 string2_3 string2_4 string2_5 string2_6 string2_7 string2_8 string2_9 string2_10 string2_11 string2_12 string2_13 string2_14 string2_15 string2_16 string2_17 string2_18 string2_19 string2_20 string2_21 string2_22 string2_23 string2_24 string2_25 string2_26 string2_27 string2_28" element="0 1 1 2 2 3 3 4 4 5 5 6 6 7 7 8 8 9 9 10 10 11 11 12 12 13 13 14 14 15 15 16 16 17 17 18 18 19 19 20 20 21 21 22 22 23 23 24 24 25 25 26 26 27 27 28">
+      <edge damping="0.01" />
+      <contact priority="4" contype="2" conaffinity="1" selfcollide="none" solref="0.0001 1" solimp="0.9999 0.9999 1e-05" friction="0.35 0.001 0.0001" />
+    </flex>
+    <flex name="string3" dim="1" radius="0.000375" rgba=".94 .78 .46 1" body="string3_0 string3_1 string3_2 string3_3 string3_4 string3_5 string3_6 string3_7 string3_8 string3_9 string3_10 string3_11 string3_12 string3_13 string3_14 string3_15 string3_16 string3_17 string3_18 string3_19 string3_20 string3_21 string3_22 string3_23 string3_24 string3_25 string3_26 string3_27 string3_28" element="0 1 1 2 2 3 3 4 4 5 5 6 6 7 7 8 8 9 9 10 10 11 11 12 12 13 13 14 14 15 15 16 16 17 17 18 18 19 19 20 20 21 21 22 22 23 23 24 24 25 25 26 26 27 27 28">
+      <edge damping="0.01" />
+      <contact priority="4" contype="2" conaffinity="1" selfcollide="none" solref="0.0001 1" solimp="0.9999 0.9999 1e-05" friction="0.35 0.001 0.0001" />
+    </flex>
+  </deformable>
+  <tendon>
+    <fixed name="string0_down_0" springlength="0" stiffness="5006.104516" damping="0.02">
+      <joint joint="string0_1_down" coef="1" />
+    </fixed>
+    <fixed name="string0_side_0" springlength="0" stiffness="5006.104516" damping="0.02">
+      <joint joint="string0_1_side" coef="1" />
+    </fixed>
+    <fixed name="string0_down_1" springlength="0" stiffness="20568.82771" damping="0.02">
+      <joint joint="string0_1_down" coef="-1" />
+      <joint joint="string0_2_down" coef="1" />
+    </fixed>
+    <fixed name="string0_side_1" springlength="0" stiffness="20568.82771" damping="0.02">
+      <joint joint="string0_1_side" coef="-1" />
+      <joint joint="string0_2_side" coef="1" />
+    </fixed>
+    <fixed name="string0_down_2" springlength="0" stiffness="16809.52932" damping="0.02">
+      <joint joint="string0_2_down" coef="-1" />
+      <joint joint="string0_3_down" coef="1" />
+    </fixed>
+    <fixed name="string0_side_2" springlength="0" stiffness="16809.52932" damping="0.02">
+      <joint joint="string0_2_side" coef="-1" />
+      <joint joint="string0_3_side" coef="1" />
+    </fixed>
+    <fixed name="string0_down_3" springlength="0" stiffness="13832.54007" damping="0.02">
+      <joint joint="string0_3_down" coef="-1" />
+      <joint joint="string0_4_down" coef="1" />
+    </fixed>
+    <fixed name="string0_side_3" springlength="0" stiffness="13832.54007" damping="0.02">
+      <joint joint="string0_3_side" coef="-1" />
+      <joint joint="string0_4_side" coef="1" />
+    </fixed>
+    <fixed name="string0_down_4" springlength="0" stiffness="11478.67396" damping="0.02">
+      <joint joint="string0_4_down" coef="-1" />
+      <joint joint="string0_5_down" coef="1" />
+    </fixed>
+    <fixed name="string0_side_4" springlength="0" stiffness="11478.67396" damping="0.02">
+      <joint joint="string0_4_side" coef="-1" />
+      <joint joint="string0_5_side" coef="1" />
+    </fixed>
+    <fixed name="string0_down_5" springlength="0" stiffness="9622.064683" damping="0.02">
+      <joint joint="string0_5_down" coef="-1" />
+      <joint joint="string0_6_down" coef="1" />
+    </fixed>
+    <fixed name="string0_side_5" springlength="0" stiffness="9622.064683" damping="0.02">
+      <joint joint="string0_5_side" coef="-1" />
+      <joint joint="string0_6_side" coef="1" />
+    </fixed>
+    <fixed name="string0_down_6" springlength="0" stiffness="8163.43535" damping="0.02">
+      <joint joint="string0_6_down" coef="-1" />
+      <joint joint="string0_7_down" coef="1" />
+    </fixed>
+    <fixed name="string0_side_6" springlength="0" stiffness="8163.43535" damping="0.02">
+      <joint joint="string0_6_side" coef="-1" />
+      <joint joint="string0_7_side" coef="1" />
+    </fixed>
+    <fixed name="string0_down_7" springlength="0" stiffness="7024.789906" damping="0.02">
+      <joint joint="string0_7_down" coef="-1" />
+      <joint joint="string0_8_down" coef="1" />
+    </fixed>
+    <fixed name="string0_side_7" springlength="0" stiffness="7024.789906" damping="0.02">
+      <joint joint="string0_7_side" coef="-1" />
+      <joint joint="string0_8_side" coef="1" />
+    </fixed>
+    <fixed name="string0_down_8" springlength="0" stiffness="6145.24253" damping="0.02">
+      <joint joint="string0_8_down" coef="-1" />
+      <joint joint="string0_9_down" coef="1" />
+    </fixed>
+    <fixed name="string0_side_8" springlength="0" stiffness="6145.24253" damping="0.02">
+      <joint joint="string0_8_side" coef="-1" />
+      <joint joint="string0_9_side" coef="1" />
+    </fixed>
+    <fixed name="string0_down_9" springlength="0" stiffness="5766.353737" damping="0.02">
+      <joint joint="string0_9_down" coef="-1" />
+      <joint joint="string0_10_down" coef="1" />
+    </fixed>
+    <fixed name="string0_side_9" springlength="0" stiffness="5766.353737" damping="0.02">
+      <joint joint="string0_9_side" coef="-1" />
+      <joint joint="string0_10_side" coef="1" />
+    </fixed>
+    <fixed name="string0_down_10" springlength="0" stiffness="5267.500168" damping="0.02">
+      <joint joint="string0_10_down" coef="-1" />
+      <joint joint="string0_11_down" coef="1" />
+    </fixed>
+    <fixed name="string0_side_10" springlength="0" stiffness="5267.500168" damping="0.02">
+      <joint joint="string0_10_side" coef="-1" />
+      <joint joint="string0_11_side" coef="1" />
+    </fixed>
+    <fixed name="string0_down_11" springlength="0" stiffness="4913.092952" damping="0.02">
+      <joint joint="string0_11_down" coef="-1" />
+      <joint joint="string0_12_down" coef="1" />
+    </fixed>
+    <fixed name="string0_side_11" springlength="0" stiffness="4913.092952" damping="0.02">
+      <joint joint="string0_11_side" coef="-1" />
+      <joint joint="string0_12_side" coef="1" />
+    </fixed>
+    <fixed name="string0_down_12" springlength="0" stiffness="4685.953085" damping="0.02">
+      <joint joint="string0_12_down" coef="-1" />
+      <joint joint="string0_13_down" coef="1" />
+    </fixed>
+    <fixed name="string0_side_12" springlength="0" stiffness="4685.953085" damping="0.02">
+      <joint joint="string0_12_side" coef="-1" />
+      <joint joint="string0_13_side" coef="1" />
+    </fixed>
+    <fixed name="string0_down_13" springlength="0" stiffness="4575.070529" damping="0.02">
+      <joint joint="string0_13_down" coef="-1" />
+      <joint joint="string0_14_down" coef="1" />
+    </fixed>
+    <fixed name="string0_side_13" springlength="0" stiffness="4575.070529" damping="0.02">
+      <joint joint="string0_13_side" coef="-1" />
+      <joint joint="string0_14_side" coef="1" />
+    </fixed>
+    <fixed name="string0_down_14" springlength="0" stiffness="4575.070529" damping="0.02">
+      <joint joint="string0_14_down" coef="-1" />
+      <joint joint="string0_15_down" coef="1" />
+    </fixed>
+    <fixed name="string0_side_14" springlength="0" stiffness="4575.070529" damping="0.02">
+      <joint joint="string0_14_side" coef="-1" />
+      <joint joint="string0_15_side" coef="1" />
+    </fixed>
+    <fixed name="string0_down_15" springlength="0" stiffness="4685.953085" damping="0.02">
+      <joint joint="string0_15_down" coef="-1" />
+      <joint joint="string0_16_down" coef="1" />
+    </fixed>
+    <fixed name="string0_side_15" springlength="0" stiffness="4685.953085" damping="0.02">
+      <joint joint="string0_15_side" coef="-1" />
+      <joint joint="string0_16_side" coef="1" />
+    </fixed>
+    <fixed name="string0_down_16" springlength="0" stiffness="4913.092952" damping="0.02">
+      <joint joint="string0_16_down" coef="-1" />
+      <joint joint="string0_17_down" coef="1" />
+    </fixed>
+    <fixed name="string0_side_16" springlength="0" stiffness="4913.092952" damping="0.02">
+      <joint joint="string0_16_side" coef="-1" />
+      <joint joint="string0_17_side" coef="1" />
+    </fixed>
+    <fixed name="string0_down_17" springlength="0" stiffness="5267.500168" damping="0.02">
+      <joint joint="string0_17_down" coef="-1" />
+      <joint joint="string0_18_down" coef="1" />
+    </fixed>
+    <fixed name="string0_side_17" springlength="0" stiffness="5267.500168" damping="0.02">
+      <joint joint="string0_17_side" coef="-1" />
+      <joint joint="string0_18_side" coef="1" />
+    </fixed>
+    <fixed name="string0_down_18" springlength="0" stiffness="5766.353737" damping="0.02">
+      <joint joint="string0_18_down" coef="-1" />
+      <joint joint="string0_19_down" coef="1" />
+    </fixed>
+    <fixed name="string0_side_18" springlength="0" stiffness="5766.353737" damping="0.02">
+      <joint joint="string0_18_side" coef="-1" />
+      <joint joint="string0_19_side" coef="1" />
+    </fixed>
+    <fixed name="string0_down_19" springlength="0" stiffness="6145.24253" damping="0.02">
+      <joint joint="string0_19_down" coef="-1" />
+      <joint joint="string0_20_down" coef="1" />
+    </fixed>
+    <fixed name="string0_side_19" springlength="0" stiffness="6145.24253" damping="0.02">
+      <joint joint="string0_19_side" coef="-1" />
+      <joint joint="string0_20_side" coef="1" />
+    </fixed>
+    <fixed name="string0_down_20" springlength="0" stiffness="7024.789906" damping="0.02">
+      <joint joint="string0_20_down" coef="-1" />
+      <joint joint="string0_21_down" coef="1" />
+    </fixed>
+    <fixed name="string0_side_20" springlength="0" stiffness="7024.789906" damping="0.02">
+      <joint joint="string0_20_side" coef="-1" />
+      <joint joint="string0_21_side" coef="1" />
+    </fixed>
+    <fixed name="string0_down_21" springlength="0" stiffness="8163.43535" damping="0.02">
+      <joint joint="string0_21_down" coef="-1" />
+      <joint joint="string0_22_down" coef="1" />
+    </fixed>
+    <fixed name="string0_side_21" springlength="0" stiffness="8163.43535" damping="0.02">
+      <joint joint="string0_21_side" coef="-1" />
+      <joint joint="string0_22_side" coef="1" />
+    </fixed>
+    <fixed name="string0_down_22" springlength="0" stiffness="9622.064683" damping="0.02">
+      <joint joint="string0_22_down" coef="-1" />
+      <joint joint="string0_23_down" coef="1" />
+    </fixed>
+    <fixed name="string0_side_22" springlength="0" stiffness="9622.064683" damping="0.02">
+      <joint joint="string0_22_side" coef="-1" />
+      <joint joint="string0_23_side" coef="1" />
+    </fixed>
+    <fixed name="string0_down_23" springlength="0" stiffness="11478.67396" damping="0.02">
+      <joint joint="string0_23_down" coef="-1" />
+      <joint joint="string0_24_down" coef="1" />
+    </fixed>
+    <fixed name="string0_side_23" springlength="0" stiffness="11478.67396" damping="0.02">
+      <joint joint="string0_23_side" coef="-1" />
+      <joint joint="string0_24_side" coef="1" />
+    </fixed>
+    <fixed name="string0_down_24" springlength="0" stiffness="13832.54007" damping="0.02">
+      <joint joint="string0_24_down" coef="-1" />
+      <joint joint="string0_25_down" coef="1" />
+    </fixed>
+    <fixed name="string0_side_24" springlength="0" stiffness="13832.54007" damping="0.02">
+      <joint joint="string0_24_side" coef="-1" />
+      <joint joint="string0_25_side" coef="1" />
+    </fixed>
+    <fixed name="string0_down_25" springlength="0" stiffness="16809.52932" damping="0.02">
+      <joint joint="string0_25_down" coef="-1" />
+      <joint joint="string0_26_down" coef="1" />
+    </fixed>
+    <fixed name="string0_side_25" springlength="0" stiffness="16809.52932" damping="0.02">
+      <joint joint="string0_25_side" coef="-1" />
+      <joint joint="string0_26_side" coef="1" />
+    </fixed>
+    <fixed name="string0_down_26" springlength="0" stiffness="20568.82771" damping="0.02">
+      <joint joint="string0_26_down" coef="-1" />
+      <joint joint="string0_27_down" coef="1" />
+    </fixed>
+    <fixed name="string0_side_26" springlength="0" stiffness="20568.82771" damping="0.02">
+      <joint joint="string0_26_side" coef="-1" />
+      <joint joint="string0_27_side" coef="1" />
+    </fixed>
+    <fixed name="string0_down_27" springlength="0" stiffness="5006.104516" damping="0.02">
+      <joint joint="string0_27_down" coef="-1" />
+    </fixed>
+    <fixed name="string0_side_27" springlength="0" stiffness="5006.104516" damping="0.02">
+      <joint joint="string0_27_side" coef="-1" />
+    </fixed>
+    <fixed name="string0_bend_down_1" springlength="0" stiffness="0.01377697443">
+      <joint joint="string0_1_down" coef="-148.0796857" />
+      <joint joint="string0_2_down" coef="119.0941785" />
+    </fixed>
+    <fixed name="string0_bend_side_1" springlength="0" stiffness="0.01377697443">
+      <joint joint="string0_1_side" coef="-148.0796857" />
+      <joint joint="string0_2_side" coef="119.0941785" />
+    </fixed>
+    <fixed name="string0_bend_down_2" springlength="0" stiffness="0.0316521909">
+      <joint joint="string0_1_down" coef="119.0941785" />
+      <joint joint="string0_2_down" coef="-216.4218975" />
+      <joint joint="string0_3_down" coef="97.32771904" />
+    </fixed>
+    <fixed name="string0_bend_side_2" springlength="0" stiffness="0.0316521909">
+      <joint joint="string0_1_side" coef="119.0941785" />
+      <joint joint="string0_2_side" coef="-216.4218975" />
+      <joint joint="string0_3_side" coef="97.32771904" />
+    </fixed>
+    <fixed name="string0_bend_down_3" springlength="0" stiffness="0.02596559562">
+      <joint joint="string0_2_down" coef="97.32771904" />
+      <joint joint="string0_3_down" coef="-177.418574" />
+      <joint joint="string0_4_down" coef="80.09085493" />
+    </fixed>
+    <fixed name="string0_bend_side_3" springlength="0" stiffness="0.02596559562">
+      <joint joint="string0_2_side" coef="97.32771904" />
+      <joint joint="string0_3_side" coef="-177.418574" />
+      <joint joint="string0_4_side" coef="80.09085493" />
+    </fixed>
+    <fixed name="string0_bend_down_4" springlength="0" stiffness="0.02146542898">
+      <joint joint="string0_3_down" coef="80.09085493" />
+      <joint joint="string0_4_down" coef="-146.5527488" />
+      <joint joint="string0_5_down" coef="66.46189391" />
+    </fixed>
+    <fixed name="string0_bend_side_4" springlength="0" stiffness="0.02146542898">
+      <joint joint="string0_3_side" coef="80.09085493" />
+      <joint joint="string0_4_side" coef="-146.5527488" />
+      <joint joint="string0_5_side" coef="66.46189391" />
+    </fixed>
+    <fixed name="string0_bend_down_5" springlength="0" stiffness="0.01791105738">
+      <joint joint="string0_4_down" coef="66.46189391" />
+      <joint joint="string0_5_down" coef="-122.17396" />
+      <joint joint="string0_6_down" coef="55.71206609" />
+    </fixed>
+    <fixed name="string0_bend_side_5" springlength="0" stiffness="0.01791105738">
+      <joint joint="string0_4_side" coef="66.46189391" />
+      <joint joint="string0_5_side" coef="-122.17396" />
+      <joint joint="string0_6_side" coef="55.71206609" />
+    </fixed>
+    <fixed name="string0_bend_down_6" springlength="0" stiffness="0.01511242091">
+      <joint joint="string0_5_down" coef="55.71206609" />
+      <joint joint="string0_6_down" coef="-102.9786211" />
+      <joint joint="string0_7_down" coef="47.26655501" />
+    </fixed>
+    <fixed name="string0_bend_side_6" springlength="0" stiffness="0.01511242091">
+      <joint joint="string0_5_side" coef="55.71206609" />
+      <joint joint="string0_6_side" coef="-102.9786211" />
+      <joint joint="string0_7_side" coef="47.26655501" />
+    </fixed>
+    <fixed name="string0_bend_down_7" springlength="0" stiffness="0.01291987046">
+      <joint joint="string0_6_down" coef="47.26655501" />
+      <joint joint="string0_7_down" coef="-87.94031604" />
+      <joint joint="string0_8_down" coef="40.67376103" />
+    </fixed>
+    <fixed name="string0_bend_side_7" springlength="0" stiffness="0.01291987046">
+      <joint joint="string0_6_side" coef="47.26655501" />
+      <joint joint="string0_7_side" coef="-87.94031604" />
+      <joint joint="string0_8_side" coef="40.67376103" />
+    </fixed>
+    <fixed name="string0_bend_down_8" springlength="0" stiffness="0.01121616563">
+      <joint joint="string0_7_down" coef="40.67376103" />
+      <joint joint="string0_8_down" coef="-76.25491426" />
+      <joint joint="string0_9_down" coef="35.58115323" />
+    </fixed>
+    <fixed name="string0_bend_side_8" springlength="0" stiffness="0.01121616563">
+      <joint joint="string0_7_side" coef="40.67376103" />
+      <joint joint="string0_8_side" coef="-76.25491426" />
+      <joint joint="string0_9_side" coef="35.58115323" />
+    </fixed>
+    <fixed name="string0_bend_down_9" springlength="0" stiffness="0.01017956534">
+      <joint joint="string0_8_down" coef="35.58115323" />
+      <joint joint="string0_9_down" coef="-68.96852809" />
+      <joint joint="string0_10_down" coef="33.38737486" />
+    </fixed>
+    <fixed name="string0_bend_side_9" springlength="0" stiffness="0.01017956534">
+      <joint joint="string0_8_side" coef="35.58115323" />
+      <joint joint="string0_9_side" coef="-68.96852809" />
+      <joint joint="string0_10_side" coef="33.38737486" />
+    </fixed>
+    <fixed name="string0_bend_down_10" springlength="0" stiffness="0.009419709302">
+      <joint joint="string0_9_down" coef="33.38737486" />
+      <joint joint="string0_10_down" coef="-63.88637139" />
+      <joint joint="string0_11_down" coef="30.49899654" />
+    </fixed>
+    <fixed name="string0_bend_side_10" springlength="0" stiffness="0.009419709302">
+      <joint joint="string0_9_side" coef="33.38737486" />
+      <joint joint="string0_10_side" coef="-63.88637139" />
+      <joint joint="string0_11_side" coef="30.49899654" />
+    </fixed>
+    <fixed name="string0_bend_down_11" springlength="0" stiffness="0.008698519655">
+      <joint joint="string0_10_down" coef="30.49899654" />
+      <joint joint="string0_11_down" coef="-58.94596382" />
+      <joint joint="string0_12_down" coef="28.44696728" />
+    </fixed>
+    <fixed name="string0_bend_side_11" springlength="0" stiffness="0.008698519655">
+      <joint joint="string0_10_side" coef="30.49899654" />
+      <joint joint="string0_11_side" coef="-58.94596382" />
+      <joint joint="string0_12_side" coef="28.44696728" />
+    </fixed>
+    <fixed name="string0_bend_down_12" springlength="0" stiffness="0.00820698677">
+      <joint joint="string0_11_down" coef="28.44696728" />
+      <joint joint="string0_12_down" coef="-55.57878738" />
+      <joint joint="string0_13_down" coef="27.13182009" />
+    </fixed>
+    <fixed name="string0_bend_side_12" springlength="0" stiffness="0.00820698677">
+      <joint joint="string0_11_side" coef="28.44696728" />
+      <joint joint="string0_12_side" coef="-55.57878738" />
+      <joint joint="string0_13_side" coef="27.13182009" />
+    </fixed>
+    <fixed name="string0_bend_down_13" springlength="0" stiffness="0.007921284817">
+      <joint joint="string0_12_down" coef="27.13182009" />
+      <joint joint="string0_13_down" coef="-53.6216266" />
+      <joint joint="string0_14_down" coef="26.4898065" />
+    </fixed>
+    <fixed name="string0_bend_side_13" springlength="0" stiffness="0.007921284817">
+      <joint joint="string0_12_side" coef="27.13182009" />
+      <joint joint="string0_13_side" coef="-53.6216266" />
+      <joint joint="string0_14_side" coef="26.4898065" />
+    </fixed>
+    <fixed name="string0_bend_down_14" springlength="0" stiffness="0.007827565109">
+      <joint joint="string0_13_down" coef="26.4898065" />
+      <joint joint="string0_14_down" coef="-52.97961301" />
+      <joint joint="string0_15_down" coef="26.4898065" />
+    </fixed>
+    <fixed name="string0_bend_side_14" springlength="0" stiffness="0.007827565109">
+      <joint joint="string0_13_side" coef="26.4898065" />
+      <joint joint="string0_14_side" coef="-52.97961301" />
+      <joint joint="string0_15_side" coef="26.4898065" />
+    </fixed>
+    <fixed name="string0_bend_down_15" springlength="0" stiffness="0.007921284817">
+      <joint joint="string0_14_down" coef="26.4898065" />
+      <joint joint="string0_15_down" coef="-53.6216266" />
+      <joint joint="string0_16_down" coef="27.13182009" />
+    </fixed>
+    <fixed name="string0_bend_side_15" springlength="0" stiffness="0.007921284817">
+      <joint joint="string0_14_side" coef="26.4898065" />
+      <joint joint="string0_15_side" coef="-53.6216266" />
+      <joint joint="string0_16_side" coef="27.13182009" />
+    </fixed>
+    <fixed name="string0_bend_down_16" springlength="0" stiffness="0.00820698677">
+      <joint joint="string0_15_down" coef="27.13182009" />
+      <joint joint="string0_16_down" coef="-55.57878738" />
+      <joint joint="string0_17_down" coef="28.44696728" />
+    </fixed>
+    <fixed name="string0_bend_side_16" springlength="0" stiffness="0.00820698677">
+      <joint joint="string0_15_side" coef="27.13182009" />
+      <joint joint="string0_16_side" coef="-55.57878738" />
+      <joint joint="string0_17_side" coef="28.44696728" />
+    </fixed>
+    <fixed name="string0_bend_down_17" springlength="0" stiffness="0.008698519655">
+      <joint joint="string0_16_down" coef="28.44696728" />
+      <joint joint="string0_17_down" coef="-58.94596382" />
+      <joint joint="string0_18_down" coef="30.49899654" />
+    </fixed>
+    <fixed name="string0_bend_side_17" springlength="0" stiffness="0.008698519655">
+      <joint joint="string0_16_side" coef="28.44696728" />
+      <joint joint="string0_17_side" coef="-58.94596382" />
+      <joint joint="string0_18_side" coef="30.49899654" />
+    </fixed>
+    <fixed name="string0_bend_down_18" springlength="0" stiffness="0.009419709302">
+      <joint joint="string0_17_down" coef="30.49899654" />
+      <joint joint="string0_18_down" coef="-63.88637139" />
+      <joint joint="string0_19_down" coef="33.38737486" />
+    </fixed>
+    <fixed name="string0_bend_side_18" springlength="0" stiffness="0.009419709302">
+      <joint joint="string0_17_side" coef="30.49899654" />
+      <joint joint="string0_18_side" coef="-63.88637139" />
+      <joint joint="string0_19_side" coef="33.38737486" />
+    </fixed>
+    <fixed name="string0_bend_down_19" springlength="0" stiffness="0.01017956534">
+      <joint joint="string0_18_down" coef="33.38737486" />
+      <joint joint="string0_19_down" coef="-68.96852809" />
+      <joint joint="string0_20_down" coef="35.58115323" />
+    </fixed>
+    <fixed name="string0_bend_side_19" springlength="0" stiffness="0.01017956534">
+      <joint joint="string0_18_side" coef="33.38737486" />
+      <joint joint="string0_19_side" coef="-68.96852809" />
+      <joint joint="string0_20_side" coef="35.58115323" />
+    </fixed>
+    <fixed name="string0_bend_down_20" springlength="0" stiffness="0.01121616563">
+      <joint joint="string0_19_down" coef="35.58115323" />
+      <joint joint="string0_20_down" coef="-76.25491426" />
+      <joint joint="string0_21_down" coef="40.67376103" />
+    </fixed>
+    <fixed name="string0_bend_side_20" springlength="0" stiffness="0.01121616563">
+      <joint joint="string0_19_side" coef="35.58115323" />
+      <joint joint="string0_20_side" coef="-76.25491426" />
+      <joint joint="string0_21_side" coef="40.67376103" />
+    </fixed>
+    <fixed name="string0_bend_down_21" springlength="0" stiffness="0.01291987046">
+      <joint joint="string0_20_down" coef="40.67376103" />
+      <joint joint="string0_21_down" coef="-87.94031604" />
+      <joint joint="string0_22_down" coef="47.26655501" />
+    </fixed>
+    <fixed name="string0_bend_side_21" springlength="0" stiffness="0.01291987046">
+      <joint joint="string0_20_side" coef="40.67376103" />
+      <joint joint="string0_21_side" coef="-87.94031604" />
+      <joint joint="string0_22_side" coef="47.26655501" />
+    </fixed>
+    <fixed name="string0_bend_down_22" springlength="0" stiffness="0.01511242091">
+      <joint joint="string0_21_down" coef="47.26655501" />
+      <joint joint="string0_22_down" coef="-102.9786211" />
+      <joint joint="string0_23_down" coef="55.71206609" />
+    </fixed>
+    <fixed name="string0_bend_side_22" springlength="0" stiffness="0.01511242091">
+      <joint joint="string0_21_side" coef="47.26655501" />
+      <joint joint="string0_22_side" coef="-102.9786211" />
+      <joint joint="string0_23_side" coef="55.71206609" />
+    </fixed>
+    <fixed name="string0_bend_down_23" springlength="0" stiffness="0.01791105738">
+      <joint joint="string0_22_down" coef="55.71206609" />
+      <joint joint="string0_23_down" coef="-122.17396" />
+      <joint joint="string0_24_down" coef="66.46189391" />
+    </fixed>
+    <fixed name="string0_bend_side_23" springlength="0" stiffness="0.01791105738">
+      <joint joint="string0_22_side" coef="55.71206609" />
+      <joint joint="string0_23_side" coef="-122.17396" />
+      <joint joint="string0_24_side" coef="66.46189391" />
+    </fixed>
+    <fixed name="string0_bend_down_24" springlength="0" stiffness="0.02146542898">
+      <joint joint="string0_23_down" coef="66.46189391" />
+      <joint joint="string0_24_down" coef="-146.5527488" />
+      <joint joint="string0_25_down" coef="80.09085493" />
+    </fixed>
+    <fixed name="string0_bend_side_24" springlength="0" stiffness="0.02146542898">
+      <joint joint="string0_23_side" coef="66.46189391" />
+      <joint joint="string0_24_side" coef="-146.5527488" />
+      <joint joint="string0_25_side" coef="80.09085493" />
+    </fixed>
+    <fixed name="string0_bend_down_25" springlength="0" stiffness="0.02596559562">
+      <joint joint="string0_24_down" coef="80.09085493" />
+      <joint joint="string0_25_down" coef="-177.418574" />
+      <joint joint="string0_26_down" coef="97.32771904" />
+    </fixed>
+    <fixed name="string0_bend_side_25" springlength="0" stiffness="0.02596559562">
+      <joint joint="string0_24_side" coef="80.09085493" />
+      <joint joint="string0_25_side" coef="-177.418574" />
+      <joint joint="string0_26_side" coef="97.32771904" />
+    </fixed>
+    <fixed name="string0_bend_down_26" springlength="0" stiffness="0.0316521909">
+      <joint joint="string0_25_down" coef="97.32771904" />
+      <joint joint="string0_26_down" coef="-216.4218975" />
+      <joint joint="string0_27_down" coef="119.0941785" />
+    </fixed>
+    <fixed name="string0_bend_side_26" springlength="0" stiffness="0.0316521909">
+      <joint joint="string0_25_side" coef="97.32771904" />
+      <joint joint="string0_26_side" coef="-216.4218975" />
+      <joint joint="string0_27_side" coef="119.0941785" />
+    </fixed>
+    <fixed name="string0_bend_down_27" springlength="0" stiffness="0.01377697443">
+      <joint joint="string0_26_down" coef="119.0941785" />
+      <joint joint="string0_27_down" coef="-148.0796857" />
+    </fixed>
+    <fixed name="string0_bend_side_27" springlength="0" stiffness="0.01377697443">
+      <joint joint="string0_26_side" coef="119.0941785" />
+      <joint joint="string0_27_side" coef="-148.0796857" />
+    </fixed>
+    <fixed name="string1_down_0" springlength="0" stiffness="3265.557301" damping="0.02">
+      <joint joint="string1_1_down" coef="1" />
+    </fixed>
+    <fixed name="string1_side_0" springlength="0" stiffness="3265.557301" damping="0.02">
+      <joint joint="string1_1_side" coef="1" />
+    </fixed>
+    <fixed name="string1_down_1" springlength="0" stiffness="13417.35581" damping="0.02">
+      <joint joint="string1_1_down" coef="-1" />
+      <joint joint="string1_2_down" coef="1" />
+    </fixed>
+    <fixed name="string1_side_1" springlength="0" stiffness="13417.35581" damping="0.02">
+      <joint joint="string1_1_side" coef="-1" />
+      <joint joint="string1_2_side" coef="1" />
+    </fixed>
+    <fixed name="string1_down_2" springlength="0" stiffness="10965.1089" damping="0.02">
+      <joint joint="string1_2_down" coef="-1" />
+      <joint joint="string1_3_down" coef="1" />
+    </fixed>
+    <fixed name="string1_side_2" springlength="0" stiffness="10965.1089" damping="0.02">
+      <joint joint="string1_2_side" coef="-1" />
+      <joint joint="string1_3_side" coef="1" />
+    </fixed>
+    <fixed name="string1_down_3" springlength="0" stiffness="9023.174024" damping="0.02">
+      <joint joint="string1_3_down" coef="-1" />
+      <joint joint="string1_4_down" coef="1" />
+    </fixed>
+    <fixed name="string1_side_3" springlength="0" stiffness="9023.174024" damping="0.02">
+      <joint joint="string1_3_side" coef="-1" />
+      <joint joint="string1_4_side" coef="1" />
+    </fixed>
+    <fixed name="string1_down_4" springlength="0" stiffness="7487.71174" damping="0.02">
+      <joint joint="string1_4_down" coef="-1" />
+      <joint joint="string1_5_down" coef="1" />
+    </fixed>
+    <fixed name="string1_side_4" springlength="0" stiffness="7487.71174" damping="0.02">
+      <joint joint="string1_4_side" coef="-1" />
+      <joint joint="string1_5_side" coef="1" />
+    </fixed>
+    <fixed name="string1_down_5" springlength="0" stiffness="6276.617573" damping="0.02">
+      <joint joint="string1_5_down" coef="-1" />
+      <joint joint="string1_6_down" coef="1" />
+    </fixed>
+    <fixed name="string1_side_5" springlength="0" stiffness="6276.617573" damping="0.02">
+      <joint joint="string1_5_side" coef="-1" />
+      <joint joint="string1_6_side" coef="1" />
+    </fixed>
+    <fixed name="string1_down_6" springlength="0" stiffness="5325.131711" damping="0.02">
+      <joint joint="string1_6_down" coef="-1" />
+      <joint joint="string1_7_down" coef="1" />
+    </fixed>
+    <fixed name="string1_side_6" springlength="0" stiffness="5325.131711" damping="0.02">
+      <joint joint="string1_6_side" coef="-1" />
+      <joint joint="string1_7_side" coef="1" />
+    </fixed>
+    <fixed name="string1_down_7" springlength="0" stiffness="4582.376156" damping="0.02">
+      <joint joint="string1_7_down" coef="-1" />
+      <joint joint="string1_8_down" coef="1" />
+    </fixed>
+    <fixed name="string1_side_7" springlength="0" stiffness="4582.376156" damping="0.02">
+      <joint joint="string1_7_side" coef="-1" />
+      <joint joint="string1_8_side" coef="1" />
+    </fixed>
+    <fixed name="string1_down_8" springlength="0" stiffness="4008.634168" damping="0.02">
+      <joint joint="string1_8_down" coef="-1" />
+      <joint joint="string1_9_down" coef="1" />
+    </fixed>
+    <fixed name="string1_side_8" springlength="0" stiffness="4008.634168" damping="0.02">
+      <joint joint="string1_8_side" coef="-1" />
+      <joint joint="string1_9_side" coef="1" />
+    </fixed>
+    <fixed name="string1_down_9" springlength="0" stiffness="3761.479307" damping="0.02">
+      <joint joint="string1_9_down" coef="-1" />
+      <joint joint="string1_10_down" coef="1" />
+    </fixed>
+    <fixed name="string1_side_9" springlength="0" stiffness="3761.479307" damping="0.02">
+      <joint joint="string1_9_side" coef="-1" />
+      <joint joint="string1_10_side" coef="1" />
+    </fixed>
+    <fixed name="string1_down_10" springlength="0" stiffness="3436.069618" damping="0.02">
+      <joint joint="string1_10_down" coef="-1" />
+      <joint joint="string1_11_down" coef="1" />
+    </fixed>
+    <fixed name="string1_side_10" springlength="0" stiffness="3436.069618" damping="0.02">
+      <joint joint="string1_10_side" coef="-1" />
+      <joint joint="string1_11_side" coef="1" />
+    </fixed>
+    <fixed name="string1_down_11" springlength="0" stiffness="3204.884458" damping="0.02">
+      <joint joint="string1_11_down" coef="-1" />
+      <joint joint="string1_12_down" coef="1" />
+    </fixed>
+    <fixed name="string1_side_11" springlength="0" stiffness="3204.884458" damping="0.02">
+      <joint joint="string1_11_side" coef="-1" />
+      <joint joint="string1_12_side" coef="1" />
+    </fixed>
+    <fixed name="string1_down_12" springlength="0" stiffness="3056.717705" damping="0.02">
+      <joint joint="string1_12_down" coef="-1" />
+      <joint joint="string1_13_down" coef="1" />
+    </fixed>
+    <fixed name="string1_side_12" springlength="0" stiffness="3056.717705" damping="0.02">
+      <joint joint="string1_12_side" coef="-1" />
+      <joint joint="string1_13_side" coef="1" />
+    </fixed>
+    <fixed name="string1_down_13" springlength="0" stiffness="2984.387345" damping="0.02">
+      <joint joint="string1_13_down" coef="-1" />
+      <joint joint="string1_14_down" coef="1" />
+    </fixed>
+    <fixed name="string1_side_13" springlength="0" stiffness="2984.387345" damping="0.02">
+      <joint joint="string1_13_side" coef="-1" />
+      <joint joint="string1_14_side" coef="1" />
+    </fixed>
+    <fixed name="string1_down_14" springlength="0" stiffness="2984.387345" damping="0.02">
+      <joint joint="string1_14_down" coef="-1" />
+      <joint joint="string1_15_down" coef="1" />
+    </fixed>
+    <fixed name="string1_side_14" springlength="0" stiffness="2984.387345" damping="0.02">
+      <joint joint="string1_14_side" coef="-1" />
+      <joint joint="string1_15_side" coef="1" />
+    </fixed>
+    <fixed name="string1_down_15" springlength="0" stiffness="3056.717705" damping="0.02">
+      <joint joint="string1_15_down" coef="-1" />
+      <joint joint="string1_16_down" coef="1" />
+    </fixed>
+    <fixed name="string1_side_15" springlength="0" stiffness="3056.717705" damping="0.02">
+      <joint joint="string1_15_side" coef="-1" />
+      <joint joint="string1_16_side" coef="1" />
+    </fixed>
+    <fixed name="string1_down_16" springlength="0" stiffness="3204.884458" damping="0.02">
+      <joint joint="string1_16_down" coef="-1" />
+      <joint joint="string1_17_down" coef="1" />
+    </fixed>
+    <fixed name="string1_side_16" springlength="0" stiffness="3204.884458" damping="0.02">
+      <joint joint="string1_16_side" coef="-1" />
+      <joint joint="string1_17_side" coef="1" />
+    </fixed>
+    <fixed name="string1_down_17" springlength="0" stiffness="3436.069618" damping="0.02">
+      <joint joint="string1_17_down" coef="-1" />
+      <joint joint="string1_18_down" coef="1" />
+    </fixed>
+    <fixed name="string1_side_17" springlength="0" stiffness="3436.069618" damping="0.02">
+      <joint joint="string1_17_side" coef="-1" />
+      <joint joint="string1_18_side" coef="1" />
+    </fixed>
+    <fixed name="string1_down_18" springlength="0" stiffness="3761.479307" damping="0.02">
+      <joint joint="string1_18_down" coef="-1" />
+      <joint joint="string1_19_down" coef="1" />
+    </fixed>
+    <fixed name="string1_side_18" springlength="0" stiffness="3761.479307" damping="0.02">
+      <joint joint="string1_18_side" coef="-1" />
+      <joint joint="string1_19_side" coef="1" />
+    </fixed>
+    <fixed name="string1_down_19" springlength="0" stiffness="4008.634168" damping="0.02">
+      <joint joint="string1_19_down" coef="-1" />
+      <joint joint="string1_20_down" coef="1" />
+    </fixed>
+    <fixed name="string1_side_19" springlength="0" stiffness="4008.634168" damping="0.02">
+      <joint joint="string1_19_side" coef="-1" />
+      <joint joint="string1_20_side" coef="1" />
+    </fixed>
+    <fixed name="string1_down_20" springlength="0" stiffness="4582.376156" damping="0.02">
+      <joint joint="string1_20_down" coef="-1" />
+      <joint joint="string1_21_down" coef="1" />
+    </fixed>
+    <fixed name="string1_side_20" springlength="0" stiffness="4582.376156" damping="0.02">
+      <joint joint="string1_20_side" coef="-1" />
+      <joint joint="string1_21_side" coef="1" />
+    </fixed>
+    <fixed name="string1_down_21" springlength="0" stiffness="5325.131711" damping="0.02">
+      <joint joint="string1_21_down" coef="-1" />
+      <joint joint="string1_22_down" coef="1" />
+    </fixed>
+    <fixed name="string1_side_21" springlength="0" stiffness="5325.131711" damping="0.02">
+      <joint joint="string1_21_side" coef="-1" />
+      <joint joint="string1_22_side" coef="1" />
+    </fixed>
+    <fixed name="string1_down_22" springlength="0" stiffness="6276.617573" damping="0.02">
+      <joint joint="string1_22_down" coef="-1" />
+      <joint joint="string1_23_down" coef="1" />
+    </fixed>
+    <fixed name="string1_side_22" springlength="0" stiffness="6276.617573" damping="0.02">
+      <joint joint="string1_22_side" coef="-1" />
+      <joint joint="string1_23_side" coef="1" />
+    </fixed>
+    <fixed name="string1_down_23" springlength="0" stiffness="7487.71174" damping="0.02">
+      <joint joint="string1_23_down" coef="-1" />
+      <joint joint="string1_24_down" coef="1" />
+    </fixed>
+    <fixed name="string1_side_23" springlength="0" stiffness="7487.71174" damping="0.02">
+      <joint joint="string1_23_side" coef="-1" />
+      <joint joint="string1_24_side" coef="1" />
+    </fixed>
+    <fixed name="string1_down_24" springlength="0" stiffness="9023.174024" damping="0.02">
+      <joint joint="string1_24_down" coef="-1" />
+      <joint joint="string1_25_down" coef="1" />
+    </fixed>
+    <fixed name="string1_side_24" springlength="0" stiffness="9023.174024" damping="0.02">
+      <joint joint="string1_24_side" coef="-1" />
+      <joint joint="string1_25_side" coef="1" />
+    </fixed>
+    <fixed name="string1_down_25" springlength="0" stiffness="10965.1089" damping="0.02">
+      <joint joint="string1_25_down" coef="-1" />
+      <joint joint="string1_26_down" coef="1" />
+    </fixed>
+    <fixed name="string1_side_25" springlength="0" stiffness="10965.1089" damping="0.02">
+      <joint joint="string1_25_side" coef="-1" />
+      <joint joint="string1_26_side" coef="1" />
+    </fixed>
+    <fixed name="string1_down_26" springlength="0" stiffness="13417.35581" damping="0.02">
+      <joint joint="string1_26_down" coef="-1" />
+      <joint joint="string1_27_down" coef="1" />
+    </fixed>
+    <fixed name="string1_side_26" springlength="0" stiffness="13417.35581" damping="0.02">
+      <joint joint="string1_26_side" coef="-1" />
+      <joint joint="string1_27_side" coef="1" />
+    </fixed>
+    <fixed name="string1_down_27" springlength="0" stiffness="3265.557301" damping="0.02">
+      <joint joint="string1_27_down" coef="-1" />
+    </fixed>
+    <fixed name="string1_side_27" springlength="0" stiffness="3265.557301" damping="0.02">
+      <joint joint="string1_27_side" coef="-1" />
+    </fixed>
+    <fixed name="string1_bend_down_1" springlength="0" stiffness="0.002636912981">
+      <joint joint="string1_1_down" coef="-148.0796857" />
+      <joint joint="string1_2_down" coef="119.0941785" />
+    </fixed>
+    <fixed name="string1_bend_side_1" springlength="0" stiffness="0.002636912981">
+      <joint joint="string1_1_side" coef="-148.0796857" />
+      <joint joint="string1_2_side" coef="119.0941785" />
+    </fixed>
+    <fixed name="string1_bend_down_2" springlength="0" stiffness="0.00605822951">
+      <joint joint="string1_1_down" coef="119.0941785" />
+      <joint joint="string1_2_down" coef="-216.4218975" />
+      <joint joint="string1_3_down" coef="97.32771904" />
+    </fixed>
+    <fixed name="string1_bend_side_2" springlength="0" stiffness="0.00605822951">
+      <joint joint="string1_1_side" coef="119.0941785" />
+      <joint joint="string1_2_side" coef="-216.4218975" />
+      <joint joint="string1_3_side" coef="97.32771904" />
+    </fixed>
+    <fixed name="string1_bend_down_3" springlength="0" stiffness="0.004969815143">
+      <joint joint="string1_2_down" coef="97.32771904" />
+      <joint joint="string1_3_down" coef="-177.418574" />
+      <joint joint="string1_4_down" coef="80.09085493" />
+    </fixed>
+    <fixed name="string1_bend_side_3" springlength="0" stiffness="0.004969815143">
+      <joint joint="string1_2_side" coef="97.32771904" />
+      <joint joint="string1_3_side" coef="-177.418574" />
+      <joint joint="string1_4_side" coef="80.09085493" />
+    </fixed>
+    <fixed name="string1_bend_down_4" springlength="0" stiffness="0.004108483223">
+      <joint joint="string1_3_down" coef="80.09085493" />
+      <joint joint="string1_4_down" coef="-146.5527488" />
+      <joint joint="string1_5_down" coef="66.46189391" />
+    </fixed>
+    <fixed name="string1_bend_side_4" springlength="0" stiffness="0.004108483223">
+      <joint joint="string1_3_side" coef="80.09085493" />
+      <joint joint="string1_4_side" coef="-146.5527488" />
+      <joint joint="string1_5_side" coef="66.46189391" />
+    </fixed>
+    <fixed name="string1_bend_down_5" springlength="0" stiffness="0.003428176479">
+      <joint joint="string1_4_down" coef="66.46189391" />
+      <joint joint="string1_5_down" coef="-122.17396" />
+      <joint joint="string1_6_down" coef="55.71206609" />
+    </fixed>
+    <fixed name="string1_bend_side_5" springlength="0" stiffness="0.003428176479">
+      <joint joint="string1_4_side" coef="66.46189391" />
+      <joint joint="string1_5_side" coef="-122.17396" />
+      <joint joint="string1_6_side" coef="55.71206609" />
+    </fixed>
+    <fixed name="string1_bend_down_6" springlength="0" stiffness="0.002892517444">
+      <joint joint="string1_5_down" coef="55.71206609" />
+      <joint joint="string1_6_down" coef="-102.9786211" />
+      <joint joint="string1_7_down" coef="47.26655501" />
+    </fixed>
+    <fixed name="string1_bend_side_6" springlength="0" stiffness="0.002892517444">
+      <joint joint="string1_5_side" coef="55.71206609" />
+      <joint joint="string1_6_side" coef="-102.9786211" />
+      <joint joint="string1_7_side" coef="47.26655501" />
+    </fixed>
+    <fixed name="string1_bend_down_7" springlength="0" stiffness="0.002472863276">
+      <joint joint="string1_6_down" coef="47.26655501" />
+      <joint joint="string1_7_down" coef="-87.94031604" />
+      <joint joint="string1_8_down" coef="40.67376103" />
+    </fixed>
+    <fixed name="string1_bend_side_7" springlength="0" stiffness="0.002472863276">
+      <joint joint="string1_6_side" coef="47.26655501" />
+      <joint joint="string1_7_side" coef="-87.94031604" />
+      <joint joint="string1_8_side" coef="40.67376103" />
+    </fixed>
+    <fixed name="string1_bend_down_8" springlength="0" stiffness="0.002146774163">
+      <joint joint="string1_7_down" coef="40.67376103" />
+      <joint joint="string1_8_down" coef="-76.25491426" />
+      <joint joint="string1_9_down" coef="35.58115323" />
+    </fixed>
+    <fixed name="string1_bend_side_8" springlength="0" stiffness="0.002146774163">
+      <joint joint="string1_7_side" coef="40.67376103" />
+      <joint joint="string1_8_side" coef="-76.25491426" />
+      <joint joint="string1_9_side" coef="35.58115323" />
+    </fixed>
+    <fixed name="string1_bend_down_9" springlength="0" stiffness="0.001948368861">
+      <joint joint="string1_8_down" coef="35.58115323" />
+      <joint joint="string1_9_down" coef="-68.96852809" />
+      <joint joint="string1_10_down" coef="33.38737486" />
+    </fixed>
+    <fixed name="string1_bend_side_9" springlength="0" stiffness="0.001948368861">
+      <joint joint="string1_8_side" coef="35.58115323" />
+      <joint joint="string1_9_side" coef="-68.96852809" />
+      <joint joint="string1_10_side" coef="33.38737486" />
+    </fixed>
+    <fixed name="string1_bend_down_10" springlength="0" stiffness="0.001802932412">
+      <joint joint="string1_9_down" coef="33.38737486" />
+      <joint joint="string1_10_down" coef="-63.88637139" />
+      <joint joint="string1_11_down" coef="30.49899654" />
+    </fixed>
+    <fixed name="string1_bend_side_10" springlength="0" stiffness="0.001802932412">
+      <joint joint="string1_9_side" coef="33.38737486" />
+      <joint joint="string1_10_side" coef="-63.88637139" />
+      <joint joint="string1_11_side" coef="30.49899654" />
+    </fixed>
+    <fixed name="string1_bend_down_11" springlength="0" stiffness="0.001664896709">
+      <joint joint="string1_10_down" coef="30.49899654" />
+      <joint joint="string1_11_down" coef="-58.94596382" />
+      <joint joint="string1_12_down" coef="28.44696728" />
+    </fixed>
+    <fixed name="string1_bend_side_11" springlength="0" stiffness="0.001664896709">
+      <joint joint="string1_10_side" coef="30.49899654" />
+      <joint joint="string1_11_side" coef="-58.94596382" />
+      <joint joint="string1_12_side" coef="28.44696728" />
+    </fixed>
+    <fixed name="string1_bend_down_12" springlength="0" stiffness="0.001570817312">
+      <joint joint="string1_11_down" coef="28.44696728" />
+      <joint joint="string1_12_down" coef="-55.57878738" />
+      <joint joint="string1_13_down" coef="27.13182009" />
+    </fixed>
+    <fixed name="string1_bend_side_12" springlength="0" stiffness="0.001570817312">
+      <joint joint="string1_11_side" coef="28.44696728" />
+      <joint joint="string1_12_side" coef="-55.57878738" />
+      <joint joint="string1_13_side" coef="27.13182009" />
+    </fixed>
+    <fixed name="string1_bend_down_13" springlength="0" stiffness="0.001516133957">
+      <joint joint="string1_12_down" coef="27.13182009" />
+      <joint joint="string1_13_down" coef="-53.6216266" />
+      <joint joint="string1_14_down" coef="26.4898065" />
+    </fixed>
+    <fixed name="string1_bend_side_13" springlength="0" stiffness="0.001516133957">
+      <joint joint="string1_12_side" coef="27.13182009" />
+      <joint joint="string1_13_side" coef="-53.6216266" />
+      <joint joint="string1_14_side" coef="26.4898065" />
+    </fixed>
+    <fixed name="string1_bend_down_14" springlength="0" stiffness="0.001498196005">
+      <joint joint="string1_13_down" coef="26.4898065" />
+      <joint joint="string1_14_down" coef="-52.97961301" />
+      <joint joint="string1_15_down" coef="26.4898065" />
+    </fixed>
+    <fixed name="string1_bend_side_14" springlength="0" stiffness="0.001498196005">
+      <joint joint="string1_13_side" coef="26.4898065" />
+      <joint joint="string1_14_side" coef="-52.97961301" />
+      <joint joint="string1_15_side" coef="26.4898065" />
+    </fixed>
+    <fixed name="string1_bend_down_15" springlength="0" stiffness="0.001516133957">
+      <joint joint="string1_14_down" coef="26.4898065" />
+      <joint joint="string1_15_down" coef="-53.6216266" />
+      <joint joint="string1_16_down" coef="27.13182009" />
+    </fixed>
+    <fixed name="string1_bend_side_15" springlength="0" stiffness="0.001516133957">
+      <joint joint="string1_14_side" coef="26.4898065" />
+      <joint joint="string1_15_side" coef="-53.6216266" />
+      <joint joint="string1_16_side" coef="27.13182009" />
+    </fixed>
+    <fixed name="string1_bend_down_16" springlength="0" stiffness="0.001570817312">
+      <joint joint="string1_15_down" coef="27.13182009" />
+      <joint joint="string1_16_down" coef="-55.57878738" />
+      <joint joint="string1_17_down" coef="28.44696728" />
+    </fixed>
+    <fixed name="string1_bend_side_16" springlength="0" stiffness="0.001570817312">
+      <joint joint="string1_15_side" coef="27.13182009" />
+      <joint joint="string1_16_side" coef="-55.57878738" />
+      <joint joint="string1_17_side" coef="28.44696728" />
+    </fixed>
+    <fixed name="string1_bend_down_17" springlength="0" stiffness="0.001664896709">
+      <joint joint="string1_16_down" coef="28.44696728" />
+      <joint joint="string1_17_down" coef="-58.94596382" />
+      <joint joint="string1_18_down" coef="30.49899654" />
+    </fixed>
+    <fixed name="string1_bend_side_17" springlength="0" stiffness="0.001664896709">
+      <joint joint="string1_16_side" coef="28.44696728" />
+      <joint joint="string1_17_side" coef="-58.94596382" />
+      <joint joint="string1_18_side" coef="30.49899654" />
+    </fixed>
+    <fixed name="string1_bend_down_18" springlength="0" stiffness="0.001802932412">
+      <joint joint="string1_17_down" coef="30.49899654" />
+      <joint joint="string1_18_down" coef="-63.88637139" />
+      <joint joint="string1_19_down" coef="33.38737486" />
+    </fixed>
+    <fixed name="string1_bend_side_18" springlength="0" stiffness="0.001802932412">
+      <joint joint="string1_17_side" coef="30.49899654" />
+      <joint joint="string1_18_side" coef="-63.88637139" />
+      <joint joint="string1_19_side" coef="33.38737486" />
+    </fixed>
+    <fixed name="string1_bend_down_19" springlength="0" stiffness="0.001948368861">
+      <joint joint="string1_18_down" coef="33.38737486" />
+      <joint joint="string1_19_down" coef="-68.96852809" />
+      <joint joint="string1_20_down" coef="35.58115323" />
+    </fixed>
+    <fixed name="string1_bend_side_19" springlength="0" stiffness="0.001948368861">
+      <joint joint="string1_18_side" coef="33.38737486" />
+      <joint joint="string1_19_side" coef="-68.96852809" />
+      <joint joint="string1_20_side" coef="35.58115323" />
+    </fixed>
+    <fixed name="string1_bend_down_20" springlength="0" stiffness="0.002146774163">
+      <joint joint="string1_19_down" coef="35.58115323" />
+      <joint joint="string1_20_down" coef="-76.25491426" />
+      <joint joint="string1_21_down" coef="40.67376103" />
+    </fixed>
+    <fixed name="string1_bend_side_20" springlength="0" stiffness="0.002146774163">
+      <joint joint="string1_19_side" coef="35.58115323" />
+      <joint joint="string1_20_side" coef="-76.25491426" />
+      <joint joint="string1_21_side" coef="40.67376103" />
+    </fixed>
+    <fixed name="string1_bend_down_21" springlength="0" stiffness="0.002472863276">
+      <joint joint="string1_20_down" coef="40.67376103" />
+      <joint joint="string1_21_down" coef="-87.94031604" />
+      <joint joint="string1_22_down" coef="47.26655501" />
+    </fixed>
+    <fixed name="string1_bend_side_21" springlength="0" stiffness="0.002472863276">
+      <joint joint="string1_20_side" coef="40.67376103" />
+      <joint joint="string1_21_side" coef="-87.94031604" />
+      <joint joint="string1_22_side" coef="47.26655501" />
+    </fixed>
+    <fixed name="string1_bend_down_22" springlength="0" stiffness="0.002892517444">
+      <joint joint="string1_21_down" coef="47.26655501" />
+      <joint joint="string1_22_down" coef="-102.9786211" />
+      <joint joint="string1_23_down" coef="55.71206609" />
+    </fixed>
+    <fixed name="string1_bend_side_22" springlength="0" stiffness="0.002892517444">
+      <joint joint="string1_21_side" coef="47.26655501" />
+      <joint joint="string1_22_side" coef="-102.9786211" />
+      <joint joint="string1_23_side" coef="55.71206609" />
+    </fixed>
+    <fixed name="string1_bend_down_23" springlength="0" stiffness="0.003428176479">
+      <joint joint="string1_22_down" coef="55.71206609" />
+      <joint joint="string1_23_down" coef="-122.17396" />
+      <joint joint="string1_24_down" coef="66.46189391" />
+    </fixed>
+    <fixed name="string1_bend_side_23" springlength="0" stiffness="0.003428176479">
+      <joint joint="string1_22_side" coef="55.71206609" />
+      <joint joint="string1_23_side" coef="-122.17396" />
+      <joint joint="string1_24_side" coef="66.46189391" />
+    </fixed>
+    <fixed name="string1_bend_down_24" springlength="0" stiffness="0.004108483223">
+      <joint joint="string1_23_down" coef="66.46189391" />
+      <joint joint="string1_24_down" coef="-146.5527488" />
+      <joint joint="string1_25_down" coef="80.09085493" />
+    </fixed>
+    <fixed name="string1_bend_side_24" springlength="0" stiffness="0.004108483223">
+      <joint joint="string1_23_side" coef="66.46189391" />
+      <joint joint="string1_24_side" coef="-146.5527488" />
+      <joint joint="string1_25_side" coef="80.09085493" />
+    </fixed>
+    <fixed name="string1_bend_down_25" springlength="0" stiffness="0.004969815143">
+      <joint joint="string1_24_down" coef="80.09085493" />
+      <joint joint="string1_25_down" coef="-177.418574" />
+      <joint joint="string1_26_down" coef="97.32771904" />
+    </fixed>
+    <fixed name="string1_bend_side_25" springlength="0" stiffness="0.004969815143">
+      <joint joint="string1_24_side" coef="80.09085493" />
+      <joint joint="string1_25_side" coef="-177.418574" />
+      <joint joint="string1_26_side" coef="97.32771904" />
+    </fixed>
+    <fixed name="string1_bend_down_26" springlength="0" stiffness="0.00605822951">
+      <joint joint="string1_25_down" coef="97.32771904" />
+      <joint joint="string1_26_down" coef="-216.4218975" />
+      <joint joint="string1_27_down" coef="119.0941785" />
+    </fixed>
+    <fixed name="string1_bend_side_26" springlength="0" stiffness="0.00605822951">
+      <joint joint="string1_25_side" coef="97.32771904" />
+      <joint joint="string1_26_side" coef="-216.4218975" />
+      <joint joint="string1_27_side" coef="119.0941785" />
+    </fixed>
+    <fixed name="string1_bend_down_27" springlength="0" stiffness="0.002636912981">
+      <joint joint="string1_26_down" coef="119.0941785" />
+      <joint joint="string1_27_down" coef="-148.0796857" />
+    </fixed>
+    <fixed name="string1_bend_side_27" springlength="0" stiffness="0.002636912981">
+      <joint joint="string1_26_side" coef="119.0941785" />
+      <joint joint="string1_27_side" coef="-148.0796857" />
+    </fixed>
+    <fixed name="string2_down_0" springlength="0" stiffness="2975.217721" damping="0.02">
+      <joint joint="string2_1_down" coef="1" />
+    </fixed>
+    <fixed name="string2_side_0" springlength="0" stiffness="2975.217721" damping="0.02">
+      <joint joint="string2_1_side" coef="1" />
+    </fixed>
+    <fixed name="string2_down_1" springlength="0" stiffness="12224.42331" damping="0.02">
+      <joint joint="string2_1_down" coef="-1" />
+      <joint joint="string2_2_down" coef="1" />
+    </fixed>
+    <fixed name="string2_side_1" springlength="0" stiffness="12224.42331" damping="0.02">
+      <joint joint="string2_1_side" coef="-1" />
+      <joint joint="string2_2_side" coef="1" />
+    </fixed>
+    <fixed name="string2_down_2" springlength="0" stiffness="9990.204829" damping="0.02">
+      <joint joint="string2_2_down" coef="-1" />
+      <joint joint="string2_3_down" coef="1" />
+    </fixed>
+    <fixed name="string2_side_2" springlength="0" stiffness="9990.204829" damping="0.02">
+      <joint joint="string2_2_side" coef="-1" />
+      <joint joint="string2_3_side" coef="1" />
+    </fixed>
+    <fixed name="string2_down_3" springlength="0" stiffness="8220.926716" damping="0.02">
+      <joint joint="string2_3_down" coef="-1" />
+      <joint joint="string2_4_down" coef="1" />
+    </fixed>
+    <fixed name="string2_side_3" springlength="0" stiffness="8220.926716" damping="0.02">
+      <joint joint="string2_3_side" coef="-1" />
+      <joint joint="string2_4_side" coef="1" />
+    </fixed>
+    <fixed name="string2_down_4" springlength="0" stiffness="6821.981857" damping="0.02">
+      <joint joint="string2_4_down" coef="-1" />
+      <joint joint="string2_5_down" coef="1" />
+    </fixed>
+    <fixed name="string2_side_4" springlength="0" stiffness="6821.981857" damping="0.02">
+      <joint joint="string2_4_side" coef="-1" />
+      <joint joint="string2_5_side" coef="1" />
+    </fixed>
+    <fixed name="string2_down_5" springlength="0" stiffness="5718.565658" damping="0.02">
+      <joint joint="string2_5_down" coef="-1" />
+      <joint joint="string2_6_down" coef="1" />
+    </fixed>
+    <fixed name="string2_side_5" springlength="0" stiffness="5718.565658" damping="0.02">
+      <joint joint="string2_5_side" coef="-1" />
+      <joint joint="string2_6_side" coef="1" />
+    </fixed>
+    <fixed name="string2_down_6" springlength="0" stiffness="4851.676077" damping="0.02">
+      <joint joint="string2_6_down" coef="-1" />
+      <joint joint="string2_7_down" coef="1" />
+    </fixed>
+    <fixed name="string2_side_6" springlength="0" stiffness="4851.676077" damping="0.02">
+      <joint joint="string2_6_side" coef="-1" />
+      <joint joint="string2_7_side" coef="1" />
+    </fixed>
+    <fixed name="string2_down_7" springlength="0" stiffness="4174.958664" damping="0.02">
+      <joint joint="string2_7_down" coef="-1" />
+      <joint joint="string2_8_down" coef="1" />
+    </fixed>
+    <fixed name="string2_side_7" springlength="0" stiffness="4174.958664" damping="0.02">
+      <joint joint="string2_7_side" coef="-1" />
+      <joint joint="string2_8_side" coef="1" />
+    </fixed>
+    <fixed name="string2_down_8" springlength="0" stiffness="3652.227879" damping="0.02">
+      <joint joint="string2_8_down" coef="-1" />
+      <joint joint="string2_9_down" coef="1" />
+    </fixed>
+    <fixed name="string2_side_8" springlength="0" stiffness="3652.227879" damping="0.02">
+      <joint joint="string2_8_side" coef="-1" />
+      <joint joint="string2_9_side" coef="1" />
+    </fixed>
+    <fixed name="string2_down_9" springlength="0" stiffness="3427.047472" damping="0.02">
+      <joint joint="string2_9_down" coef="-1" />
+      <joint joint="string2_10_down" coef="1" />
+    </fixed>
+    <fixed name="string2_side_9" springlength="0" stiffness="3427.047472" damping="0.02">
+      <joint joint="string2_9_side" coef="-1" />
+      <joint joint="string2_10_side" coef="1" />
+    </fixed>
+    <fixed name="string2_down_10" springlength="0" stiffness="3130.569847" damping="0.02">
+      <joint joint="string2_10_down" coef="-1" />
+      <joint joint="string2_11_down" coef="1" />
+    </fixed>
+    <fixed name="string2_side_10" springlength="0" stiffness="3130.569847" damping="0.02">
+      <joint joint="string2_10_side" coef="-1" />
+      <joint joint="string2_11_side" coef="1" />
+    </fixed>
+    <fixed name="string2_down_11" springlength="0" stiffness="2919.939281" damping="0.02">
+      <joint joint="string2_11_down" coef="-1" />
+      <joint joint="string2_12_down" coef="1" />
+    </fixed>
+    <fixed name="string2_side_11" springlength="0" stiffness="2919.939281" damping="0.02">
+      <joint joint="string2_11_side" coef="-1" />
+      <joint joint="string2_12_side" coef="1" />
+    </fixed>
+    <fixed name="string2_down_12" springlength="0" stiffness="2784.945983" damping="0.02">
+      <joint joint="string2_12_down" coef="-1" />
+      <joint joint="string2_13_down" coef="1" />
+    </fixed>
+    <fixed name="string2_side_12" springlength="0" stiffness="2784.945983" damping="0.02">
+      <joint joint="string2_12_side" coef="-1" />
+      <joint joint="string2_13_side" coef="1" />
+    </fixed>
+    <fixed name="string2_down_13" springlength="0" stiffness="2719.04649" damping="0.02">
+      <joint joint="string2_13_down" coef="-1" />
+      <joint joint="string2_14_down" coef="1" />
+    </fixed>
+    <fixed name="string2_side_13" springlength="0" stiffness="2719.04649" damping="0.02">
+      <joint joint="string2_13_side" coef="-1" />
+      <joint joint="string2_14_side" coef="1" />
+    </fixed>
+    <fixed name="string2_down_14" springlength="0" stiffness="2719.04649" damping="0.02">
+      <joint joint="string2_14_down" coef="-1" />
+      <joint joint="string2_15_down" coef="1" />
+    </fixed>
+    <fixed name="string2_side_14" springlength="0" stiffness="2719.04649" damping="0.02">
+      <joint joint="string2_14_side" coef="-1" />
+      <joint joint="string2_15_side" coef="1" />
+    </fixed>
+    <fixed name="string2_down_15" springlength="0" stiffness="2784.945983" damping="0.02">
+      <joint joint="string2_15_down" coef="-1" />
+      <joint joint="string2_16_down" coef="1" />
+    </fixed>
+    <fixed name="string2_side_15" springlength="0" stiffness="2784.945983" damping="0.02">
+      <joint joint="string2_15_side" coef="-1" />
+      <joint joint="string2_16_side" coef="1" />
+    </fixed>
+    <fixed name="string2_down_16" springlength="0" stiffness="2919.939281" damping="0.02">
+      <joint joint="string2_16_down" coef="-1" />
+      <joint joint="string2_17_down" coef="1" />
+    </fixed>
+    <fixed name="string2_side_16" springlength="0" stiffness="2919.939281" damping="0.02">
+      <joint joint="string2_16_side" coef="-1" />
+      <joint joint="string2_17_side" coef="1" />
+    </fixed>
+    <fixed name="string2_down_17" springlength="0" stiffness="3130.569847" damping="0.02">
+      <joint joint="string2_17_down" coef="-1" />
+      <joint joint="string2_18_down" coef="1" />
+    </fixed>
+    <fixed name="string2_side_17" springlength="0" stiffness="3130.569847" damping="0.02">
+      <joint joint="string2_17_side" coef="-1" />
+      <joint joint="string2_18_side" coef="1" />
+    </fixed>
+    <fixed name="string2_down_18" springlength="0" stiffness="3427.047472" damping="0.02">
+      <joint joint="string2_18_down" coef="-1" />
+      <joint joint="string2_19_down" coef="1" />
+    </fixed>
+    <fixed name="string2_side_18" springlength="0" stiffness="3427.047472" damping="0.02">
+      <joint joint="string2_18_side" coef="-1" />
+      <joint joint="string2_19_side" coef="1" />
+    </fixed>
+    <fixed name="string2_down_19" springlength="0" stiffness="3652.227879" damping="0.02">
+      <joint joint="string2_19_down" coef="-1" />
+      <joint joint="string2_20_down" coef="1" />
+    </fixed>
+    <fixed name="string2_side_19" springlength="0" stiffness="3652.227879" damping="0.02">
+      <joint joint="string2_19_side" coef="-1" />
+      <joint joint="string2_20_side" coef="1" />
+    </fixed>
+    <fixed name="string2_down_20" springlength="0" stiffness="4174.958664" damping="0.02">
+      <joint joint="string2_20_down" coef="-1" />
+      <joint joint="string2_21_down" coef="1" />
+    </fixed>
+    <fixed name="string2_side_20" springlength="0" stiffness="4174.958664" damping="0.02">
+      <joint joint="string2_20_side" coef="-1" />
+      <joint joint="string2_21_side" coef="1" />
+    </fixed>
+    <fixed name="string2_down_21" springlength="0" stiffness="4851.676077" damping="0.02">
+      <joint joint="string2_21_down" coef="-1" />
+      <joint joint="string2_22_down" coef="1" />
+    </fixed>
+    <fixed name="string2_side_21" springlength="0" stiffness="4851.676077" damping="0.02">
+      <joint joint="string2_21_side" coef="-1" />
+      <joint joint="string2_22_side" coef="1" />
+    </fixed>
+    <fixed name="string2_down_22" springlength="0" stiffness="5718.565658" damping="0.02">
+      <joint joint="string2_22_down" coef="-1" />
+      <joint joint="string2_23_down" coef="1" />
+    </fixed>
+    <fixed name="string2_side_22" springlength="0" stiffness="5718.565658" damping="0.02">
+      <joint joint="string2_22_side" coef="-1" />
+      <joint joint="string2_23_side" coef="1" />
+    </fixed>
+    <fixed name="string2_down_23" springlength="0" stiffness="6821.981857" damping="0.02">
+      <joint joint="string2_23_down" coef="-1" />
+      <joint joint="string2_24_down" coef="1" />
+    </fixed>
+    <fixed name="string2_side_23" springlength="0" stiffness="6821.981857" damping="0.02">
+      <joint joint="string2_23_side" coef="-1" />
+      <joint joint="string2_24_side" coef="1" />
+    </fixed>
+    <fixed name="string2_down_24" springlength="0" stiffness="8220.926716" damping="0.02">
+      <joint joint="string2_24_down" coef="-1" />
+      <joint joint="string2_25_down" coef="1" />
+    </fixed>
+    <fixed name="string2_side_24" springlength="0" stiffness="8220.926716" damping="0.02">
+      <joint joint="string2_24_side" coef="-1" />
+      <joint joint="string2_25_side" coef="1" />
+    </fixed>
+    <fixed name="string2_down_25" springlength="0" stiffness="9990.204829" damping="0.02">
+      <joint joint="string2_25_down" coef="-1" />
+      <joint joint="string2_26_down" coef="1" />
+    </fixed>
+    <fixed name="string2_side_25" springlength="0" stiffness="9990.204829" damping="0.02">
+      <joint joint="string2_25_side" coef="-1" />
+      <joint joint="string2_26_side" coef="1" />
+    </fixed>
+    <fixed name="string2_down_26" springlength="0" stiffness="12224.42331" damping="0.02">
+      <joint joint="string2_26_down" coef="-1" />
+      <joint joint="string2_27_down" coef="1" />
+    </fixed>
+    <fixed name="string2_side_26" springlength="0" stiffness="12224.42331" damping="0.02">
+      <joint joint="string2_26_side" coef="-1" />
+      <joint joint="string2_27_side" coef="1" />
+    </fixed>
+    <fixed name="string2_down_27" springlength="0" stiffness="2975.217721" damping="0.02">
+      <joint joint="string2_27_down" coef="-1" />
+    </fixed>
+    <fixed name="string2_side_27" springlength="0" stiffness="2975.217721" damping="0.02">
+      <joint joint="string2_27_side" coef="-1" />
+    </fixed>
+    <fixed name="string2_bend_down_1" springlength="0" stiffness="0.00214450253">
+      <joint joint="string2_1_down" coef="-148.0796857" />
+      <joint joint="string2_2_down" coef="119.0941785" />
+    </fixed>
+    <fixed name="string2_bend_side_1" springlength="0" stiffness="0.00214450253">
+      <joint joint="string2_1_side" coef="-148.0796857" />
+      <joint joint="string2_2_side" coef="119.0941785" />
+    </fixed>
+    <fixed name="string2_bend_down_2" springlength="0" stiffness="0.004926931076">
+      <joint joint="string2_1_down" coef="119.0941785" />
+      <joint joint="string2_2_down" coef="-216.4218975" />
+      <joint joint="string2_3_down" coef="97.32771904" />
+    </fixed>
+    <fixed name="string2_bend_side_2" springlength="0" stiffness="0.004926931076">
+      <joint joint="string2_1_side" coef="119.0941785" />
+      <joint joint="string2_2_side" coef="-216.4218975" />
+      <joint joint="string2_3_side" coef="97.32771904" />
+    </fixed>
+    <fixed name="string2_bend_down_3" springlength="0" stiffness="0.004041764451">
+      <joint joint="string2_2_down" coef="97.32771904" />
+      <joint joint="string2_3_down" coef="-177.418574" />
+      <joint joint="string2_4_down" coef="80.09085493" />
+    </fixed>
+    <fixed name="string2_bend_side_3" springlength="0" stiffness="0.004041764451">
+      <joint joint="string2_2_side" coef="97.32771904" />
+      <joint joint="string2_3_side" coef="-177.418574" />
+      <joint joint="string2_4_side" coef="80.09085493" />
+    </fixed>
+    <fixed name="string2_bend_down_4" springlength="0" stiffness="0.003341275472">
+      <joint joint="string2_3_down" coef="80.09085493" />
+      <joint joint="string2_4_down" coef="-146.5527488" />
+      <joint joint="string2_5_down" coef="66.46189391" />
+    </fixed>
+    <fixed name="string2_bend_side_4" springlength="0" stiffness="0.003341275472">
+      <joint joint="string2_3_side" coef="80.09085493" />
+      <joint joint="string2_4_side" coef="-146.5527488" />
+      <joint joint="string2_5_side" coef="66.46189391" />
+    </fixed>
+    <fixed name="string2_bend_down_5" springlength="0" stiffness="0.002788007487">
+      <joint joint="string2_4_down" coef="66.46189391" />
+      <joint joint="string2_5_down" coef="-122.17396" />
+      <joint joint="string2_6_down" coef="55.71206609" />
+    </fixed>
+    <fixed name="string2_bend_side_5" springlength="0" stiffness="0.002788007487">
+      <joint joint="string2_4_side" coef="66.46189391" />
+      <joint joint="string2_5_side" coef="-122.17396" />
+      <joint joint="string2_6_side" coef="55.71206609" />
+    </fixed>
+    <fixed name="string2_bend_down_6" springlength="0" stiffness="0.002352376063">
+      <joint joint="string2_5_down" coef="55.71206609" />
+      <joint joint="string2_6_down" coef="-102.9786211" />
+      <joint joint="string2_7_down" coef="47.26655501" />
+    </fixed>
+    <fixed name="string2_bend_side_6" springlength="0" stiffness="0.002352376063">
+      <joint joint="string2_5_side" coef="55.71206609" />
+      <joint joint="string2_6_side" coef="-102.9786211" />
+      <joint joint="string2_7_side" coef="47.26655501" />
+    </fixed>
+    <fixed name="string2_bend_down_7" springlength="0" stiffness="0.002011087052">
+      <joint joint="string2_6_down" coef="47.26655501" />
+      <joint joint="string2_7_down" coef="-87.94031604" />
+      <joint joint="string2_8_down" coef="40.67376103" />
+    </fixed>
+    <fixed name="string2_bend_side_7" springlength="0" stiffness="0.002011087052">
+      <joint joint="string2_6_side" coef="47.26655501" />
+      <joint joint="string2_7_side" coef="-87.94031604" />
+      <joint joint="string2_8_side" coef="40.67376103" />
+    </fixed>
+    <fixed name="string2_bend_down_8" springlength="0" stiffness="0.001745890994">
+      <joint joint="string2_7_down" coef="40.67376103" />
+      <joint joint="string2_8_down" coef="-76.25491426" />
+      <joint joint="string2_9_down" coef="35.58115323" />
+    </fixed>
+    <fixed name="string2_bend_side_8" springlength="0" stiffness="0.001745890994">
+      <joint joint="string2_7_side" coef="40.67376103" />
+      <joint joint="string2_8_side" coef="-76.25491426" />
+      <joint joint="string2_9_side" coef="35.58115323" />
+    </fixed>
+    <fixed name="string2_bend_down_9" springlength="0" stiffness="0.001584535395">
+      <joint joint="string2_8_down" coef="35.58115323" />
+      <joint joint="string2_9_down" coef="-68.96852809" />
+      <joint joint="string2_10_down" coef="33.38737486" />
+    </fixed>
+    <fixed name="string2_bend_side_9" springlength="0" stiffness="0.001584535395">
+      <joint joint="string2_8_side" coef="35.58115323" />
+      <joint joint="string2_9_side" coef="-68.96852809" />
+      <joint joint="string2_10_side" coef="33.38737486" />
+    </fixed>
+    <fixed name="string2_bend_down_10" springlength="0" stiffness="0.00146625738">
+      <joint joint="string2_9_down" coef="33.38737486" />
+      <joint joint="string2_10_down" coef="-63.88637139" />
+      <joint joint="string2_11_down" coef="30.49899654" />
+    </fixed>
+    <fixed name="string2_bend_side_10" springlength="0" stiffness="0.00146625738">
+      <joint joint="string2_9_side" coef="33.38737486" />
+      <joint joint="string2_10_side" coef="-63.88637139" />
+      <joint joint="string2_11_side" coef="30.49899654" />
+    </fixed>
+    <fixed name="string2_bend_down_11" springlength="0" stiffness="0.001353998115">
+      <joint joint="string2_10_down" coef="30.49899654" />
+      <joint joint="string2_11_down" coef="-58.94596382" />
+      <joint joint="string2_12_down" coef="28.44696728" />
+    </fixed>
+    <fixed name="string2_bend_side_11" springlength="0" stiffness="0.001353998115">
+      <joint joint="string2_10_side" coef="30.49899654" />
+      <joint joint="string2_11_side" coef="-58.94596382" />
+      <joint joint="string2_12_side" coef="28.44696728" />
+    </fixed>
+    <fixed name="string2_bend_down_12" springlength="0" stiffness="0.001277486866">
+      <joint joint="string2_11_down" coef="28.44696728" />
+      <joint joint="string2_12_down" coef="-55.57878738" />
+      <joint joint="string2_13_down" coef="27.13182009" />
+    </fixed>
+    <fixed name="string2_bend_side_12" springlength="0" stiffness="0.001277486866">
+      <joint joint="string2_11_side" coef="28.44696728" />
+      <joint joint="string2_12_side" coef="-55.57878738" />
+      <joint joint="string2_13_side" coef="27.13182009" />
+    </fixed>
+    <fixed name="string2_bend_down_13" springlength="0" stiffness="0.001233014942">
+      <joint joint="string2_12_down" coef="27.13182009" />
+      <joint joint="string2_13_down" coef="-53.6216266" />
+      <joint joint="string2_14_down" coef="26.4898065" />
+    </fixed>
+    <fixed name="string2_bend_side_13" springlength="0" stiffness="0.001233014942">
+      <joint joint="string2_12_side" coef="27.13182009" />
+      <joint joint="string2_13_side" coef="-53.6216266" />
+      <joint joint="string2_14_side" coef="26.4898065" />
+    </fixed>
+    <fixed name="string2_bend_down_14" springlength="0" stiffness="0.001218426677">
+      <joint joint="string2_13_down" coef="26.4898065" />
+      <joint joint="string2_14_down" coef="-52.97961301" />
+      <joint joint="string2_15_down" coef="26.4898065" />
+    </fixed>
+    <fixed name="string2_bend_side_14" springlength="0" stiffness="0.001218426677">
+      <joint joint="string2_13_side" coef="26.4898065" />
+      <joint joint="string2_14_side" coef="-52.97961301" />
+      <joint joint="string2_15_side" coef="26.4898065" />
+    </fixed>
+    <fixed name="string2_bend_down_15" springlength="0" stiffness="0.001233014942">
+      <joint joint="string2_14_down" coef="26.4898065" />
+      <joint joint="string2_15_down" coef="-53.6216266" />
+      <joint joint="string2_16_down" coef="27.13182009" />
+    </fixed>
+    <fixed name="string2_bend_side_15" springlength="0" stiffness="0.001233014942">
+      <joint joint="string2_14_side" coef="26.4898065" />
+      <joint joint="string2_15_side" coef="-53.6216266" />
+      <joint joint="string2_16_side" coef="27.13182009" />
+    </fixed>
+    <fixed name="string2_bend_down_16" springlength="0" stiffness="0.001277486866">
+      <joint joint="string2_15_down" coef="27.13182009" />
+      <joint joint="string2_16_down" coef="-55.57878738" />
+      <joint joint="string2_17_down" coef="28.44696728" />
+    </fixed>
+    <fixed name="string2_bend_side_16" springlength="0" stiffness="0.001277486866">
+      <joint joint="string2_15_side" coef="27.13182009" />
+      <joint joint="string2_16_side" coef="-55.57878738" />
+      <joint joint="string2_17_side" coef="28.44696728" />
+    </fixed>
+    <fixed name="string2_bend_down_17" springlength="0" stiffness="0.001353998115">
+      <joint joint="string2_16_down" coef="28.44696728" />
+      <joint joint="string2_17_down" coef="-58.94596382" />
+      <joint joint="string2_18_down" coef="30.49899654" />
+    </fixed>
+    <fixed name="string2_bend_side_17" springlength="0" stiffness="0.001353998115">
+      <joint joint="string2_16_side" coef="28.44696728" />
+      <joint joint="string2_17_side" coef="-58.94596382" />
+      <joint joint="string2_18_side" coef="30.49899654" />
+    </fixed>
+    <fixed name="string2_bend_down_18" springlength="0" stiffness="0.00146625738">
+      <joint joint="string2_17_down" coef="30.49899654" />
+      <joint joint="string2_18_down" coef="-63.88637139" />
+      <joint joint="string2_19_down" coef="33.38737486" />
+    </fixed>
+    <fixed name="string2_bend_side_18" springlength="0" stiffness="0.00146625738">
+      <joint joint="string2_17_side" coef="30.49899654" />
+      <joint joint="string2_18_side" coef="-63.88637139" />
+      <joint joint="string2_19_side" coef="33.38737486" />
+    </fixed>
+    <fixed name="string2_bend_down_19" springlength="0" stiffness="0.001584535395">
+      <joint joint="string2_18_down" coef="33.38737486" />
+      <joint joint="string2_19_down" coef="-68.96852809" />
+      <joint joint="string2_20_down" coef="35.58115323" />
+    </fixed>
+    <fixed name="string2_bend_side_19" springlength="0" stiffness="0.001584535395">
+      <joint joint="string2_18_side" coef="33.38737486" />
+      <joint joint="string2_19_side" coef="-68.96852809" />
+      <joint joint="string2_20_side" coef="35.58115323" />
+    </fixed>
+    <fixed name="string2_bend_down_20" springlength="0" stiffness="0.001745890994">
+      <joint joint="string2_19_down" coef="35.58115323" />
+      <joint joint="string2_20_down" coef="-76.25491426" />
+      <joint joint="string2_21_down" coef="40.67376103" />
+    </fixed>
+    <fixed name="string2_bend_side_20" springlength="0" stiffness="0.001745890994">
+      <joint joint="string2_19_side" coef="35.58115323" />
+      <joint joint="string2_20_side" coef="-76.25491426" />
+      <joint joint="string2_21_side" coef="40.67376103" />
+    </fixed>
+    <fixed name="string2_bend_down_21" springlength="0" stiffness="0.002011087052">
+      <joint joint="string2_20_down" coef="40.67376103" />
+      <joint joint="string2_21_down" coef="-87.94031604" />
+      <joint joint="string2_22_down" coef="47.26655501" />
+    </fixed>
+    <fixed name="string2_bend_side_21" springlength="0" stiffness="0.002011087052">
+      <joint joint="string2_20_side" coef="40.67376103" />
+      <joint joint="string2_21_side" coef="-87.94031604" />
+      <joint joint="string2_22_side" coef="47.26655501" />
+    </fixed>
+    <fixed name="string2_bend_down_22" springlength="0" stiffness="0.002352376063">
+      <joint joint="string2_21_down" coef="47.26655501" />
+      <joint joint="string2_22_down" coef="-102.9786211" />
+      <joint joint="string2_23_down" coef="55.71206609" />
+    </fixed>
+    <fixed name="string2_bend_side_22" springlength="0" stiffness="0.002352376063">
+      <joint joint="string2_21_side" coef="47.26655501" />
+      <joint joint="string2_22_side" coef="-102.9786211" />
+      <joint joint="string2_23_side" coef="55.71206609" />
+    </fixed>
+    <fixed name="string2_bend_down_23" springlength="0" stiffness="0.002788007487">
+      <joint joint="string2_22_down" coef="55.71206609" />
+      <joint joint="string2_23_down" coef="-122.17396" />
+      <joint joint="string2_24_down" coef="66.46189391" />
+    </fixed>
+    <fixed name="string2_bend_side_23" springlength="0" stiffness="0.002788007487">
+      <joint joint="string2_22_side" coef="55.71206609" />
+      <joint joint="string2_23_side" coef="-122.17396" />
+      <joint joint="string2_24_side" coef="66.46189391" />
+    </fixed>
+    <fixed name="string2_bend_down_24" springlength="0" stiffness="0.003341275472">
+      <joint joint="string2_23_down" coef="66.46189391" />
+      <joint joint="string2_24_down" coef="-146.5527488" />
+      <joint joint="string2_25_down" coef="80.09085493" />
+    </fixed>
+    <fixed name="string2_bend_side_24" springlength="0" stiffness="0.003341275472">
+      <joint joint="string2_23_side" coef="66.46189391" />
+      <joint joint="string2_24_side" coef="-146.5527488" />
+      <joint joint="string2_25_side" coef="80.09085493" />
+    </fixed>
+    <fixed name="string2_bend_down_25" springlength="0" stiffness="0.004041764451">
+      <joint joint="string2_24_down" coef="80.09085493" />
+      <joint joint="string2_25_down" coef="-177.418574" />
+      <joint joint="string2_26_down" coef="97.32771904" />
+    </fixed>
+    <fixed name="string2_bend_side_25" springlength="0" stiffness="0.004041764451">
+      <joint joint="string2_24_side" coef="80.09085493" />
+      <joint joint="string2_25_side" coef="-177.418574" />
+      <joint joint="string2_26_side" coef="97.32771904" />
+    </fixed>
+    <fixed name="string2_bend_down_26" springlength="0" stiffness="0.004926931076">
+      <joint joint="string2_25_down" coef="97.32771904" />
+      <joint joint="string2_26_down" coef="-216.4218975" />
+      <joint joint="string2_27_down" coef="119.0941785" />
+    </fixed>
+    <fixed name="string2_bend_side_26" springlength="0" stiffness="0.004926931076">
+      <joint joint="string2_25_side" coef="97.32771904" />
+      <joint joint="string2_26_side" coef="-216.4218975" />
+      <joint joint="string2_27_side" coef="119.0941785" />
+    </fixed>
+    <fixed name="string2_bend_down_27" springlength="0" stiffness="0.00214450253">
+      <joint joint="string2_26_down" coef="119.0941785" />
+      <joint joint="string2_27_down" coef="-148.0796857" />
+    </fixed>
+    <fixed name="string2_bend_side_27" springlength="0" stiffness="0.00214450253">
+      <joint joint="string2_26_side" coef="119.0941785" />
+      <joint joint="string2_27_side" coef="-148.0796857" />
+    </fixed>
+    <fixed name="string3_down_0" springlength="0" stiffness="4434.974218" damping="0.02">
+      <joint joint="string3_1_down" coef="1" />
+    </fixed>
+    <fixed name="string3_side_0" springlength="0" stiffness="4434.974218" damping="0.02">
+      <joint joint="string3_1_side" coef="1" />
+    </fixed>
+    <fixed name="string3_down_1" springlength="0" stiffness="18222.19658" damping="0.02">
+      <joint joint="string3_1_down" coef="-1" />
+      <joint joint="string3_2_down" coef="1" />
+    </fixed>
+    <fixed name="string3_side_1" springlength="0" stiffness="18222.19658" damping="0.02">
+      <joint joint="string3_1_side" coef="-1" />
+      <joint joint="string3_2_side" coef="1" />
+    </fixed>
+    <fixed name="string3_down_2" springlength="0" stiffness="14891.7844" damping="0.02">
+      <joint joint="string3_2_down" coef="-1" />
+      <joint joint="string3_3_down" coef="1" />
+    </fixed>
+    <fixed name="string3_side_2" springlength="0" stiffness="14891.7844" damping="0.02">
+      <joint joint="string3_2_side" coef="-1" />
+      <joint joint="string3_3_side" coef="1" />
+    </fixed>
+    <fixed name="string3_down_3" springlength="0" stiffness="12254.43025" damping="0.02">
+      <joint joint="string3_3_down" coef="-1" />
+      <joint joint="string3_4_down" coef="1" />
+    </fixed>
+    <fixed name="string3_side_3" springlength="0" stiffness="12254.43025" damping="0.02">
+      <joint joint="string3_3_side" coef="-1" />
+      <joint joint="string3_4_side" coef="1" />
+    </fixed>
+    <fixed name="string3_down_4" springlength="0" stiffness="10169.10912" damping="0.02">
+      <joint joint="string3_4_down" coef="-1" />
+      <joint joint="string3_5_down" coef="1" />
+    </fixed>
+    <fixed name="string3_side_4" springlength="0" stiffness="10169.10912" damping="0.02">
+      <joint joint="string3_4_side" coef="-1" />
+      <joint joint="string3_5_side" coef="1" />
+    </fixed>
+    <fixed name="string3_down_5" springlength="0" stiffness="8524.314397" damping="0.02">
+      <joint joint="string3_5_down" coef="-1" />
+      <joint joint="string3_6_down" coef="1" />
+    </fixed>
+    <fixed name="string3_side_5" springlength="0" stiffness="8524.314397" damping="0.02">
+      <joint joint="string3_5_side" coef="-1" />
+      <joint joint="string3_6_side" coef="1" />
+    </fixed>
+    <fixed name="string3_down_6" springlength="0" stiffness="7232.095373" damping="0.02">
+      <joint joint="string3_6_down" coef="-1" />
+      <joint joint="string3_7_down" coef="1" />
+    </fixed>
+    <fixed name="string3_side_6" springlength="0" stiffness="7232.095373" damping="0.02">
+      <joint joint="string3_6_side" coef="-1" />
+      <joint joint="string3_7_side" coef="1" />
+    </fixed>
+    <fixed name="string3_down_7" springlength="0" stiffness="6223.354312" damping="0.02">
+      <joint joint="string3_7_down" coef="-1" />
+      <joint joint="string3_8_down" coef="1" />
+    </fixed>
+    <fixed name="string3_side_7" springlength="0" stiffness="6223.354312" damping="0.02">
+      <joint joint="string3_7_side" coef="-1" />
+      <joint joint="string3_8_side" coef="1" />
+    </fixed>
+    <fixed name="string3_down_8" springlength="0" stiffness="5444.151655" damping="0.02">
+      <joint joint="string3_8_down" coef="-1" />
+      <joint joint="string3_9_down" coef="1" />
+    </fixed>
+    <fixed name="string3_side_8" springlength="0" stiffness="5444.151655" damping="0.02">
+      <joint joint="string3_8_side" coef="-1" />
+      <joint joint="string3_9_side" coef="1" />
+    </fixed>
+    <fixed name="string3_down_9" springlength="0" stiffness="5108.489061" damping="0.02">
+      <joint joint="string3_9_down" coef="-1" />
+      <joint joint="string3_10_down" coef="1" />
+    </fixed>
+    <fixed name="string3_side_9" springlength="0" stiffness="5108.489061" damping="0.02">
+      <joint joint="string3_9_side" coef="-1" />
+      <joint joint="string3_10_side" coef="1" />
+    </fixed>
+    <fixed name="string3_down_10" springlength="0" stiffness="4666.548085" damping="0.02">
+      <joint joint="string3_10_down" coef="-1" />
+      <joint joint="string3_11_down" coef="1" />
+    </fixed>
+    <fixed name="string3_side_10" springlength="0" stiffness="4666.548085" damping="0.02">
+      <joint joint="string3_10_side" coef="-1" />
+      <joint joint="string3_11_side" coef="1" />
+    </fixed>
+    <fixed name="string3_down_11" springlength="0" stiffness="4352.574043" damping="0.02">
+      <joint joint="string3_11_down" coef="-1" />
+      <joint joint="string3_12_down" coef="1" />
+    </fixed>
+    <fixed name="string3_side_11" springlength="0" stiffness="4352.574043" damping="0.02">
+      <joint joint="string3_11_side" coef="-1" />
+      <joint joint="string3_12_side" coef="1" />
+    </fixed>
+    <fixed name="string3_down_12" springlength="0" stiffness="4151.34783" damping="0.02">
+      <joint joint="string3_12_down" coef="-1" />
+      <joint joint="string3_13_down" coef="1" />
+    </fixed>
+    <fixed name="string3_side_12" springlength="0" stiffness="4151.34783" damping="0.02">
+      <joint joint="string3_12_side" coef="-1" />
+      <joint joint="string3_13_side" coef="1" />
+    </fixed>
+    <fixed name="string3_down_13" springlength="0" stiffness="4053.115506" damping="0.02">
+      <joint joint="string3_13_down" coef="-1" />
+      <joint joint="string3_14_down" coef="1" />
+    </fixed>
+    <fixed name="string3_side_13" springlength="0" stiffness="4053.115506" damping="0.02">
+      <joint joint="string3_13_side" coef="-1" />
+      <joint joint="string3_14_side" coef="1" />
+    </fixed>
+    <fixed name="string3_down_14" springlength="0" stiffness="4053.115506" damping="0.02">
+      <joint joint="string3_14_down" coef="-1" />
+      <joint joint="string3_15_down" coef="1" />
+    </fixed>
+    <fixed name="string3_side_14" springlength="0" stiffness="4053.115506" damping="0.02">
+      <joint joint="string3_14_side" coef="-1" />
+      <joint joint="string3_15_side" coef="1" />
+    </fixed>
+    <fixed name="string3_down_15" springlength="0" stiffness="4151.34783" damping="0.02">
+      <joint joint="string3_15_down" coef="-1" />
+      <joint joint="string3_16_down" coef="1" />
+    </fixed>
+    <fixed name="string3_side_15" springlength="0" stiffness="4151.34783" damping="0.02">
+      <joint joint="string3_15_side" coef="-1" />
+      <joint joint="string3_16_side" coef="1" />
+    </fixed>
+    <fixed name="string3_down_16" springlength="0" stiffness="4352.574043" damping="0.02">
+      <joint joint="string3_16_down" coef="-1" />
+      <joint joint="string3_17_down" coef="1" />
+    </fixed>
+    <fixed name="string3_side_16" springlength="0" stiffness="4352.574043" damping="0.02">
+      <joint joint="string3_16_side" coef="-1" />
+      <joint joint="string3_17_side" coef="1" />
+    </fixed>
+    <fixed name="string3_down_17" springlength="0" stiffness="4666.548085" damping="0.02">
+      <joint joint="string3_17_down" coef="-1" />
+      <joint joint="string3_18_down" coef="1" />
+    </fixed>
+    <fixed name="string3_side_17" springlength="0" stiffness="4666.548085" damping="0.02">
+      <joint joint="string3_17_side" coef="-1" />
+      <joint joint="string3_18_side" coef="1" />
+    </fixed>
+    <fixed name="string3_down_18" springlength="0" stiffness="5108.489061" damping="0.02">
+      <joint joint="string3_18_down" coef="-1" />
+      <joint joint="string3_19_down" coef="1" />
+    </fixed>
+    <fixed name="string3_side_18" springlength="0" stiffness="5108.489061" damping="0.02">
+      <joint joint="string3_18_side" coef="-1" />
+      <joint joint="string3_19_side" coef="1" />
+    </fixed>
+    <fixed name="string3_down_19" springlength="0" stiffness="5444.151655" damping="0.02">
+      <joint joint="string3_19_down" coef="-1" />
+      <joint joint="string3_20_down" coef="1" />
+    </fixed>
+    <fixed name="string3_side_19" springlength="0" stiffness="5444.151655" damping="0.02">
+      <joint joint="string3_19_side" coef="-1" />
+      <joint joint="string3_20_side" coef="1" />
+    </fixed>
+    <fixed name="string3_down_20" springlength="0" stiffness="6223.354312" damping="0.02">
+      <joint joint="string3_20_down" coef="-1" />
+      <joint joint="string3_21_down" coef="1" />
+    </fixed>
+    <fixed name="string3_side_20" springlength="0" stiffness="6223.354312" damping="0.02">
+      <joint joint="string3_20_side" coef="-1" />
+      <joint joint="string3_21_side" coef="1" />
+    </fixed>
+    <fixed name="string3_down_21" springlength="0" stiffness="7232.095373" damping="0.02">
+      <joint joint="string3_21_down" coef="-1" />
+      <joint joint="string3_22_down" coef="1" />
+    </fixed>
+    <fixed name="string3_side_21" springlength="0" stiffness="7232.095373" damping="0.02">
+      <joint joint="string3_21_side" coef="-1" />
+      <joint joint="string3_22_side" coef="1" />
+    </fixed>
+    <fixed name="string3_down_22" springlength="0" stiffness="8524.314397" damping="0.02">
+      <joint joint="string3_22_down" coef="-1" />
+      <joint joint="string3_23_down" coef="1" />
+    </fixed>
+    <fixed name="string3_side_22" springlength="0" stiffness="8524.314397" damping="0.02">
+      <joint joint="string3_22_side" coef="-1" />
+      <joint joint="string3_23_side" coef="1" />
+    </fixed>
+    <fixed name="string3_down_23" springlength="0" stiffness="10169.10912" damping="0.02">
+      <joint joint="string3_23_down" coef="-1" />
+      <joint joint="string3_24_down" coef="1" />
+    </fixed>
+    <fixed name="string3_side_23" springlength="0" stiffness="10169.10912" damping="0.02">
+      <joint joint="string3_23_side" coef="-1" />
+      <joint joint="string3_24_side" coef="1" />
+    </fixed>
+    <fixed name="string3_down_24" springlength="0" stiffness="12254.43025" damping="0.02">
+      <joint joint="string3_24_down" coef="-1" />
+      <joint joint="string3_25_down" coef="1" />
+    </fixed>
+    <fixed name="string3_side_24" springlength="0" stiffness="12254.43025" damping="0.02">
+      <joint joint="string3_24_side" coef="-1" />
+      <joint joint="string3_25_side" coef="1" />
+    </fixed>
+    <fixed name="string3_down_25" springlength="0" stiffness="14891.7844" damping="0.02">
+      <joint joint="string3_25_down" coef="-1" />
+      <joint joint="string3_26_down" coef="1" />
+    </fixed>
+    <fixed name="string3_side_25" springlength="0" stiffness="14891.7844" damping="0.02">
+      <joint joint="string3_25_side" coef="-1" />
+      <joint joint="string3_26_side" coef="1" />
+    </fixed>
+    <fixed name="string3_down_26" springlength="0" stiffness="18222.19658" damping="0.02">
+      <joint joint="string3_26_down" coef="-1" />
+      <joint joint="string3_27_down" coef="1" />
+    </fixed>
+    <fixed name="string3_side_26" springlength="0" stiffness="18222.19658" damping="0.02">
+      <joint joint="string3_26_side" coef="-1" />
+      <joint joint="string3_27_side" coef="1" />
+    </fixed>
+    <fixed name="string3_down_27" springlength="0" stiffness="4434.974218" damping="0.02">
+      <joint joint="string3_27_down" coef="-1" />
+    </fixed>
+    <fixed name="string3_side_27" springlength="0" stiffness="4434.974218" damping="0.02">
+      <joint joint="string3_27_side" coef="-1" />
+    </fixed>
+    <fixed name="string3_bend_down_1" springlength="0" stiffness="0.001131464488">
+      <joint joint="string3_1_down" coef="-148.0796857" />
+      <joint joint="string3_2_down" coef="119.0941785" />
+    </fixed>
+    <fixed name="string3_bend_side_1" springlength="0" stiffness="0.001131464488">
+      <joint joint="string3_1_side" coef="-148.0796857" />
+      <joint joint="string3_2_side" coef="119.0941785" />
+    </fixed>
+    <fixed name="string3_bend_down_2" springlength="0" stiffness="0.002599506166">
+      <joint joint="string3_1_down" coef="119.0941785" />
+      <joint joint="string3_2_down" coef="-216.4218975" />
+      <joint joint="string3_3_down" coef="97.32771904" />
+    </fixed>
+    <fixed name="string3_bend_side_2" springlength="0" stiffness="0.002599506166">
+      <joint joint="string3_1_side" coef="119.0941785" />
+      <joint joint="string3_2_side" coef="-216.4218975" />
+      <joint joint="string3_3_side" coef="97.32771904" />
+    </fixed>
+    <fixed name="string3_bend_down_3" springlength="0" stiffness="0.002132481954">
+      <joint joint="string3_2_down" coef="97.32771904" />
+      <joint joint="string3_3_down" coef="-177.418574" />
+      <joint joint="string3_4_down" coef="80.09085493" />
+    </fixed>
+    <fixed name="string3_bend_side_3" springlength="0" stiffness="0.002132481954">
+      <joint joint="string3_2_side" coef="97.32771904" />
+      <joint joint="string3_3_side" coef="-177.418574" />
+      <joint joint="string3_4_side" coef="80.09085493" />
+    </fixed>
+    <fixed name="string3_bend_down_4" springlength="0" stiffness="0.001762895818">
+      <joint joint="string3_3_down" coef="80.09085493" />
+      <joint joint="string3_4_down" coef="-146.5527488" />
+      <joint joint="string3_5_down" coef="66.46189391" />
+    </fixed>
+    <fixed name="string3_bend_side_4" springlength="0" stiffness="0.001762895818">
+      <joint joint="string3_3_side" coef="80.09085493" />
+      <joint joint="string3_4_side" coef="-146.5527488" />
+      <joint joint="string3_5_side" coef="66.46189391" />
+    </fixed>
+    <fixed name="string3_bend_down_5" springlength="0" stiffness="0.001470985191">
+      <joint joint="string3_4_down" coef="66.46189391" />
+      <joint joint="string3_5_down" coef="-122.17396" />
+      <joint joint="string3_6_down" coef="55.71206609" />
+    </fixed>
+    <fixed name="string3_bend_side_5" springlength="0" stiffness="0.001470985191">
+      <joint joint="string3_4_side" coef="66.46189391" />
+      <joint joint="string3_5_side" coef="-122.17396" />
+      <joint joint="string3_6_side" coef="55.71206609" />
+    </fixed>
+    <fixed name="string3_bend_down_6" springlength="0" stiffness="0.001241140983">
+      <joint joint="string3_5_down" coef="55.71206609" />
+      <joint joint="string3_6_down" coef="-102.9786211" />
+      <joint joint="string3_7_down" coef="47.26655501" />
+    </fixed>
+    <fixed name="string3_bend_side_6" springlength="0" stiffness="0.001241140983">
+      <joint joint="string3_5_side" coef="55.71206609" />
+      <joint joint="string3_6_side" coef="-102.9786211" />
+      <joint joint="string3_7_side" coef="47.26655501" />
+    </fixed>
+    <fixed name="string3_bend_down_7" springlength="0" stiffness="0.001061072929">
+      <joint joint="string3_6_down" coef="47.26655501" />
+      <joint joint="string3_7_down" coef="-87.94031604" />
+      <joint joint="string3_8_down" coef="40.67376103" />
+    </fixed>
+    <fixed name="string3_bend_side_7" springlength="0" stiffness="0.001061072929">
+      <joint joint="string3_6_side" coef="47.26655501" />
+      <joint joint="string3_7_side" coef="-87.94031604" />
+      <joint joint="string3_8_side" coef="40.67376103" />
+    </fixed>
+    <fixed name="string3_bend_down_8" springlength="0" stiffness="0.0009211524034">
+      <joint joint="string3_7_down" coef="40.67376103" />
+      <joint joint="string3_8_down" coef="-76.25491426" />
+      <joint joint="string3_9_down" coef="35.58115323" />
+    </fixed>
+    <fixed name="string3_bend_side_8" springlength="0" stiffness="0.0009211524034">
+      <joint joint="string3_7_side" coef="40.67376103" />
+      <joint joint="string3_8_side" coef="-76.25491426" />
+      <joint joint="string3_9_side" coef="35.58115323" />
+    </fixed>
+    <fixed name="string3_bend_down_9" springlength="0" stiffness="0.000836019312">
+      <joint joint="string3_8_down" coef="35.58115323" />
+      <joint joint="string3_9_down" coef="-68.96852809" />
+      <joint joint="string3_10_down" coef="33.38737486" />
+    </fixed>
+    <fixed name="string3_bend_side_9" springlength="0" stiffness="0.000836019312">
+      <joint joint="string3_8_side" coef="35.58115323" />
+      <joint joint="string3_9_side" coef="-68.96852809" />
+      <joint joint="string3_10_side" coef="33.38737486" />
+    </fixed>
+    <fixed name="string3_bend_down_10" springlength="0" stiffness="0.000773614455">
+      <joint joint="string3_9_down" coef="33.38737486" />
+      <joint joint="string3_10_down" coef="-63.88637139" />
+      <joint joint="string3_11_down" coef="30.49899654" />
+    </fixed>
+    <fixed name="string3_bend_side_10" springlength="0" stiffness="0.000773614455">
+      <joint joint="string3_9_side" coef="33.38737486" />
+      <joint joint="string3_10_side" coef="-63.88637139" />
+      <joint joint="string3_11_side" coef="30.49899654" />
+    </fixed>
+    <fixed name="string3_bend_down_11" springlength="0" stiffness="0.0007143851606">
+      <joint joint="string3_10_down" coef="30.49899654" />
+      <joint joint="string3_11_down" coef="-58.94596382" />
+      <joint joint="string3_12_down" coef="28.44696728" />
+    </fixed>
+    <fixed name="string3_bend_side_11" springlength="0" stiffness="0.0007143851606">
+      <joint joint="string3_10_side" coef="30.49899654" />
+      <joint joint="string3_11_side" coef="-58.94596382" />
+      <joint joint="string3_12_side" coef="28.44696728" />
+    </fixed>
+    <fixed name="string3_bend_down_12" springlength="0" stiffness="0.0006740169355">
+      <joint joint="string3_11_down" coef="28.44696728" />
+      <joint joint="string3_12_down" coef="-55.57878738" />
+      <joint joint="string3_13_down" coef="27.13182009" />
+    </fixed>
+    <fixed name="string3_bend_side_12" springlength="0" stiffness="0.0006740169355">
+      <joint joint="string3_11_side" coef="28.44696728" />
+      <joint joint="string3_12_side" coef="-55.57878738" />
+      <joint joint="string3_13_side" coef="27.13182009" />
+    </fixed>
+    <fixed name="string3_bend_down_13" springlength="0" stiffness="0.0006505530309">
+      <joint joint="string3_12_down" coef="27.13182009" />
+      <joint joint="string3_13_down" coef="-53.6216266" />
+      <joint joint="string3_14_down" coef="26.4898065" />
+    </fixed>
+    <fixed name="string3_bend_side_13" springlength="0" stiffness="0.0006505530309">
+      <joint joint="string3_12_side" coef="27.13182009" />
+      <joint joint="string3_13_side" coef="-53.6216266" />
+      <joint joint="string3_14_side" coef="26.4898065" />
+    </fixed>
+    <fixed name="string3_bend_down_14" springlength="0" stiffness="0.0006428560926">
+      <joint joint="string3_13_down" coef="26.4898065" />
+      <joint joint="string3_14_down" coef="-52.97961301" />
+      <joint joint="string3_15_down" coef="26.4898065" />
+    </fixed>
+    <fixed name="string3_bend_side_14" springlength="0" stiffness="0.0006428560926">
+      <joint joint="string3_13_side" coef="26.4898065" />
+      <joint joint="string3_14_side" coef="-52.97961301" />
+      <joint joint="string3_15_side" coef="26.4898065" />
+    </fixed>
+    <fixed name="string3_bend_down_15" springlength="0" stiffness="0.0006505530309">
+      <joint joint="string3_14_down" coef="26.4898065" />
+      <joint joint="string3_15_down" coef="-53.6216266" />
+      <joint joint="string3_16_down" coef="27.13182009" />
+    </fixed>
+    <fixed name="string3_bend_side_15" springlength="0" stiffness="0.0006505530309">
+      <joint joint="string3_14_side" coef="26.4898065" />
+      <joint joint="string3_15_side" coef="-53.6216266" />
+      <joint joint="string3_16_side" coef="27.13182009" />
+    </fixed>
+    <fixed name="string3_bend_down_16" springlength="0" stiffness="0.0006740169355">
+      <joint joint="string3_15_down" coef="27.13182009" />
+      <joint joint="string3_16_down" coef="-55.57878738" />
+      <joint joint="string3_17_down" coef="28.44696728" />
+    </fixed>
+    <fixed name="string3_bend_side_16" springlength="0" stiffness="0.0006740169355">
+      <joint joint="string3_15_side" coef="27.13182009" />
+      <joint joint="string3_16_side" coef="-55.57878738" />
+      <joint joint="string3_17_side" coef="28.44696728" />
+    </fixed>
+    <fixed name="string3_bend_down_17" springlength="0" stiffness="0.0007143851606">
+      <joint joint="string3_16_down" coef="28.44696728" />
+      <joint joint="string3_17_down" coef="-58.94596382" />
+      <joint joint="string3_18_down" coef="30.49899654" />
+    </fixed>
+    <fixed name="string3_bend_side_17" springlength="0" stiffness="0.0007143851606">
+      <joint joint="string3_16_side" coef="28.44696728" />
+      <joint joint="string3_17_side" coef="-58.94596382" />
+      <joint joint="string3_18_side" coef="30.49899654" />
+    </fixed>
+    <fixed name="string3_bend_down_18" springlength="0" stiffness="0.000773614455">
+      <joint joint="string3_17_down" coef="30.49899654" />
+      <joint joint="string3_18_down" coef="-63.88637139" />
+      <joint joint="string3_19_down" coef="33.38737486" />
+    </fixed>
+    <fixed name="string3_bend_side_18" springlength="0" stiffness="0.000773614455">
+      <joint joint="string3_17_side" coef="30.49899654" />
+      <joint joint="string3_18_side" coef="-63.88637139" />
+      <joint joint="string3_19_side" coef="33.38737486" />
+    </fixed>
+    <fixed name="string3_bend_down_19" springlength="0" stiffness="0.000836019312">
+      <joint joint="string3_18_down" coef="33.38737486" />
+      <joint joint="string3_19_down" coef="-68.96852809" />
+      <joint joint="string3_20_down" coef="35.58115323" />
+    </fixed>
+    <fixed name="string3_bend_side_19" springlength="0" stiffness="0.000836019312">
+      <joint joint="string3_18_side" coef="33.38737486" />
+      <joint joint="string3_19_side" coef="-68.96852809" />
+      <joint joint="string3_20_side" coef="35.58115323" />
+    </fixed>
+    <fixed name="string3_bend_down_20" springlength="0" stiffness="0.0009211524034">
+      <joint joint="string3_19_down" coef="35.58115323" />
+      <joint joint="string3_20_down" coef="-76.25491426" />
+      <joint joint="string3_21_down" coef="40.67376103" />
+    </fixed>
+    <fixed name="string3_bend_side_20" springlength="0" stiffness="0.0009211524034">
+      <joint joint="string3_19_side" coef="35.58115323" />
+      <joint joint="string3_20_side" coef="-76.25491426" />
+      <joint joint="string3_21_side" coef="40.67376103" />
+    </fixed>
+    <fixed name="string3_bend_down_21" springlength="0" stiffness="0.001061072929">
+      <joint joint="string3_20_down" coef="40.67376103" />
+      <joint joint="string3_21_down" coef="-87.94031604" />
+      <joint joint="string3_22_down" coef="47.26655501" />
+    </fixed>
+    <fixed name="string3_bend_side_21" springlength="0" stiffness="0.001061072929">
+      <joint joint="string3_20_side" coef="40.67376103" />
+      <joint joint="string3_21_side" coef="-87.94031604" />
+      <joint joint="string3_22_side" coef="47.26655501" />
+    </fixed>
+    <fixed name="string3_bend_down_22" springlength="0" stiffness="0.001241140983">
+      <joint joint="string3_21_down" coef="47.26655501" />
+      <joint joint="string3_22_down" coef="-102.9786211" />
+      <joint joint="string3_23_down" coef="55.71206609" />
+    </fixed>
+    <fixed name="string3_bend_side_22" springlength="0" stiffness="0.001241140983">
+      <joint joint="string3_21_side" coef="47.26655501" />
+      <joint joint="string3_22_side" coef="-102.9786211" />
+      <joint joint="string3_23_side" coef="55.71206609" />
+    </fixed>
+    <fixed name="string3_bend_down_23" springlength="0" stiffness="0.001470985191">
+      <joint joint="string3_22_down" coef="55.71206609" />
+      <joint joint="string3_23_down" coef="-122.17396" />
+      <joint joint="string3_24_down" coef="66.46189391" />
+    </fixed>
+    <fixed name="string3_bend_side_23" springlength="0" stiffness="0.001470985191">
+      <joint joint="string3_22_side" coef="55.71206609" />
+      <joint joint="string3_23_side" coef="-122.17396" />
+      <joint joint="string3_24_side" coef="66.46189391" />
+    </fixed>
+    <fixed name="string3_bend_down_24" springlength="0" stiffness="0.001762895818">
+      <joint joint="string3_23_down" coef="66.46189391" />
+      <joint joint="string3_24_down" coef="-146.5527488" />
+      <joint joint="string3_25_down" coef="80.09085493" />
+    </fixed>
+    <fixed name="string3_bend_side_24" springlength="0" stiffness="0.001762895818">
+      <joint joint="string3_23_side" coef="66.46189391" />
+      <joint joint="string3_24_side" coef="-146.5527488" />
+      <joint joint="string3_25_side" coef="80.09085493" />
+    </fixed>
+    <fixed name="string3_bend_down_25" springlength="0" stiffness="0.002132481954">
+      <joint joint="string3_24_down" coef="80.09085493" />
+      <joint joint="string3_25_down" coef="-177.418574" />
+      <joint joint="string3_26_down" coef="97.32771904" />
+    </fixed>
+    <fixed name="string3_bend_side_25" springlength="0" stiffness="0.002132481954">
+      <joint joint="string3_24_side" coef="80.09085493" />
+      <joint joint="string3_25_side" coef="-177.418574" />
+      <joint joint="string3_26_side" coef="97.32771904" />
+    </fixed>
+    <fixed name="string3_bend_down_26" springlength="0" stiffness="0.002599506166">
+      <joint joint="string3_25_down" coef="97.32771904" />
+      <joint joint="string3_26_down" coef="-216.4218975" />
+      <joint joint="string3_27_down" coef="119.0941785" />
+    </fixed>
+    <fixed name="string3_bend_side_26" springlength="0" stiffness="0.002599506166">
+      <joint joint="string3_25_side" coef="97.32771904" />
+      <joint joint="string3_26_side" coef="-216.4218975" />
+      <joint joint="string3_27_side" coef="119.0941785" />
+    </fixed>
+    <fixed name="string3_bend_down_27" springlength="0" stiffness="0.001131464488">
+      <joint joint="string3_26_down" coef="119.0941785" />
+      <joint joint="string3_27_down" coef="-148.0796857" />
+    </fixed>
+    <fixed name="string3_bend_side_27" springlength="0" stiffness="0.001131464488">
+      <joint joint="string3_26_side" coef="119.0941785" />
+      <joint joint="string3_27_side" coef="-148.0796857" />
+    </fixed>
+  </tendon>
+  <asset>
+    <mesh name="fingerboard0" vertex="0 -0.016 -0.002778670704 0 -0.011 -0.00210360876 0 -0.003666666667 -0.001113517908 0 0.003666666667 -0.0009485179079 0 0.011 -0.00175860876 0 0.016 -0.002310943431 0.09666666667 -0.0185 -0.005136715794 0.09666666667 -0.01275151958 -0.004130684589 0.09666666667 -0.004250413312 -0.002642921294 0.09666666667 0.004250413312 -0.002436254627 0.09666666667 0.01275151958 -0.003660684589 0.09666666667 0.0185 -0.004488648792 0 -0.016 -0.0117786707 0 0.016 -0.0117786707 0.09666666667 -0.0185 -0.01413671579 0.09666666667 0.0185 -0.01413671579" />
+    <mesh name="fingerboard1" vertex="0.09666666667 -0.0185 -0.005136715794 0.09666666667 -0.01275151958 -0.004130684589 0.09666666667 -0.004250413312 -0.002642921294 0.09666666667 0.004250413312 -0.002436254627 0.09666666667 0.01275151958 -0.003660684589 0.09666666667 0.0185 -0.004488648792 0.1933333333 -0.021 -0.007291865231 0.1933333333 -0.01450303915 -0.005957760419 0.1933333333 -0.004834159958 -0.00397232468 0.1933333333 0.004834159958 -0.003723991346 0.1933333333 0.01450303915 -0.005362760419 0.1933333333 0.021 -0.006463924089 0.09666666667 -0.0185 -0.01413671579 0.09666666667 0.0185 -0.01413671579 0.1933333333 -0.021 -0.01629186523 0.1933333333 0.021 -0.01629186523" />
+    <mesh name="fingerboard2" vertex="0.1933333333 -0.021 -0.007291865231 0.1933333333 -0.01450303915 -0.005957760419 0.1933333333 -0.004834159958 -0.00397232468 0.1933333333 0.004834159958 -0.003723991346 0.1933333333 0.01450303915 -0.005362760419 0.1933333333 0.021 -0.006463924089 0.29 -0.0235 -0.009245055133 0.29 -0.01625455873 -0.007584836249 0.29 -0.005417906603 -0.005101728066 0.29 0.005417906603 -0.004811728066 0.29 0.01625455873 -0.006864836249 0.29 0.0235 -0.008237554925 0.1933333333 -0.021 -0.01629186523 0.1933333333 0.021 -0.01629186523 0.29 -0.0235 -0.01824505513 0.29 0.0235 -0.01824505513" />
+    <mesh name="fingerboard3" vertex="0.29 -0.0235 -0.009245055133 0.29 -0.01625455873 -0.007584836249 0.29 -0.005417906603 -0.005101728066 0.29 0.005417906603 -0.004811728066 0.29 0.01625455873 -0.006864836249 0.29 0.0235 -0.008237554925 0.3866666667 -0.026 -0.01099685736 0.3866666667 -0.01800607831 -0.009011912079 0.3866666667 -0.006001653249 -0.006031131452 0.3866666667 0.006001653249 -0.005699464785 0.3866666667 0.01800607831 -0.008166912079 0.3866666667 0.026 -0.009810021211 0.29 -0.0235 -0.01824505513 0.29 0.0235 -0.01824505513 0.3866666667 -0.026 -0.01999685736 0.3866666667 0.026 -0.01999685736" />
+    <mesh name="fingerboard4" vertex="0.3866666667 -0.026 -0.01099685736 0.3866666667 -0.01800607831 -0.009011912079 0.3866666667 -0.006001653249 -0.006031131452 0.3866666667 0.006001653249 -0.005699464785 0.3866666667 0.01800607831 -0.008166912079 0.3866666667 0.026 -0.009810021211 0.4833333333 -0.0285 -0.01254764099 0.4833333333 -0.01975759789 -0.01023898791 0.4833333333 -0.006585399895 -0.006760534838 0.4833333333 0.006585399895 -0.006387201504 0.4833333333 0.01975759789 -0.009268987909 0.4833333333 0.0285 -0.01118163268 0.3866666667 -0.026 -0.01999685736 0.3866666667 0.026 -0.01999685736 0.4833333333 -0.0285 -0.02154764099 0.4833333333 0.0285 -0.02154764099" />
+    <mesh name="fingerboard5" vertex="0.4833333333 -0.0285 -0.01254764099 0.4833333333 -0.01975759789 -0.01023898791 0.4833333333 -0.006585399895 -0.006760534838 0.4833333333 0.006585399895 -0.006387201504 0.4833333333 0.01975759789 -0.009268987909 0.4833333333 0.0285 -0.01118163268 0.58 -0.031 -0.01389765486 0.58 -0.02150911746 -0.01126606374 0.58 -0.00716914654 -0.007289938224 0.58 0.00716914654 -0.006874938224 0.58 0.02150911746 -0.01017106374 0.58 0.031 -0.01235259815 0.4833333333 -0.0285 -0.02154764099 0.4833333333 0.0285 -0.02154764099 0.58 -0.031 -0.02289765486 0.58 0.031 -0.02289765486" />
+    <mesh name="nut" vertex="0 -0.016 -0.002378670704 0 -0.011 -0.00170360876 0 -0.003666666667 -0.0007135179079 0 0.003666666667 -0.0005485179079 0 0.011 -0.00135860876 0 0.016 -0.001910943431 -0.005 -0.016 -0.002378670704 -0.005 -0.011 -0.00170360876 -0.005 -0.003666666667 -0.0007135179079 -0.005 0.003666666667 -0.0005485179079 -0.005 0.011 -0.00135860876 -0.005 0.016 -0.001910943431 0 -0.016 -0.02169078268 0 0.016 -0.02169078268 -0.005 -0.016 -0.02169078268 -0.005 0.016 -0.02169078268" />
+    <mesh name="bridge" vertex="0.689 -0.031 -0.007378112954 0.689 -0.0235 -0.005346225503 0.689 -0.007833333333 -0.001101838383 0.689 0.007833333333 -0.000936838383 0.689 0.0235 -0.005001225503 0.689 0.031 -0.006946942742 0.693 -0.031 -0.007378112954 0.693 -0.0235 -0.005346225503 0.693 -0.007833333333 -0.001101838383 0.693 0.007833333333 -0.000936838383 0.693 0.0235 -0.005001225503 0.693 0.031 -0.006946942742 0.689 -0.031 -0.09829012139 0.689 0.031 -0.09829012139 0.693 -0.031 -0.09829012139 0.693 0.031 -0.09829012139" />
+  </asset>
+  <asset>
+    <mesh name="body" inertia="shell" vertex="0.2575243 -0.0069 -0.1647301 0.2575243 0.0069 -0.1647301 0.2575243 0.0069 -0.09829012 0.2575243 0 -0.08923012 0.2575243 -0.0069 -0.09829012 0.2648544 -0.0621 -0.1647301 0.2648544 0.0621 -0.1647301 0.2648544 0.0621 -0.09829012 0.2648544 0 -0.08923012 0.2648544 -0.0621 -0.09829012 0.2868447 -0.1104 -0.1647301 0.2868447 0.1104 -0.1647301 0.2868447 0.1104 -0.09829012 0.2868447 0 -0.08923012 0.2868447 -0.1104 -0.09829012 0.3234951 -0.14559 -0.1647301 0.3234951 0.14559 -0.1647301 0.3234951 0.14559 -0.09829012 0.3234951 0 -0.08923012 0.3234951 -0.14559 -0.09829012 0.3674757 -0.16422 -0.1647301 0.3674757 0.16422 -0.1647301 0.3674757 0.16422 -0.09829012 0.3674757 0 -0.08923012 0.3674757 -0.16422 -0.09829012 0.4041262 -0.1656 -0.1647301 0.4041262 0.1656 -0.1647301 0.4041262 0.1656 -0.09829012 0.4041262 0 -0.08923012 0.4041262 -0.1656 -0.09829012 0.4554369 -0.15594 -0.1647301 0.4554369 0.15594 -0.1647301 0.4554369 0.15594 -0.09829012 0.4554369 0 -0.08923012 0.4554369 -0.15594 -0.09829012 0.4994175 -0.13248 -0.1647301 0.4994175 0.13248 -0.1647301 0.4994175 0.13248 -0.09829012 0.4994175 0 -0.08923012 0.4994175 -0.13248 -0.09829012 0.5214078 -0.13317 -0.1647301 0.5214078 0.13317 -0.1647301 0.5214078 0.13317 -0.09829012 0.5214078 0 -0.08923012 0.5214078 -0.13317 -0.09829012 0.5287379 -0.14352 -0.1647301 0.5287379 0.14352 -0.1647301 0.5287379 0.14352 -0.09829012 0.5287379 0 -0.08923012 0.5287379 -0.14352 -0.09829012 0.5433981 -0.11799 -0.1647301 0.5433981 0.11799 -0.1647301 0.5433981 0.11799 -0.09829012 0.5433981 0 -0.08923012 0.5433981 -0.11799 -0.09829012 0.5653883 -0.10557 -0.1647301 0.5653883 0.10557 -0.1647301 0.5653883 0.10557 -0.09829012 0.5653883 0 -0.08923012 0.5653883 -0.10557 -0.09829012 0.5947087 -0.10212 -0.1647301 0.5947087 0.10212 -0.1647301 0.5947087 0.10212 -0.09829012 0.5947087 0 -0.08923012 0.5947087 -0.10212 -0.09829012 0.6240291 -0.10557 -0.1647301 0.6240291 0.10557 -0.1647301 0.6240291 0.10557 -0.09829012 0.6240291 0 -0.08923012 0.6240291 -0.10557 -0.09829012 0.6533495 -0.1173 -0.1647301 0.6533495 0.1173 -0.1647301 0.6533495 0.1173 -0.09829012 0.6533495 0 -0.08923012 0.6533495 -0.1173 -0.09829012 0.6680097 -0.1449 -0.1647301 0.6680097 0.1449 -0.1647301 0.6680097 0.1449 -0.09829012 0.6680097 0 -0.08923012 0.6680097 -0.1449 -0.09829012 0.6753398 -0.13248 -0.1647301 0.6753398 0.13248 -0.1647301 0.6753398 0.13248 -0.09829012 0.6753398 0 -0.08923012 0.6753398 -0.13248 -0.09829012 0.7046602 -0.15663 -0.1647301 0.7046602 0.15663 -0.1647301 0.7046602 0.15663 -0.09829012 0.7046602 0 -0.08923012 0.7046602 -0.15663 -0.09829012 0.7559709 -0.18699 -0.1647301 0.7559709 0.18699 -0.1647301 0.7559709 0.18699 -0.09829012 0.7559709 0 -0.08923012 0.7559709 -0.18699 -0.09829012 0.8072816 -0.20286 -0.1647301 0.8072816 0.20286 -0.1647301 0.8072816 0.20286 -0.09829012 0.8072816 0 -0.08923012 0.8072816 -0.20286 -0.09829012 0.8585922 -0.207 -0.1647301 0.8585922 0.207 -0.1647301 0.8585922 0.207 -0.09829012 0.8585922 0 -0.08923012 0.8585922 -0.207 -0.09829012 0.9025728 -0.2001 -0.1647301 0.9025728 0.2001 -0.1647301 0.9025728 0.2001 -0.09829012 0.9025728 0 -0.08923012 0.9025728 -0.2001 -0.09829012 0.9465534 -0.17664 -0.1647301 0.9465534 0.17664 -0.1647301 0.9465534 0.17664 -0.09829012 0.9465534 0 -0.08923012 0.9465534 -0.17664 -0.09829012 0.9832039 -0.13455 -0.1647301 0.9832039 0.13455 -0.1647301 0.9832039 0.13455 -0.09829012 0.9832039 0 -0.08923012 0.9832039 -0.13455 -0.09829012 1.005194 -0.08142 -0.1647301 1.005194 0.08142 -0.1647301 1.005194 0.08142 -0.09829012 1.005194 0 -0.08923012 1.005194 -0.08142 -0.09829012 1.012524 -0.0069 -0.1647301 1.012524 0.0069 -0.1647301 1.012524 0.0069 -0.09829012 1.012524 0 -0.08923012 1.012524 -0.0069 -0.09829012" face="0 1 5 1 6 5 1 2 6 2 7 6 2 3 7 3 8 7 3 4 8 4 9 8 4 0 9 0 5 9 5 6 10 6 11 10 6 7 11 7 12 11 7 8 12 8 13 12 8 9 13 9 14 13 9 5 14 5 10 14 10 11 15 11 16 15 11 12 16 12 17 16 12 13 17 13 18 17 13 14 18 14 19 18 14 10 19 10 15 19 15 16 20 16 21 20 16 17 21 17 22 21 17 18 22 18 23 22 18 19 23 19 24 23 19 15 24 15 20 24 20 21 25 21 26 25 21 22 26 22 27 26 22 23 27 23 28 27 23 24 28 24 29 28 24 20 29 20 25 29 25 26 30 26 31 30 26 27 31 27 32 31 27 28 32 28 33 32 28 29 33 29 34 33 29 25 34 25 30 34 30 31 35 31 36 35 31 32 36 32 37 36 32 33 37 33 38 37 33 34 38 34 39 38 34 30 39 30 35 39 35 36 40 36 41 40 36 37 41 37 42 41 37 38 42 38 43 42 38 39 43 39 44 43 39 35 44 35 40 44 40 41 45 41 46 45 41 42 46 42 47 46 42 43 47 43 48 47 43 44 48 44 49 48 44 40 49 40 45 49 45 46 50 46 51 50 46 47 51 47 52 51 47 48 52 48 53 52 48 49 53 49 54 53 49 45 54 45 50 54 50 51 55 51 56 55 51 52 56 52 57 56 52 53 57 53 58 57 53 54 58 54 59 58 54 50 59 50 55 59 55 56 60 56 61 60 56 57 61 57 62 61 57 58 62 58 63 62 58 59 63 59 64 63 59 55 64 55 60 64 60 61 65 61 66 65 61 62 66 62 67 66 62 63 67 63 68 67 63 64 68 64 69 68 64 60 69 60 65 69 65 66 70 66 71 70 66 67 71 67 72 71 67 68 72 68 73 72 68 69 73 69 74 73 69 65 74 65 70 74 70 71 75 71 76 75 71 72 76 72 77 76 72 73 77 73 78 77 73 74 78 74 79 78 74 70 79 70 75 79 75 76 80 76 81 80 76 77 81 77 82 81 77 78 82 78 83 82 78 79 83 79 84 83 79 75 84 75 80 84 80 81 85 81 86 85 81 82 86 82 87 86 82 83 87 83 88 87 83 84 88 84 89 88 84 80 89 80 85 89 85 86 90 86 91 90 86 87 91 87 92 91 87 88 92 88 93 92 88 89 93 89 94 93 89 85 94 85 90 94 90 91 95 91 96 95 91 92 96 92 97 96 92 93 97 93 98 97 93 94 98 94 99 98 94 90 99 90 95 99 95 96 100 96 101 100 96 97 101 97 102 101 97 98 102 98 103 102 98 99 103 99 104 103 99 95 104 95 100 104 100 101 105 101 106 105 101 102 106 102 107 106 102 103 107 103 108 107 103 104 108 104 109 108 104 100 109 100 105 109 105 106 110 106 111 110 106 107 111 107 112 111 107 108 112 108 113 112 108 109 113 109 114 113 109 105 114 105 110 114 110 111 115 111 116 115 111 112 116 112 117 116 112 113 117 113 118 117 113 114 118 114 119 118 114 110 119 110 115 119 115 116 120 116 121 120 116 117 121 117 122 121 117 118 122 118 123 122 118 119 123 119 124 123 119 115 124 115 120 124 120 121 125 121 126 125 121 122 126 122 127 126 122 123 127 123 128 127 123 124 128 124 129 128 124 120 129 120 125 129" />
+  </asset>
+</mujoco>

@@ -1,0 +1,1502 @@
+{
+  "sources": {
+    "setup": "docs/bowed.md",
+    "strings": "orchestra_menagerie/strings.json",
+    "brass": "docs/valves.md",
+    "rotary": "docs/rotary.md",
+    "slide": "docs/slides.md",
+    "percussion-data": "docs/percussion.md",
+    "keys": "docs/keyboards.md",
+    "ww": "docs/woodwinds.md"
+  },
+  "families": {
+    "bowed": [
+      [
+        "published",
+        "setup",
+        "scale_mm body_mm tailpiece_mm span_mm board_mm width_mm edge_mm projection_mm"
+      ],
+      [
+        "derived",
+        "setup",
+        "action_mm feet_mm"
+      ],
+      [
+        "published",
+        "strings",
+        "open_midi"
+      ],
+      [
+        "assumed",
+        "setup",
+        "body_kg support crown_radii_mm"
+      ]
+    ],
+    "bow": [
+      [
+        "published",
+        "setup",
+        "frog_mm ferrule_mm"
+      ],
+      [
+        "derived",
+        "setup",
+        "gap_mm"
+      ]
+    ],
+    "rotary": [
+      [
+        "published",
+        "rotary",
+        "key mass_g bell_mm wrap_mm bore_mm mouth_inner_mm rotors_mm barrel_mm density_kg_m3 rotation_deg"
+      ],
+      [
+        "derived",
+        "rotary",
+        "mouth_outer_mm lever_mm spacing_mm pad_mm rotor_pitch_mm wire_mm coil_mean_mm active_turns"
+      ],
+      [
+        "reported",
+        "rotary",
+        "throw_mm"
+      ],
+      [
+        "assumed",
+        "rotary",
+        "lever_g fill young_GPa preload_deg oil_density_kg_m3 oil_cSt clearance_mm"
+      ]
+    ],
+    "slide": [
+      [
+        "published",
+        "slide",
+        "key bell_mm bore_mm mouth_inner_mm tube_mm stocking_mm stocking_od_mm gap_mm wall_mm density_kg_m3 rotation_deg"
+      ],
+      [
+        "derived",
+        "slide",
+        "bell_x_mm travel_mm grip_mm pitch_mm"
+      ],
+      [
+        "assumed",
+        "slide",
+        "slide_mu slide_oil_cSt wet_fraction"
+      ],
+      [
+        "published",
+        "slide",
+        "trigger_deg"
+      ],
+      [
+        "assumed",
+        "rotary",
+        "lever_mm pad_mm rotors_mm barrel_mm lever_g fill wire_mm coil_mean_mm active_turns young_GPa preload_deg oil_density_kg_m3 oil_cSt clearance_mm"
+      ]
+    ],
+    "piston": [
+      [
+        "published",
+        "brass",
+        "key valves bell_mm spring_free_mm coil_outer_mm mouth_inner_mm"
+      ],
+      [
+        "derived",
+        "brass",
+        "body_kg spacing_mm radius_mm case_diameter_mm stem_mm bell_x_mm mouth_x_mm mouth_z_mm mouth_radius_mm"
+      ],
+      [
+        "assumed",
+        "brass",
+        "mouth_y_mm piston_g preload_mm damping_Ns_m active_turns"
+      ]
+    ],
+    "percussion": [
+      [
+        "derived",
+        "percussion-data",
+        "span_mm"
+      ],
+      [
+        "assumed",
+        "percussion-data",
+        "q"
+      ]
+    ],
+    "harp": [
+      [
+        "published",
+        "keys",
+        "mass_g height_mm width_mm board_mm strings bass_count reference_mm reference_N diameter_mm longest_mm length_power tension_power"
+      ],
+      [
+        "derived",
+        "keys",
+        "first_midi reference_midi"
+      ],
+      [
+        "assumed",
+        "keys",
+        "bass_N bass_diameter_mm loss_per_s"
+      ]
+    ],
+    "keyboard": [
+      [
+        "published",
+        "keys",
+        "mass_g width_mm length_mm keys key_pitch_mm head_mm black_mm black_width_mm touch_mm weigh_mm effective_g"
+      ],
+      [
+        "derived",
+        "keys",
+        "first_midi dip_mm blow_mm downweight_g hammer_g"
+      ],
+      [
+        "assumed",
+        "keys",
+        "pivot_mm key_g drag_Ns_m"
+      ]
+    ],
+    "woodwind": [
+      [
+        "published",
+        "ww",
+        "tube_mm"
+      ],
+      [
+        "derived",
+        "ww",
+        "pad_mm key_lift_mm key_force_gf"
+      ],
+      [
+        "assumed",
+        "ww",
+        "stock_radius_mm preload_ratio damping_ratio"
+      ]
+    ]
+  },
+  "models": {
+    "violin": {
+      "family": "bowed",
+      "scope": "Four flexible strings that bend, stop on the fingerboard and touch the bow, tuned to G3 D4 A4 E5.",
+      "limits": "Body shape, support surfaces and inertia are estimates. The string cores are assumed to take half the diameter, except on the E string.",
+      "extra": [
+        [
+          "published",
+          "setup",
+          "scoop_mm nut_gap_mm"
+        ]
+      ],
+      "ranges": {},
+      "unquantified": [
+        "body_kg",
+        "support",
+        "crown_radii_mm"
+      ]
+    },
+    "viola": {
+      "family": "bowed",
+      "scope": "Four flexible strings that bend, stop on the fingerboard and touch the bow, tuned to C3 G3 D4 A4.",
+      "limits": "Body shape, support surfaces and inertia are estimates. The string cores are assumed to take half the diameter.",
+      "extra": [
+        [
+          "published",
+          "setup",
+          "scoop_mm"
+        ],
+        [
+          "assumed",
+          "setup",
+          "nut_gap_mm"
+        ]
+      ],
+      "ranges": {},
+      "unquantified": [
+        "body_kg",
+        "support",
+        "crown_radii_mm",
+        "nut_gap_mm"
+      ]
+    },
+    "cello": {
+      "family": "bowed",
+      "scope": "Four flexible strings that bend, stop on the fingerboard and touch the bow, tuned to C2 G2 D3 A3.",
+      "limits": "Body shape, endpin and inertia are estimates. The string cores are assumed to take half the diameter.",
+      "extra": [
+        [
+          "assumed",
+          "setup",
+          "scoop_mm nut_gap_mm endpin_mm"
+        ]
+      ],
+      "ranges": {},
+      "unquantified": [
+        "body_kg",
+        "support",
+        "crown_radii_mm",
+        "scoop_mm",
+        "nut_gap_mm",
+        "endpin_mm"
+      ]
+    },
+    "double_bass": {
+      "family": "bowed",
+      "scope": "Four flexible strings that bend, stop on the fingerboard and touch the bow, tuned to E1 A1 D2 G2.",
+      "limits": "Body shape, endpin and inertia are estimates. The string cores are assumed to take half the diameter.",
+      "extra": [
+        [
+          "assumed",
+          "setup",
+          "scoop_mm nut_gap_mm endpin_mm"
+        ]
+      ],
+      "ranges": {},
+      "unquantified": [
+        "body_kg",
+        "support",
+        "crown_radii_mm",
+        "scoop_mm",
+        "nut_gap_mm",
+        "endpin_mm"
+      ]
+    },
+    "violin_bow": {
+      "family": "bow",
+      "scope": "A rigid violin bow with the measured mass, balance point and swing weight of one real bow.",
+      "limits": "The stick and hair do not bend. Rotation about the long axis is an estimate. The stick and hair lengths come from a different bow than the mass and balance.",
+      "extra": [
+        [
+          "published",
+          "setup",
+          "length_mm mass_g hair_mm hair_width_mm balance_mm pivot_inertia_g_m2"
+        ],
+        [
+          "assumed",
+          "setup",
+          "head_mm stick_mm"
+        ]
+      ],
+      "ranges": {
+        "length_mm": {
+          "bounds": [
+            729,
+            731
+          ],
+          "kind": "published",
+          "basis": "Ablitzer et al. B1 stick, ±1 mm"
+        },
+        "hair_mm": {
+          "bounds": [
+            646,
+            648
+          ],
+          "kind": "published",
+          "basis": "Ablitzer et al. B1 hair without tension, ±1 mm"
+        }
+      },
+      "unquantified": [
+        "head_mm",
+        "stick_mm"
+      ]
+    },
+    "viola_bow": {
+      "family": "bow",
+      "scope": "A rigid viola bow with a typical mass and balance point.",
+      "limits": "The stick and hair do not bend. No measurement of this kind of bow was found, so the swing weight is scaled from the violin bow and could be off by about 15%. The balance point is a recommended value, not a measurement of one bow.",
+      "extra": [
+        [
+          "published",
+          "setup",
+          "mass_g length_mm hair_mm"
+        ],
+        [
+          "derived",
+          "setup",
+          "head_mm balance_mm"
+        ],
+        [
+          "assumed",
+          "setup",
+          "hair_width_mm stick_mm pivot_inertia_g_m2"
+        ]
+      ],
+      "ranges": {
+        "mass_g": {
+          "bounds": [
+            68,
+            74
+          ],
+          "kind": "published",
+          "basis": "James, Table 7.1"
+        },
+        "pivot_inertia_g_m2": {
+          "bounds": [
+            5.1,
+            6.4
+          ],
+          "kind": "sensitivity",
+          "basis": "Spread of mass about the balance point between 25% and 31% of the bow length"
+        },
+        "hair_width_mm": {
+          "bounds": [
+            10,
+            14
+          ],
+          "kind": "sensitivity",
+          "basis": "Violin ribbon width to full ferrule width"
+        },
+        "balance_mm": {
+          "bounds": [
+            188,
+            201
+          ],
+          "kind": "sensitivity",
+          "basis": "Recommended 24 to 25 cm from the end of the stick, and a head of 30 to 31.5 mm"
+        }
+      },
+      "unquantified": [
+        "stick_mm"
+      ]
+    },
+    "cello_bow": {
+      "family": "bow",
+      "scope": "A rigid cello bow with the mass, length and balance point of one real bow.",
+      "limits": "The stick and hair do not bend. No measurement of this kind of bow was found, so the swing weight is scaled from the violin bow and could be off by about 15%.",
+      "extra": [
+        [
+          "published",
+          "setup",
+          "mass_g length_mm hair_mm"
+        ],
+        [
+          "derived",
+          "setup",
+          "head_mm balance_mm stick_mm"
+        ],
+        [
+          "assumed",
+          "setup",
+          "hair_width_mm pivot_inertia_g_m2"
+        ]
+      ],
+      "ranges": {
+        "mass_g": {
+          "bounds": [
+            74,
+            84
+          ],
+          "kind": "published",
+          "basis": "James, Table 7.1"
+        },
+        "pivot_inertia_g_m2": {
+          "bounds": [
+            4.9,
+            6.3
+          ],
+          "kind": "sensitivity",
+          "basis": "Spread of mass about the balance point between 25% and 31% of the bow length"
+        },
+        "hair_width_mm": {
+          "bounds": [
+            9.5,
+            15
+          ],
+          "kind": "sensitivity",
+          "basis": "Museum ferrules to full ferrule width in James"
+        },
+        "balance_mm": {
+          "bounds": [
+            168,
+            172
+          ],
+          "kind": "sensitivity",
+          "basis": "Museum heads of 29.5 to 33 mm"
+        }
+      },
+      "unquantified": []
+    },
+    "double_bass_bow": {
+      "family": "bow",
+      "scope": "A rigid French-style double bass bow with typical mass, length and balance point.",
+      "limits": "The stick and hair do not bend. No measurement of this kind of bow was found, so the swing weight is scaled from the violin bow and could be off by about 15%. Bass bows vary more than the others, and German-style bows have a different frog and grip.",
+      "extra": [
+        [
+          "derived",
+          "setup",
+          "mass_g length_mm hair_mm head_mm balance_mm stick_mm"
+        ],
+        [
+          "assumed",
+          "setup",
+          "hair_width_mm pivot_inertia_g_m2"
+        ]
+      ],
+      "ranges": {
+        "mass_g": {
+          "bounds": [
+            119.3,
+            140.8
+          ],
+          "kind": "sensitivity",
+          "basis": "Lightest and heaviest of ten French bows"
+        },
+        "pivot_inertia_g_m2": {
+          "bounds": [
+            6.9,
+            9.2
+          ],
+          "kind": "sensitivity",
+          "basis": "Spread of mass about the balance point between 25% and 31% of the bow length"
+        },
+        "hair_width_mm": {
+          "bounds": [
+            12,
+            18
+          ],
+          "kind": "sensitivity",
+          "basis": "Museum ferrules to full ferrule width in James"
+        },
+        "balance_mm": {
+          "bounds": [
+            107,
+            146
+          ],
+          "kind": "sensitivity",
+          "basis": "Lowest and highest balance point of ten French bows"
+        }
+      },
+      "unquantified": []
+    },
+    "french_horn": {
+      "family": "rotary",
+      "scope": "A double horn in F and B-flat with three finger levers, a thumb change lever and four rotors linked to them. The right hand can enter the bell.",
+      "limits": "The outline follows a Yamaha YHR-567GDB, but the rotor sizes are Conn parts. The levers are too light: published measurements on another horn need about three times the force at rest and at full travel. Thumb lever layout, inertia and damping are estimates.",
+      "extra": [],
+      "ranges": {
+        "clearance_mm": {
+          "bounds": [
+            0.05,
+            0.08
+          ],
+          "kind": "sensitivity",
+          "basis": "Schmid diametral clearance guidance for other horn rotors"
+        },
+        "wire_mm": {
+          "bounds": [
+            0.75,
+            0.9906
+          ],
+          "kind": "sensitivity",
+          "basis": "Photo estimate minus 0.05 mm to a reported .039 inch replacement"
+        },
+        "active_turns": {
+          "bounds": [
+            6,
+            8
+          ],
+          "kind": "sensitivity",
+          "basis": "One turn either side of count in detail image"
+        }
+      },
+      "unquantified": [
+        "lever_g",
+        "fill",
+        "young_GPa",
+        "preload_deg",
+        "oil_density_kg_m3",
+        "oil_cSt"
+      ]
+    },
+    "trombone": {
+      "family": "slide",
+      "scope": "A tenor trombone with a freely sliding outer handslide and a rotary F attachment.",
+      "limits": "Dimensions and masses follow a historical Bach 42B catalog. Slide friction is an estimate, and a stop keeps the slide from coming off. The trigger mechanism is borrowed from the horn model.",
+      "extra": [
+        [
+          "published",
+          "slide",
+          "mass_g length_mm mouth_outer_mm mouth_mass_g slide_g"
+        ]
+      ],
+      "ranges": {
+        "slide_mu": {
+          "bounds": [
+            0.03,
+            0.05
+          ],
+          "kind": "sensitivity",
+          "basis": "Ekdahl greased metal estimate, no direct drag measurement"
+        },
+        "pitch_mm": {
+          "bounds": [
+            103,
+            109
+          ],
+          "kind": "sensitivity",
+          "basis": "Two reported 42 clear gaps plus one estimated tube diameter, rounded outward"
+        }
+      },
+      "unquantified": [
+        "slide_oil_cSt",
+        "wet_fraction",
+        "lever_mm",
+        "pad_mm",
+        "rotors_mm",
+        "barrel_mm",
+        "lever_g",
+        "fill",
+        "wire_mm",
+        "coil_mean_mm",
+        "active_turns",
+        "young_GPa",
+        "preload_deg",
+        "oil_density_kg_m3",
+        "oil_cSt",
+        "clearance_mm"
+      ]
+    },
+    "bass_trombone": {
+      "family": "slide",
+      "scope": "A bass trombone with a freely sliding outer handslide and two independent rotor paddles in F and G-flat.",
+      "limits": "Bore and bell follow a Bach 50B3. Total mass is the middle of a published range, the slide reach comes from the tenor, and both paddle mechanisms are borrowed from the horn model.",
+      "extra": [
+        [
+          "derived",
+          "slide",
+          "mass_g length_mm slide_g"
+        ],
+        [
+          "assumed",
+          "slide",
+          "mouth_outer_mm mouth_mass_g"
+        ]
+      ],
+      "ranges": {
+        "slide_mu": {
+          "bounds": [
+            0.03,
+            0.05
+          ],
+          "kind": "sensitivity",
+          "basis": "Transferred greased metal estimate from the tenor"
+        },
+        "mass_g": {
+          "bounds": [
+            2200,
+            2600
+          ],
+          "kind": "sensitivity",
+          "basis": "IfM survey range for bass trombones, assembly convention unknown"
+        }
+      },
+      "unquantified": [
+        "mouth_outer_mm",
+        "mouth_mass_g",
+        "slide_oil_cSt",
+        "wet_fraction",
+        "lever_mm",
+        "pad_mm",
+        "rotors_mm",
+        "barrel_mm",
+        "lever_g",
+        "fill",
+        "wire_mm",
+        "coil_mean_mm",
+        "active_turns",
+        "young_GPa",
+        "preload_deg",
+        "oil_density_kg_m3",
+        "oil_cSt",
+        "clearance_mm"
+      ]
+    },
+    "trumpet": {
+      "family": "piston",
+      "scope": "A B-flat trumpet with three spring-return pistons and 16 mm of valve travel.",
+      "limits": "Valve travel and total mass follow a Yamaha YTR-1335, while the springs are generic replacement parts. The bottom force of 1.6 N is 43% below one informal force-gauge reading on a student trumpet. The 43 g piston is an estimate from forum reports, and a patent gives 45 to 60 g for typical trumpet pistons.",
+      "extra": [
+        [
+          "published",
+          "brass",
+          "travel_mm wire_mm turns shear_GPa"
+        ],
+        [
+          "derived",
+          "brass",
+          "case_length_mm bell_z_mm"
+        ],
+        [
+          "assumed",
+          "brass",
+          "bell_y_mm"
+        ]
+      ],
+      "ranges": {
+        "piston_g": {
+          "bounds": [
+            40,
+            60
+          ],
+          "kind": "sensitivity",
+          "basis": "Forum reports of 33–39 g Bach pistons plus 7 g of fittings, up to the 60 g in patent US20240371344A1"
+        },
+        "preload_mm": {
+          "bounds": [
+            11,
+            13
+          ],
+          "kind": "sensitivity",
+          "basis": "Perturb installation by ±1 mm"
+        },
+        "active_turns": {
+          "bounds": [
+            6.25,
+            8.25
+          ],
+          "kind": "sensitivity",
+          "basis": "Two to four inactive end turns"
+        },
+        "coil_outer_mm": {
+          "bounds": [
+            14.17,
+            15.75
+          ],
+          "kind": "sensitivity",
+          "basis": "Replace barrel by either end or main diameter"
+        }
+      },
+      "unquantified": [
+        "bell_y_mm",
+        "mouth_y_mm",
+        "damping_Ns_m"
+      ]
+    },
+    "tuba": {
+      "family": "piston",
+      "scope": "A BB-flat tuba with four spring-return pistons and 25.8 mm of valve travel.",
+      "limits": "The outline and mass follow a Yamaha YBB-321. The springs are parts for other tubas, the travel comes from an old Conn, and the 110 g pistons are an estimate.",
+      "extra": [
+        [
+          "published",
+          "brass",
+          "height_mm"
+        ],
+        [
+          "derived",
+          "brass",
+          "fourth_x_mm bottom_mm bow_radius_mm"
+        ],
+        [
+          "assumed",
+          "brass",
+          "case_length_mm fourth_y_mm travel_mm wire_mm turns shear_GPa"
+        ]
+      ],
+      "ranges": {
+        "piston_g": {
+          "bounds": [
+            105,
+            145
+          ],
+          "kind": "sensitivity",
+          "basis": "90–130 g illustrative designs plus 15 g assumed fittings"
+        },
+        "preload_mm": {
+          "bounds": [
+            14,
+            16
+          ],
+          "kind": "sensitivity",
+          "basis": "Perturb installation by ±1 mm"
+        },
+        "wire_mm": {
+          "bounds": [
+            0.75,
+            0.85
+          ],
+          "kind": "sensitivity",
+          "basis": "Trial wire diameter ±0.05 mm using the Windcraft report as a proxy"
+        },
+        "active_turns": {
+          "bounds": [
+            7,
+            9
+          ],
+          "kind": "sensitivity",
+          "basis": "Allow one turn either side of the photograph estimate"
+        }
+      },
+      "unquantified": [
+        "case_length_mm",
+        "fourth_y_mm",
+        "mouth_y_mm",
+        "damping_Ns_m",
+        "travel_mm",
+        "turns",
+        "shear_GPa"
+      ]
+    },
+    "timpani": {
+      "family": "percussion",
+      "scope": "A 26 inch timpano tuned to D3, struck 100 mm from the rim.",
+      "limits": "The head is one moving coordinate at the strike point, so other strike points do not respond. The pedal does not change the pitch.",
+      "extra": [
+        [
+          "published",
+          "percussion-data",
+          "mass_g height_mm density"
+        ],
+        [
+          "derived",
+          "percussion-data",
+          "pitch_hz film_mm strike_inset_mm"
+        ],
+        [
+          "assumed",
+          "percussion-data",
+          "lugs contact_ms"
+        ]
+      ],
+      "ranges": {
+        "q": {
+          "bounds": [
+            95,
+            380
+          ],
+          "kind": "sensitivity",
+          "basis": "Half and twice nominal quality factor to explore uncertainty in ringing duration."
+        }
+      },
+      "unquantified": [
+        "lugs",
+        "contact_ms"
+      ]
+    },
+    "snare_drum": {
+      "family": "percussion",
+      "scope": "A 14 by 6.5 inch snare drum with two coupled heads and one bundle of snare wires that can lift off and rattle.",
+      "limits": "Each head is one moving coordinate at its center. The frequencies come from other drums. Wire tension and clearance are assumed.",
+      "extra": [
+        [
+          "published",
+          "percussion-data",
+          "mass_g density lugs"
+        ],
+        [
+          "derived",
+          "percussion-data",
+          "depth_mm pitch_hz upper_hz film_mm lower_mm"
+        ],
+        [
+          "assumed",
+          "percussion-data",
+          "wire_g wire_hz wire_gap_mm contact_ms"
+        ]
+      ],
+      "ranges": {
+        "q": {
+          "bounds": [
+            24,
+            96
+          ],
+          "kind": "sensitivity",
+          "basis": "Half and twice nominal quality factor to explore uncertainty in ringing duration."
+        }
+      },
+      "unquantified": [
+        "wire_g",
+        "wire_hz",
+        "wire_gap_mm",
+        "contact_ms"
+      ]
+    },
+    "bass_drum": {
+      "family": "percussion",
+      "scope": "A 32 by 16 inch concert bass drum with two coupled heads, struck at the center.",
+      "limits": "Each head is one moving coordinate at its center. The tuning comes from a similar drum. There is no stand.",
+      "extra": [
+        [
+          "published",
+          "percussion-data",
+          "mass_g density lugs"
+        ],
+        [
+          "derived",
+          "percussion-data",
+          "depth_mm pitch_hz upper_hz film_mm lower_mm"
+        ],
+        [
+          "assumed",
+          "percussion-data",
+          "contact_ms"
+        ]
+      ],
+      "ranges": {
+        "q": {
+          "bounds": [
+            17,
+            68
+          ],
+          "kind": "sensitivity",
+          "basis": "Half and twice nominal quality factor to explore uncertainty in ringing duration."
+        }
+      },
+      "unquantified": [
+        "contact_ms"
+      ]
+    },
+    "cymbal": {
+      "family": "percussion",
+      "scope": "An 18 inch suspended cymbal, struck near the rim.",
+      "limits": "The 1.46 kg mass is one of four listed examples, which range from 1.43 to 1.59 kg. The plate is one moving coordinate at 64 Hz, measured on a different 18 inch cymbal. It does not swing on its stand. The profile and thickness are estimates.",
+      "extra": [
+        [
+          "derived",
+          "percussion-data",
+          "mass_g pitch_hz"
+        ],
+        [
+          "assumed",
+          "percussion-data",
+          "thickness_mm seat_mm contact_ms"
+        ]
+      ],
+      "ranges": {
+        "q": {
+          "bounds": [
+            325,
+            1300
+          ],
+          "kind": "sensitivity",
+          "basis": "Half and twice nominal quality factor to explore uncertainty in ringing duration."
+        }
+      },
+      "unquantified": [
+        "thickness_mm",
+        "seat_mm",
+        "contact_ms"
+      ]
+    },
+    "glockenspiel": {
+      "family": "percussion",
+      "scope": "A 32-bar glockenspiel from F5 to C8 in a case, with every bar struck separately.",
+      "limits": "Each bar is one moving coordinate at its center. Bar lengths are computed from the pitch. Damping is an estimate.",
+      "extra": [
+        [
+          "published",
+          "percussion-data",
+          "mass_g pitch_hz depth_mm height_mm bar_mm thickness_mm density"
+        ],
+        [
+          "derived",
+          "percussion-data",
+          "midi_min midi_max modulus_gpa"
+        ],
+        [
+          "assumed",
+          "percussion-data",
+          "contact_ms"
+        ]
+      ],
+      "ranges": {
+        "q": {
+          "bounds": [
+            340,
+            1360
+          ],
+          "kind": "sensitivity",
+          "basis": "Half and twice nominal quality factor to explore uncertainty in ringing duration."
+        }
+      },
+      "unquantified": [
+        "contact_ms"
+      ]
+    },
+    "harp": {
+      "family": "harp",
+      "scope": "A 47-string concert harp from C1 to G7. Every string can be pulled sideways and released, and seven pedals move.",
+      "limits": "Each string is one moving coordinate at the usual plucking point, in one direction. String dimensions combine two makers. The pedals do not change the pitch.",
+      "extra": [],
+      "ranges": {},
+      "unquantified": [
+        "bass_N",
+        "bass_diameter_mm",
+        "loss_per_s"
+      ]
+    },
+    "piano": {
+      "family": "keyboard",
+      "scope": "An 88-key concert grand. Every key throws its own hammer, and three pedals move.",
+      "limits": "The hammer stays linked to its key: there is no escapement, repetition or rebound, and the strings do not move. Every key has the same inertia, taken from one measured key. The pedals act on nothing in the model.",
+      "extra": [
+        [
+          "published",
+          "keys",
+          "longest_mm shortest_mm"
+        ]
+      ],
+      "ranges": {},
+      "unquantified": [
+        "pivot_mm",
+        "key_g",
+        "drag_Ns_m"
+      ]
+    },
+    "celesta": {
+      "family": "keyboard",
+      "scope": "A 56-key celesta in the outline of a Yamaha CEL-56P. Every key throws its own hammer.",
+      "limits": "No touch measurements of a celesta were found, so the action is a copy of the piano action. The bars do not move, and the pedal acts on nothing in the model.",
+      "extra": [
+        [
+          "published",
+          "keys",
+          "height_mm"
+        ]
+      ],
+      "ranges": {},
+      "unquantified": [
+        "pivot_mm",
+        "key_g",
+        "drag_Ns_m"
+      ]
+    },
+    "flute": {
+      "family": "woodwind",
+      "scope": "Six front keys for the fingers and one rear key for the left thumb. Each key has its own spring, pad and stop.",
+      "limits": "Pad openings and forces follow a Yamaha service manual. Real flutes link the G and B keys to their neighbors. Seven keys cannot play every chromatic fingering.",
+      "extra": [
+        [
+          "reported",
+          "ww",
+          "mass_g"
+        ],
+        [
+          "published",
+          "ww",
+          "bore_mm"
+        ],
+        [
+          "published",
+          "ww",
+          "bell_mm"
+        ],
+        [
+          "derived",
+          "ww",
+          "stations_mm"
+        ]
+      ],
+      "ranges": {
+        "preload_ratio": {
+          "kind": "sensitivity",
+          "bounds": [
+            0.5,
+            2
+          ],
+          "basis": "Halve or double preload angle at constant mid-travel load."
+        },
+        "damping_ratio": {
+          "kind": "sensitivity",
+          "bounds": [
+            0.2,
+            0.8
+          ],
+          "basis": "Half to twice the nominal equivalent viscous damping."
+        }
+      },
+      "unquantified": [
+        "stock_radius_mm"
+      ]
+    },
+    "piccolo": {
+      "family": "woodwind",
+      "scope": "Six front keys for the fingers and one rear key for the left thumb. Each key has its own spring, pad and stop.",
+      "limits": "Pad openings follow a Yamaha service manual. The key forces are those of a flute. Trill keys and linkages are left out. Seven keys cannot play every chromatic fingering.",
+      "extra": [
+        [
+          "published",
+          "ww",
+          "mass_g"
+        ],
+        [
+          "published",
+          "ww",
+          "bore_mm"
+        ],
+        [
+          "published",
+          "ww",
+          "bell_mm"
+        ],
+        [
+          "derived",
+          "ww",
+          "stations_mm"
+        ]
+      ],
+      "ranges": {
+        "preload_ratio": {
+          "kind": "sensitivity",
+          "bounds": [
+            0.5,
+            2
+          ],
+          "basis": "Halve or double preload angle at constant mid-travel load."
+        },
+        "damping_ratio": {
+          "kind": "sensitivity",
+          "bounds": [
+            0.2,
+            0.8
+          ],
+          "basis": "Half to twice the nominal equivalent viscous damping."
+        }
+      },
+      "unquantified": [
+        "stock_radius_mm"
+      ]
+    },
+    "oboe": {
+      "family": "woodwind",
+      "scope": "Six front keys for the fingers and one rear key for the left thumb. Each key has its own spring, pad and stop.",
+      "limits": "Pad openings follow a Yamaha service manual. The key forces are those of a clarinet. Two octave keys are reduced to one. Seven keys cannot play every chromatic fingering.",
+      "extra": [
+        [
+          "derived",
+          "ww",
+          "mass_g"
+        ],
+        [
+          "published",
+          "ww",
+          "bore_mm"
+        ],
+        [
+          "published",
+          "ww",
+          "bell_mm"
+        ],
+        [
+          "derived",
+          "ww",
+          "stations_mm"
+        ]
+      ],
+      "ranges": {
+        "preload_ratio": {
+          "kind": "sensitivity",
+          "bounds": [
+            0.5,
+            2
+          ],
+          "basis": "Halve or double preload angle at constant mid-travel load."
+        },
+        "damping_ratio": {
+          "kind": "sensitivity",
+          "bounds": [
+            0.2,
+            0.8
+          ],
+          "basis": "Half to twice the nominal equivalent viscous damping."
+        }
+      },
+      "unquantified": [
+        "stock_radius_mm"
+      ]
+    },
+    "cor_anglais": {
+      "family": "woodwind",
+      "scope": "Six front keys for the fingers and one rear key for the left thumb. Each key has its own spring, pad and stop.",
+      "limits": "Pad openings are those of an oboe and key forces those of a clarinet. The bore comes from a historical instrument. Seven keys cannot play every chromatic fingering.",
+      "extra": [
+        [
+          "reported",
+          "ww",
+          "mass_g"
+        ],
+        [
+          "published",
+          "ww",
+          "bore_mm"
+        ],
+        [
+          "assumed",
+          "ww",
+          "bell_mm"
+        ],
+        [
+          "assumed",
+          "ww",
+          "stations_mm"
+        ]
+      ],
+      "ranges": {
+        "preload_ratio": {
+          "kind": "sensitivity",
+          "bounds": [
+            0.5,
+            2
+          ],
+          "basis": "Halve or double preload angle at constant mid-travel load."
+        },
+        "damping_ratio": {
+          "kind": "sensitivity",
+          "bounds": [
+            0.2,
+            0.8
+          ],
+          "basis": "Half to twice the nominal equivalent viscous damping."
+        }
+      },
+      "unquantified": [
+        "stock_radius_mm",
+        "bell_mm",
+        "stations_mm"
+      ]
+    },
+    "clarinet": {
+      "family": "woodwind",
+      "scope": "Six front keys for the fingers and one rear key for the left thumb. Each key has its own spring, pad and stop.",
+      "limits": "Solid pads stand in for the ring keys, and the thumb has a register key but no tone hole. Some openings come from nearby keys in the same service manual. Seven keys cannot play every chromatic fingering.",
+      "extra": [
+        [
+          "derived",
+          "ww",
+          "mass_g"
+        ],
+        [
+          "published",
+          "ww",
+          "bore_mm"
+        ],
+        [
+          "published",
+          "ww",
+          "bell_mm"
+        ],
+        [
+          "derived",
+          "ww",
+          "stations_mm"
+        ]
+      ],
+      "ranges": {
+        "preload_ratio": {
+          "kind": "sensitivity",
+          "bounds": [
+            0.5,
+            2
+          ],
+          "basis": "Halve or double preload angle at constant mid-travel load."
+        },
+        "damping_ratio": {
+          "kind": "sensitivity",
+          "bounds": [
+            0.2,
+            0.8
+          ],
+          "basis": "Half to twice the nominal equivalent viscous damping."
+        }
+      },
+      "unquantified": [
+        "stock_radius_mm"
+      ]
+    },
+    "bass_clarinet": {
+      "family": "woodwind",
+      "scope": "Six front keys for the fingers and one rear key for the left thumb. Each key has its own spring, pad and stop.",
+      "limits": "The key forces are those of a B-flat clarinet. Pad sizes and openings come from two different Yamaha models. The shapes of the neck and bell are read from a photograph. Seven keys cannot play every chromatic fingering.",
+      "extra": [
+        [
+          "published",
+          "ww",
+          "mass_g"
+        ],
+        [
+          "published",
+          "ww",
+          "bore_mm"
+        ],
+        [
+          "assumed",
+          "ww",
+          "bell_mm"
+        ],
+        [
+          "assumed",
+          "ww",
+          "stations_mm"
+        ]
+      ],
+      "ranges": {
+        "preload_ratio": {
+          "kind": "sensitivity",
+          "bounds": [
+            0.5,
+            2
+          ],
+          "basis": "Halve or double preload angle at constant mid-travel load."
+        },
+        "damping_ratio": {
+          "kind": "sensitivity",
+          "bounds": [
+            0.2,
+            0.8
+          ],
+          "basis": "Half to twice the nominal equivalent viscous damping."
+        }
+      },
+      "unquantified": [
+        "stock_radius_mm",
+        "bell_mm",
+        "stations_mm"
+      ]
+    },
+    "eb_clarinet": {
+      "family": "woodwind",
+      "scope": "Six front keys for the fingers and one rear key for the left thumb. Each key has its own spring, pad and stop.",
+      "limits": "The key forces are those of a B-flat clarinet and the key positions are scaled from it. Solid pads stand in for the ring keys. Seven keys cannot play every chromatic fingering.",
+      "extra": [
+        [
+          "published",
+          "ww",
+          "mass_g"
+        ],
+        [
+          "derived",
+          "ww",
+          "bore_mm"
+        ],
+        [
+          "assumed",
+          "ww",
+          "bell_mm"
+        ],
+        [
+          "derived",
+          "ww",
+          "stations_mm"
+        ]
+      ],
+      "ranges": {
+        "preload_ratio": {
+          "kind": "sensitivity",
+          "bounds": [
+            0.5,
+            2
+          ],
+          "basis": "Halve or double preload angle at constant mid-travel load."
+        },
+        "damping_ratio": {
+          "kind": "sensitivity",
+          "bounds": [
+            0.2,
+            0.8
+          ],
+          "basis": "Half to twice the nominal equivalent viscous damping."
+        }
+      },
+      "unquantified": [
+        "stock_radius_mm",
+        "bell_mm"
+      ]
+    },
+    "contrabass_clarinet": {
+      "family": "woodwind",
+      "scope": "Six front keys for the fingers and one rear key for the left thumb. Each key has its own spring, pad and stop.",
+      "limits": "The pad size comes from a bass clarinet and the key forces from a B-flat clarinet. The low extension keys are left out. The shapes of the neck and bell are read from a photograph. Seven keys cannot play every chromatic fingering.",
+      "extra": [
+        [
+          "reported",
+          "ww",
+          "mass_g"
+        ],
+        [
+          "published",
+          "ww",
+          "bore_mm"
+        ],
+        [
+          "assumed",
+          "ww",
+          "bell_mm"
+        ],
+        [
+          "assumed",
+          "ww",
+          "stations_mm"
+        ]
+      ],
+      "ranges": {
+        "preload_ratio": {
+          "kind": "sensitivity",
+          "bounds": [
+            0.5,
+            2
+          ],
+          "basis": "Halve or double preload angle at constant mid-travel load."
+        },
+        "damping_ratio": {
+          "kind": "sensitivity",
+          "bounds": [
+            0.2,
+            0.8
+          ],
+          "basis": "Half to twice the nominal equivalent viscous damping."
+        }
+      },
+      "unquantified": [
+        "stock_radius_mm",
+        "bell_mm",
+        "stations_mm"
+      ]
+    },
+    "bassoon": {
+      "family": "woodwind",
+      "scope": "Six front keys for the fingers and one rear key for the left thumb. Each key has its own spring, pad and stop.",
+      "limits": "The key forces are those of a clarinet. Solid pads stand in for the open finger holes, and the whisper key is left out. Seven keys cannot play every chromatic fingering.",
+      "extra": [
+        [
+          "derived",
+          "ww",
+          "mass_g"
+        ],
+        [
+          "published",
+          "ww",
+          "bore_mm"
+        ],
+        [
+          "published",
+          "ww",
+          "bell_mm"
+        ],
+        [
+          "assumed",
+          "ww",
+          "stations_mm"
+        ]
+      ],
+      "ranges": {
+        "preload_ratio": {
+          "kind": "sensitivity",
+          "bounds": [
+            0.5,
+            2
+          ],
+          "basis": "Halve or double preload angle at constant mid-travel load."
+        },
+        "damping_ratio": {
+          "kind": "sensitivity",
+          "bounds": [
+            0.2,
+            0.8
+          ],
+          "basis": "Half to twice the nominal equivalent viscous damping."
+        }
+      },
+      "unquantified": [
+        "stock_radius_mm",
+        "stations_mm"
+      ]
+    },
+    "contrabassoon": {
+      "family": "woodwind",
+      "scope": "Six front keys for the fingers and one rear key for the left thumb. Each key has its own spring, pad and stop.",
+      "limits": "Pad openings are those of a bassoon and key forces those of a clarinet. The bore is extrapolated from the bassoon. Seven keys cannot play every chromatic fingering.",
+      "extra": [
+        [
+          "published",
+          "ww",
+          "mass_g"
+        ],
+        [
+          "derived",
+          "ww",
+          "bore_mm"
+        ],
+        [
+          "assumed",
+          "ww",
+          "bell_mm"
+        ],
+        [
+          "assumed",
+          "ww",
+          "stations_mm"
+        ]
+      ],
+      "ranges": {
+        "preload_ratio": {
+          "kind": "sensitivity",
+          "bounds": [
+            0.5,
+            2
+          ],
+          "basis": "Halve or double preload angle at constant mid-travel load."
+        },
+        "damping_ratio": {
+          "kind": "sensitivity",
+          "bounds": [
+            0.2,
+            0.8
+          ],
+          "basis": "Half to twice the nominal equivalent viscous damping."
+        }
+      },
+      "unquantified": [
+        "stock_radius_mm",
+        "bell_mm",
+        "stations_mm"
+      ]
+    },
+    "saxophone": {
+      "family": "woodwind",
+      "scope": "Six front keys for the fingers and one rear key for the left thumb. Each key has its own spring, pad and stop.",
+      "limits": "Pad openings and forces follow a Yamaha service manual. Linked G and octave keys are left out. The neck and bow are estimates. Seven keys cannot play every chromatic fingering.",
+      "extra": [
+        [
+          "reported",
+          "ww",
+          "mass_g"
+        ],
+        [
+          "published",
+          "ww",
+          "bore_mm"
+        ],
+        [
+          "published",
+          "ww",
+          "bell_mm"
+        ],
+        [
+          "assumed",
+          "ww",
+          "stations_mm"
+        ]
+      ],
+      "ranges": {
+        "preload_ratio": {
+          "kind": "sensitivity",
+          "bounds": [
+            0.5,
+            2
+          ],
+          "basis": "Halve or double preload angle at constant mid-travel load."
+        },
+        "damping_ratio": {
+          "kind": "sensitivity",
+          "bounds": [
+            0.2,
+            0.8
+          ],
+          "basis": "Half to twice the nominal equivalent viscous damping."
+        }
+      },
+      "unquantified": [
+        "stock_radius_mm",
+        "stations_mm"
+      ]
+    }
+  }
+}

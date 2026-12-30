@@ -1,0 +1,346 @@
+<mujoco model="glockenspiel">
+  <compiler angle="radian" />
+  <option timestep="6.25e-06" integrator="implicitfast" cone="elliptic" impratio="10" />
+  <worldbody>
+    <body name="glockenspiel">
+      <freejoint name="root" />
+      <site name="origin" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="case" type="box" size="0.395 0.24 0.043" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0 -0.067" rgba=".135 .15 .17 1" />
+      <geom name="lining" type="box" size="0.389 0.234 0.004" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0 -0.02" rgba=".26 .10 .09 1" />
+      <geom name="rail0" type="box" size="0.395 0.0015 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.2385 -0.012" rgba=".135 .15 .17 1" />
+      <geom name="end0" type="box" size="0.003 0.24 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="-0.392 0 -0.012" rgba=".135 .15 .17 1" />
+      <geom type="box" size="0.026 0.002 0.018" group="2" mass="0" contype="0" conaffinity="0" rgba=".68 .72 .75 1" pos="-0.231 -0.24 -0.044" />
+      <geom type="box" size="0.015 0.015 0.012" group="2" mass="0" contype="0" conaffinity="0" rgba=".68 .72 .75 1" pos="-0.381 -0.226 -0.097" />
+      <geom type="box" size="0.015 0.015 0.012" group="2" mass="0" contype="0" conaffinity="0" rgba=".68 .72 .75 1" pos="-0.381 0.226 -0.097" />
+      <geom name="rail1" type="box" size="0.395 0.0015 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.2385 -0.012" rgba=".135 .15 .17 1" />
+      <geom name="end1" type="box" size="0.003 0.24 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0.392 0 -0.012" rgba=".135 .15 .17 1" />
+      <geom type="box" size="0.026 0.002 0.018" group="2" mass="0" contype="0" conaffinity="0" rgba=".68 .72 .75 1" pos="0.231 -0.24 -0.044" />
+      <geom type="box" size="0.015 0.015 0.012" group="2" mass="0" contype="0" conaffinity="0" rgba=".68 .72 .75 1" pos="0.381 -0.226 -0.097" />
+      <geom type="box" size="0.015 0.015 0.012" group="2" mass="0" contype="0" conaffinity="0" rgba=".68 .72 .75 1" pos="0.381 0.226 -0.097" />
+      <geom type="capsule" size="0.006" group="2" mass="0" contype="0" conaffinity="0" rgba=".68 .72 .75 1" fromto="-0.072 -0.24 -0.056 -0.072 -0.268 -0.056" />
+      <geom type="capsule" size="0.006" group="2" mass="0" contype="0" conaffinity="0" rgba=".68 .72 .75 1" fromto="0.072 -0.24 -0.056 0.072 -0.268 -0.056" />
+      <geom type="capsule" size="0.012" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" fromto="-0.072 -0.268 -0.056 0.072 -0.268 -0.056" />
+      <body name="bar0" pos="-0.3552631579 -0.1170782683 0">
+        <inertial pos="0 0 0" mass="0.3045483568" diaginertia="0.001428340209 2.593330775e-05 0.001451185397" />
+        <joint type="slide" name="bar0" axis="0 0 -1" stiffness="5918802.705" damping="1.974404578" />
+        <geom name="bar0" type="box" size="0.0155 0.1185532492 0.0039" contype="2" conaffinity="1" solref="7.5e-05 1" solimp=".95 .99 .001" mass="0" priority="2" rgba=".68 .72 .75 1" pos="0 0 -0.0039" />
+        <site name="strike0" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 -0.06539397227 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 0.06539397227 0" />
+      </body>
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="-0.3552631579 -0.1824722406 -0.012" />
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="-0.3552631579 -0.05168429607 -0.012" />
+      <body name="bar1" pos="-0.3355263158 0.1204532492 0">
+        <inertial pos="0 0 0" mass="0.2958784563" diaginertia="0.001309877941 2.519503681e-05 0.001332072771" />
+        <joint type="slide" name="bar1" axis="0 0 -1" stiffness="6454500.118" damping="2.032259049" />
+        <geom name="bar1" type="box" size="0.0155 0.1151782683 0.0039" contype="2" conaffinity="1" solref="7.5e-05 1" solimp=".95 .99 .001" mass="0" priority="2" rgba=".68 .72 .75 1" pos="0 0 -0.0039" />
+        <site name="strike1" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 -0.06353233282 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 0.06353233282 0" />
+      </body>
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="-0.3355263158 0.0569209164 -0.012" />
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="-0.3355263158 0.183985582 -0.012" />
+      <body name="bar2" pos="-0.3157894737 -0.1104243857 0">
+        <inertial pos="0 0 0" mass="0.287455371" diaginertia="0.001201245166 2.447778302e-05 0.001222808151" />
+        <joint type="slide" name="bar2" axis="0 0 -1" stiffness="7038682.289" damping="2.091808784" />
+        <geom name="bar2" type="box" size="0.0155 0.1118993666 0.0039" contype="2" conaffinity="1" solref="7.5e-05 1" solimp=".95 .99 .001" mass="0" priority="2" rgba=".68 .72 .75 1" pos="0 0 -0.0039" />
+        <site name="strike2" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 -0.06172369063 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 0.06172369063 0" />
+      </body>
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="-0.3157894737 -0.1721480764 -0.012" />
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="-0.3157894737 -0.04870069512 -0.012" />
+      <body name="bar3" pos="-0.2960526316 0.1139887897 0">
+        <inertial pos="0 0 0" mass="0.2792720746" diaginertia="0.001101626143 2.378094806e-05 0.001122575272" />
+        <joint type="slide" name="bar3" axis="0 0 -1" stiffness="7675737.464" damping="2.15310346" />
+        <geom name="bar3" type="box" size="0.0155 0.1087138089 0.0039" contype="2" conaffinity="1" solref="7.5e-05 1" solimp=".95 .99 .001" mass="0" priority="2" rgba=".68 .72 .75 1" pos="0 0 -0.0039" />
+        <site name="strike3" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 -0.05996653697 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 0.05996653697 0" />
+      </body>
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="-0.2960526316 0.05402225277 -0.012" />
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="-0.2960526316 0.1739553267 -0.012" />
+      <body name="bar4" pos="-0.2763157895 -0.1041439569 0">
+        <inertial pos="0 0 0" mass="0.2713217407" diaginertia="0.001010272834 2.310395063e-05 0.001030625582" />
+        <joint type="slide" name="bar4" axis="0 0 -1" stiffness="8370451.058" damping="2.216194207" />
+        <geom name="bar4" type="box" size="0.0155 0.1056189378 0.0039" contype="2" conaffinity="1" solref="7.5e-05 1" solimp=".95 .99 .001" mass="0" priority="2" rgba=".68 .72 .75 1" pos="0 0 -0.0039" />
+        <site name="strike4" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 -0.05825940607 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 0.05825940607 0" />
+      </body>
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="-0.2763157895 -0.162403363 -0.012" />
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="-0.2763157895 -0.04588455082 -0.012" />
+      <body name="bar5" pos="-0.2565789474 0.1078871525 0">
+        <inertial pos="0 0 0" mass="0.2635977374" diaginertia="0.0009264992818 2.2446226e-05 0.0009462726267" />
+        <joint type="slide" name="bar5" axis="0 0 -1" stiffness="9128041.605" damping="2.281133654" />
+        <geom name="bar5" type="box" size="0.0155 0.1026121716 0.0039" contype="2" conaffinity="1" solref="7.5e-05 1" solimp=".95 .99 .001" mass="0" priority="2" rgba=".68 .72 .75 1" pos="0 0 -0.0039" />
+        <site name="strike5" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 -0.05660087387 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 0.05660087387 0" />
+      </body>
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="-0.2565789474 0.05128627863 -0.012" />
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="-0.2565789474 0.1644880264 -0.012" />
+      <body name="bar6" pos="-0.2368421053 -0.09821602141 0">
+        <inertial pos="0 0 0" mass="0.2560936215" diaginertia="0.0008496764607 2.180722552e-05 0.0008688868969" />
+        <joint type="slide" name="bar6" axis="0 0 -1" stiffness="9954199.954" damping="2.347975972" />
+        <geom name="bar6" type="box" size="0.0155 0.09969100228 0.0039" contype="2" conaffinity="1" solref="7.5e-05 1" solimp=".95 .99 .001" mass="0" priority="2" rgba=".68 .72 .75 1" pos="0 0 -0.0039" />
+        <site name="strike6" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 -0.05498955686 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 0.05498955686 0" />
+      </body>
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="-0.2368421053 -0.1532055783 -0.012" />
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="-0.2368421053 -0.04322646455 -0.012" />
+      <body name="bar7" pos="-0.1973684211 -0.09537801209 0">
+        <inertial pos="0 0 0" mass="0.2488031332" diaginertia="0.0007792275486 2.118641614e-05 0.000797891101" />
+        <joint type="slide" name="bar7" axis="0 0 -1" stiffness="10855132.02" damping="2.41677692" />
+        <geom name="bar7" type="box" size="0.0155 0.09685299296 0.0039" contype="2" conaffinity="1" solref="7.5e-05 1" solimp=".95 .99 .001" mass="0" priority="2" rgba=".68 .72 .75 1" pos="0 0 -0.0039" />
+        <site name="strike7" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 -0.05342411092 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 0.05342411092 0" />
+      </body>
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="-0.1973684211 -0.148802123 -0.012" />
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="-0.1973684211 -0.04195390117 -0.012" />
+      <body name="bar8" pos="-0.1776315789 0.09937075714 0">
+        <inertial pos="0 0 0" mass="0.241720191" diaginertia="0.0007146235959 2.058328e-05 0.0007327558331" />
+        <joint type="slide" name="bar8" axis="0 0 -1" stiffness="11837605.41" damping="2.487593889" />
+        <geom name="bar8" type="box" size="0.0155 0.09409577626 0.0039" contype="2" conaffinity="1" solref="7.5e-05 1" solimp=".95 .99 .001" mass="0" priority="2" rgba=".68 .72 .75 1" pos="0 0 -0.0039" />
+        <site name="strike8" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 -0.05190323018 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 0.05190323018 0" />
+      </body>
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="-0.1776315789 0.04746752695 -0.012" />
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="-0.1776315789 0.1512739873 -0.012" />
+      <body name="bar9" pos="-0.1578947368 -0.08994207129 0">
+        <inertial pos="0 0 0" mass="0.2348388864" diaginertia="0.0006553795519 1.999731397e-05 0.0006729955996" />
+        <joint type="slide" name="bar9" axis="0 0 -1" stiffness="12909000.24" damping="2.560485954" />
+        <geom name="bar9" type="box" size="0.0155 0.09141705216 0.0039" contype="2" conaffinity="1" solref="7.5e-05 1" solimp=".95 .99 .001" mass="0" priority="2" rgba=".68 .72 .75 1" pos="0 0 -0.0039" />
+        <site name="strike9" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 -0.05042564597 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 0.05042564597 0" />
+      </body>
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="-0.1578947368 -0.1403677173 -0.012" />
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="-0.1578947368 -0.03951642532 -0.012" />
+      <body name="bar10" pos="-0.1381578947 0.09408956702 0">
+        <inertial pos="0 0 0" mass="0.2281534791" diaginertia="0.0006010506217 1.942802926e-05 0.0006181651746" />
+        <joint type="slide" name="bar10" axis="0 0 -1" stiffness="14077364.58" damping="2.635513919" />
+        <geom name="bar10" type="box" size="0.0155 0.08881458614 0.0039" contype="2" conaffinity="1" solref="7.5e-05 1" solimp=".95 .99 .001" mass="0" priority="2" rgba=".68 .72 .75 1" pos="0 0 -0.0039" />
+        <site name="strike10" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 -0.04899012572 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 0.04899012572 0" />
+      </body>
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="-0.1381578947 0.0450994413 -0.012" />
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="-0.1381578947 0.1430796927 -0.012" />
+      <body name="bar11" pos="-0.1184210526 -0.0848112264 0">
+        <inertial pos="0 0 0" mass="0.2216583925" diaginertia="0.0005512289247 1.887495098e-05 0.0005678562596" />
+        <joint type="slide" name="bar11" axis="0 0 -1" stiffness="15351474.93" damping="2.712740372" />
+        <geom name="bar11" type="box" size="0.0155 0.08628620728 0.0039" contype="2" conaffinity="1" solref="7.5e-05 1" solimp=".95 .99 .001" mass="0" priority="2" rgba=".68 .72 .75 1" pos="0 0 -0.0039" />
+        <site name="strike11" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 -0.04759547193 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 0.04759547193 0" />
+      </body>
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="-0.1184210526 -0.1324066983 -0.012" />
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="-0.1184210526 -0.03721575447 -0.012" />
+      <body name="bar12" pos="-0.07894736842 -0.08235482558 0">
+        <inertial pos="0 0 0" mass="0.2153482083" diaginertia="0.0005055404316 1.833761777e-05 0.0005216944185" />
+        <joint type="slide" name="bar12" axis="0 0 -1" stiffness="16740902.12" damping="2.792229732" />
+        <geom name="bar12" type="box" size="0.0155 0.08382980645 0.0039" contype="2" conaffinity="1" solref="7.5e-05 1" solimp=".95 .99 .001" mass="0" priority="2" rgba=".68 .72 .75 1" pos="0 0 -0.0039" />
+        <site name="strike12" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 -0.04624052124 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 0.04624052124 0" />
+      </body>
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="-0.07894736842 -0.1285953468 -0.012" />
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="-0.07894736842 -0.03611430434 -0.012" />
+      <body name="bar13" pos="-0.05921052632 0.08671831546 0">
+        <inertial pos="0 0 0" mass="0.2092176628" diaginertia="0.0004636421542 1.781558138e-05 0.0004793362685" />
+        <joint type="slide" name="bar13" axis="0 0 -1" stiffness="18256083.21" damping="2.874048309" />
+        <geom name="bar13" type="box" size="0.0155 0.08144333459 0.0039" contype="2" conaffinity="1" solref="7.5e-05 1" solimp=".95 .99 .001" mass="0" priority="2" rgba=".68 .72 .75 1" pos="0 0 -0.0039" />
+        <site name="strike13" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 -0.04492414336 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 0.04492414336 0" />
+      </body>
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="-0.05921052632 0.0417941721 -0.012" />
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="-0.05921052632 0.1316424588 -0.012" />
+      <body name="bar14" pos="-0.03947368421 -0.07764982007 0">
+        <inertial pos="0 0 0" mass="0.2032616421" diaginertia="0.0004252195695 1.730840636e-05 0.0004404669029" />
+        <joint type="slide" name="bar14" axis="0 0 -1" stiffness="19908399.91" damping="2.958264352" />
+        <geom name="bar14" type="box" size="0.0155 0.07912480095 0.0039" contype="2" conaffinity="1" solref="7.5e-05 1" solimp=".95 .99 .001" mass="0" priority="2" rgba=".68 .72 .75 1" pos="0 0 -0.0039" />
+        <site name="strike14" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 -0.0436452402 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 0.0436452402 0" />
+      </body>
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="-0.03947368421 -0.1212950603 -0.012" />
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="-0.03947368421 -0.03400457987 -0.012" />
+      <body name="bar15" pos="-0.01973684211 0.08214725233 0">
+        <inertial pos="0 0 0" mass="0.1974751777" diaginertia="0.0003899842575 1.681566963e-05 0.0004047975288" />
+        <joint type="slide" name="bar15" axis="0 0 -1" stiffness="21710264.05" damping="3.044948114" />
+        <geom name="bar15" type="box" size="0.0155 0.07687227146 0.0039" contype="2" conaffinity="1" solref="7.5e-05 1" solimp=".95 .99 .001" mass="0" priority="2" rgba=".68 .72 .75 1" pos="0 0 -0.0039" />
+        <site name="strike15" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 -0.04240274494 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 0.04240274494 0" />
+      </body>
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="-0.01973684211 0.0397445074 -0.012" />
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="-0.01973684211 0.1245499973 -0.012" />
+      <body name="bar16" pos="0 -0.07320888624 0">
+        <inertial pos="0 0 0" mass="0.1918534427" diaginertia="0.0003576717342 1.633696016e-05 0.0003720633005" />
+        <joint type="slide" name="bar16" axis="0 0 -1" stiffness="23675210.82" damping="3.134171905" />
+        <geom name="bar16" type="box" size="0.0155 0.07468386711 0.0039" contype="2" conaffinity="1" solref="7.5e-05 1" solimp=".95 .99 .001" mass="0" priority="2" rgba=".68 .72 .75 1" pos="0 0 -0.0039" />
+        <site name="strike16" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 -0.0411956211 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 0.0411956211 0" />
+      </body>
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 -0.1144045073 -0.012" />
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 -0.03201326514 -0.012" />
+      <body name="bar17" pos="0.01973684211 0.07783274326 0">
+        <inertial pos="0 0 0" mass="0.1863917476" diaginertia="0.0003280394655 1.587187862e-05 0.0003420213318" />
+        <joint type="slide" name="bar17" axis="0 0 -1" stiffness="25818000.47" damping="3.226010152" />
+        <geom name="bar17" type="box" size="0.0155 0.07255776239 0.0039" contype="2" conaffinity="1" solref="7.5e-05 1" solimp=".95 .99 .001" mass="0" priority="2" rgba=".68 .72 .75 1" pos="0 0 -0.0039" />
+        <site name="strike17" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 -0.04002286173 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 0.04002286173 0" />
+      </body>
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0.01973684211 0.03780988153 -0.012" />
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0.01973684211 0.117855605 -0.012" />
+      <body name="bar18" pos="0.03947368421 -0.06901720286 0">
+        <inertial pos="0 0 0" mass="0.1810855364" diaginertia="0.0003008650454 1.542003704e-05 0.0003144488751" />
+        <joint type="slide" name="bar18" axis="0 0 -1" stiffness="28154729.16" damping="3.320539464" />
+        <geom name="bar18" type="box" size="0.0155 0.07049218374 0.0039" contype="2" conaffinity="1" solref="7.5e-05 1" solimp=".95 .99 .001" mass="0" priority="2" rgba=".68 .72 .75 1" pos="0 0 -0.0039" />
+        <site name="strike18" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 -0.03888348855 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 0.03888348855 0" />
+      </body>
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0.03947368421 -0.1079006914 -0.012" />
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0.03947368421 -0.03013371431 -0.012" />
+      <body name="bar19" pos="0.07894736842 -0.06701042723 0">
+        <inertial pos="0 0 0" mass="0.1759303827" diaginertia="0.0002759445254 1.498105852e-05 0.0002891416498" />
+        <joint type="slide" name="bar19" axis="0 0 -1" stiffness="30702949.86" damping="3.417838698" />
+        <geom name="bar19" type="box" size="0.0155 0.0684854081 0.0039" contype="2" conaffinity="1" solref="7.5e-05 1" solimp=".95 .99 .001" mass="0" priority="2" rgba=".68 .72 .75 1" pos="0 0 -0.0039" />
+        <site name="strike19" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 -0.03777655111 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 0.03777655111 0" />
+      </body>
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0.07894736842 -0.1047869783 -0.012" />
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0.07894736842 -0.02923387612 -0.012" />
+      <body name="bar20" pos="0.09868421053 0.07181074235 0">
+        <inertial pos="0 0 0" mass="0.1709219862" diaginertia="0.0002530908826 1.455457687e-05 0.0002659123105" />
+        <joint type="slide" name="bar20" axis="0 0 -1" stiffness="33481804.23" damping="3.517989016" />
+        <geom name="bar20" type="box" size="0.0155 0.06653576147 0.0039" contype="2" conaffinity="1" solref="7.5e-05 1" solimp=".95 .99 .001" mass="0" priority="2" rgba=".68 .72 .75 1" pos="0 0 -0.0039" />
+        <site name="strike20" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 -0.03670112603 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 0.03670112603 0" />
+      </body>
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0.09868421053 0.03510961632 -0.012" />
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0.09868421053 0.1085118684 -0.012" />
+      <body name="bar21" pos="0.1184210526 -0.06316663663 0">
+        <inertial pos="0 0 0" mass="0.166056169" diaginertia="0.0002321326151 1.414023632e-05 0.0002445890418" />
+        <joint type="slide" name="bar21" axis="0 0 -1" stiffness="36512166.42" damping="3.621073963" />
+        <geom name="bar21" type="box" size="0.0155 0.0646416175 0.0039" contype="2" conaffinity="1" solref="7.5e-05 1" solimp=".95 .99 .001" mass="0" priority="2" rgba=".68 .72 .75 1" pos="0 0 -0.0039" />
+        <site name="strike21" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 -0.03565631621 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 0.03565631621 0" />
+      </body>
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0.1184210526 -0.09882295284 -0.012" />
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0.1184210526 -0.02751032041 -0.012" />
+      <body name="bar22" pos="0.1381578947 0.06807637701 0">
+        <inertial pos="0 0 0" mass="0.1613288723" diaginertia="0.0002129124539 1.373769124e-05 0.0002250142704" />
+        <joint type="slide" name="bar22" axis="0 0 -1" stiffness="39816799.82" damping="3.727179529" />
+        <geom name="bar22" type="box" size="0.0155 0.06280139613 0.0039" contype="2" conaffinity="1" solref="7.5e-05 1" solimp=".95 .99 .001" mass="0" priority="2" rgba=".68 .72 .75 1" pos="0 0 -0.0039" />
+        <site name="strike22" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 -0.03464125011 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 0.03464125011 0" />
+      </body>
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0.1381578947 0.0334351269 -0.012" />
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0.1381578947 0.1027176271 -0.012" />
+      <body name="bar23" pos="0.1578947368 -0.05953858141 0">
+        <inertial pos="0 0 0" mass="0.1567361524" diaginertia="0.0001952861815 1.334660583e-05 0.0002070434827" />
+        <joint type="slide" name="bar23" axis="0 0 -1" stiffness="43420528.09" damping="3.836394225" />
+        <geom name="bar23" type="box" size="0.0155 0.06101356229 0.0039" contype="2" conaffinity="1" solref="7.5e-05 1" solimp=".95 .99 .001" mass="0" priority="2" rgba=".68 .72 .75 1" pos="0 0 -0.0039" />
+        <site name="strike23" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 -0.03365508096 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 0.03365508096 0" />
+      </body>
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0.1578947368 -0.09319366237 -0.012" />
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0.1578947368 -0.02588350046 -0.012" />
+      <body name="bar24" pos="0.1973684211 -0.05780164373 0">
+        <inertial pos="0 0 0" mass="0.1522741784" diaginertia="0.0001791215487 1.296665387e-05 0.0001905441424" />
+        <joint type="slide" name="bar24" axis="0 0 -1" stiffness="47350421.64" damping="3.948809157" />
+        <geom name="bar24" type="box" size="0.0155 0.05927662461 0.0039" contype="2" conaffinity="1" solref="7.5e-05 1" solimp=".95 .99 .001" mass="0" priority="2" rgba=".68 .72 .75 1" pos="0 0 -0.0039" />
+        <site name="strike24" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 -0.03269698613 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 0.03269698613 0" />
+      </body>
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0.1973684211 -0.09049862987 -0.012" />
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0.1973684211 -0.0251046576 -0.012" />
+      <body name="bar25" pos="0.2171052632 0.06286411505 0">
+        <inertial pos="0 0 0" mass="0.1479392281" diaginertia="0.0001642972816 1.259751841e-05 0.0001753946962" />
+        <joint type="slide" name="bar25" axis="0 0 -1" stiffness="51636000.94" damping="4.064518097" />
+        <geom name="bar25" type="box" size="0.0155 0.05758913417 0.0039" contype="2" conaffinity="1" solref="7.5e-05 1" solimp=".95 .99 .001" mass="0" priority="2" rgba=".68 .72 .75 1" pos="0 0 -0.0039" />
+        <site name="strike25" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 -0.03176616641 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 0.03176616641 0" />
+      </body>
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0.2171052632 0.03109794864 -0.012" />
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0.2171052632 0.09463028145 -0.012" />
+      <body name="bar26" pos="0.2368421053 -0.05447470243 0">
+        <inertial pos="0 0 0" mass="0.1437276855" diaginertia="0.0001507021702 1.223889151e-05 0.000161483663" />
+        <joint type="slide" name="bar26" axis="0 0 -1" stiffness="56309458.31" damping="4.183617568" />
+        <geom name="bar26" type="box" size="0.0155 0.05594968331 0.0039" contype="2" conaffinity="1" solref="7.5e-05 1" solimp=".95 .99 .001" mass="0" priority="2" rgba=".68 .72 .75 1" pos="0 0 -0.0039" />
+        <site name="strike26" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 -0.03086184531 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 0.03086184531 0" />
+      </body>
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0.2368421053 -0.08533654775 -0.012" />
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0.2368421053 -0.02361285712 -0.012" />
+      <body name="bar27" pos="0.2565789474 0.05963188531 0">
+        <inertial pos="0 0 0" mass="0.1396360373" diaginertia="0.0001382342339 1.189047403e-05 0.0001487087985" />
+        <joint type="slide" name="bar27" axis="0 0 -1" stiffness="61405899.71" damping="4.30620692" />
+        <geom name="bar27" type="box" size="0.0155 0.05435690443 0.0039" contype="2" conaffinity="1" solref="7.5e-05 1" solimp=".95 .99 .001" mass="0" priority="2" rgba=".68 .72 .75 1" pos="0 0 -0.0039" />
+        <site name="strike27" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 -0.02998326849 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 0.02998326849 0" />
+      </body>
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0.2565789474 0.02964861682 -0.012" />
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0.2565789474 0.08961515379 -0.012" />
+      <body name="bar28" pos="0.2763157895 -0.051334488 0">
+        <inertial pos="0 0 0" mass="0.1356608704" diaginertia="0.0001267999547 1.155197531e-05 0.0001369763287" />
+        <joint type="slide" name="bar28" axis="0 0 -1" stiffness="66963608.47" damping="4.432388414" />
+        <geom name="bar28" type="box" size="0.0155 0.05280946888 0.0039" contype="2" conaffinity="1" solref="7.5e-05 1" solimp=".95 .99 .001" mass="0" priority="2" rgba=".68 .72 .75 1" pos="0 0 -0.0039" />
+        <site name="strike28" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 -0.02912970303 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 0.02912970303 0" />
+      </body>
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0.2763157895 -0.08046419104 -0.012" />
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0.2763157895 -0.02220478497 -0.012" />
+      <body name="bar29" pos="0.2960526316 0.05658106669 0">
+        <inertial pos="0 0 0" mass="0.1317988687" diaginertia="0.0001163135754 1.1223113e-05 0.0001262002479" />
+        <joint type="slide" name="bar29" axis="0 0 -1" stiffness="73024332.84" damping="4.562267309" />
+        <geom name="bar29" type="box" size="0.0155 0.05130608581 0.0039" contype="2" conaffinity="1" solref="7.5e-05 1" solimp=".95 .99 .001" mass="0" priority="2" rgba=".68 .72 .75 1" pos="0 0 -0.0039" />
+        <site name="strike29" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 -0.02830043693 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 0.02830043693 0" />
+      </body>
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0.2960526316 0.02828062975 -0.012" />
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0.2960526316 0.08488150362 -0.012" />
+      <body name="bar30" pos="0.3157894737 -0.04837052027 0">
+        <inertial pos="0 0 0" mass="0.1280468108" diaginertia="0.0001066964556 1.090361276e-05 0.0001163016737" />
+        <joint type="slide" name="bar30" axis="0 0 -1" stiffness="79633599.63" damping="4.695951945" />
+        <geom name="bar30" type="box" size="0.0155 0.04984550114 0.0039" contype="2" conaffinity="1" solref="7.5e-05 1" solimp=".95 .99 .001" mass="0" priority="2" rgba=".68 .72 .75 1" pos="0 0 -0.0039" />
+        <site name="strike30" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 -0.02749477843 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 0.02749477843 0" />
+      </body>
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0.3157894737 -0.0758652987 -0.012" />
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0.3157894737 -0.02087574184 -0.012" />
+      <body name="bar31" pos="0.3552631579 -0.04695151561 0">
+        <inertial pos="0 0 0" mass="0.1244015666" diaginertia="9.787648053e-05 1.059320807e-05 0.0001072082567" />
+        <joint type="slide" name="bar31" axis="0 0 -1" stiffness="86841056.18" damping="4.83355384" />
+        <geom name="bar31" type="box" size="0.0155 0.04842649648 0.0039" contype="2" conaffinity="1" solref="7.5e-05 1" solimp=".95 .99 .001" mass="0" priority="2" rgba=".68 .72 .75 1" pos="0 0 -0.0039" />
+        <site name="strike31" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 -0.02671205546 0" />
+        <geom type="cylinder" size="0.002 0.00035" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0 0.02671205546 0" />
+      </body>
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0.3552631579 -0.07366357107 -0.012" />
+      <geom type="box" size="0.01488 0.004 0.0042" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" pos="0.3552631579 -0.02023946015 -0.012" />
+      <inertial pos="0 0 -0.0605" mass="9.247566333" diaginertia="0.186877903 0.4902751418 0.658503786" />
+    </body>
+  </worldbody>
+</mujoco>

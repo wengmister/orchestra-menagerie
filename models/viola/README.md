@@ -1,0 +1,40 @@
+# Viola
+
+Requires MuJoCo 4.0.1 or later.
+
+<p float="left">
+  <img src="viola.png" width="500" alt="Viola">
+</p>
+
+Four flexible strings that bend, stop on the fingerboard and touch the bow,
+tuned to C3 G3 D4 A4.
+
+| Mass | Moving coordinates | Time step |
+| --- | --- | --- |
+| 603 g | 216 plus a free root | 6.25 µs |
+
+## Use
+
+`scene.xml` adds lights, a camera view and zero gravity to `viola.xml`. The
+bare instrument has no support, so it falls until something holds it.
+
+```sh
+python -m mujoco.viewer --mjcf scene.xml
+```
+
+Strings 0 to 3 run from low to high over a 370 mm scale. Sites `string0_nut`
+and `string0_bridge`, and their counterparts on the other strings, mark the
+ends. Each string is a flex, so read `contact.flex` rather than `contact.geom`
+on its side of a contact.
+
+## Sources and limits
+
+Body shape, support surfaces and inertia are estimates. The string cores are
+assumed to take half the diameter.
+
+Dimensions, masses and stiffnesses are traced to their sources in
+[docs/bowed.md](../../docs/bowed.md).
+
+## License
+
+This model is released under an [Apache-2.0 License](LICENSE).

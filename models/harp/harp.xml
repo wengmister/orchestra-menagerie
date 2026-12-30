@@ -1,0 +1,889 @@
+<mujoco model="harp">
+  <compiler angle="radian" />
+  <option timestep="1e-05" integrator="implicitfast" cone="elliptic" impratio="10" />
+  <worldbody>
+    <body name="harp">
+      <freejoint name="root" />
+      <site name="origin" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <body name="pedal_D" pos="0.36 -0.186 0.071">
+        <inertial pos="0.06 0 0" mass="0.085" diaginertia="8.73375e-06 0.000160395 0.00016708875" />
+        <joint name="pedal_D" type="hinge" axis="0 1 0" range="0 0.18" stiffness="6" springref="-0.04" damping="0.075" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <geom name="pedal_D" type="box" size="0.075 0.0165 0.006" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0.06 0 0" mass="0" rgba=".85 .52 .15 1" />
+        <site name="pedal_D_touch" pos="0.12 0 0.006" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <body name="pedal_C" pos="0.36 -0.124 0.071">
+        <inertial pos="0.06 0 0" mass="0.085" diaginertia="8.73375e-06 0.000160395 0.00016708875" />
+        <joint name="pedal_C" type="hinge" axis="0 1 0" range="0 0.18" stiffness="6" springref="-0.04" damping="0.075" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <geom name="pedal_C" type="box" size="0.075 0.0165 0.006" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0.06 0 0" mass="0" rgba=".85 .52 .15 1" />
+        <site name="pedal_C_touch" pos="0.12 0 0.006" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <body name="pedal_B" pos="0.36 -0.062 0.071">
+        <inertial pos="0.06 0 0" mass="0.085" diaginertia="8.73375e-06 0.000160395 0.00016708875" />
+        <joint name="pedal_B" type="hinge" axis="0 1 0" range="0 0.18" stiffness="6" springref="-0.04" damping="0.075" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <geom name="pedal_B" type="box" size="0.075 0.0165 0.006" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0.06 0 0" mass="0" rgba=".85 .52 .15 1" />
+        <site name="pedal_B_touch" pos="0.12 0 0.006" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <body name="pedal_E" pos="0.36 0 0.071">
+        <inertial pos="0.06 0 0" mass="0.085" diaginertia="8.73375e-06 0.000160395 0.00016708875" />
+        <joint name="pedal_E" type="hinge" axis="0 1 0" range="0 0.18" stiffness="6" springref="-0.04" damping="0.075" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <geom name="pedal_E" type="box" size="0.075 0.0165 0.006" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0.06 0 0" mass="0" rgba=".85 .52 .15 1" />
+        <site name="pedal_E_touch" pos="0.12 0 0.006" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <body name="pedal_F" pos="0.36 0.062 0.071">
+        <inertial pos="0.06 0 0" mass="0.085" diaginertia="8.73375e-06 0.000160395 0.00016708875" />
+        <joint name="pedal_F" type="hinge" axis="0 1 0" range="0 0.18" stiffness="6" springref="-0.04" damping="0.075" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <geom name="pedal_F" type="box" size="0.075 0.0165 0.006" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0.06 0 0" mass="0" rgba=".85 .52 .15 1" />
+        <site name="pedal_F_touch" pos="0.12 0 0.006" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <body name="pedal_G" pos="0.36 0.124 0.071">
+        <inertial pos="0.06 0 0" mass="0.085" diaginertia="8.73375e-06 0.000160395 0.00016708875" />
+        <joint name="pedal_G" type="hinge" axis="0 1 0" range="0 0.18" stiffness="6" springref="-0.04" damping="0.075" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <geom name="pedal_G" type="box" size="0.075 0.0165 0.006" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0.06 0 0" mass="0" rgba=".85 .52 .15 1" />
+        <site name="pedal_G_touch" pos="0.12 0 0.006" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <body name="pedal_A" pos="0.36 0.186 0.071">
+        <inertial pos="0.06 0 0" mass="0.085" diaginertia="8.73375e-06 0.000160395 0.00016708875" />
+        <joint name="pedal_A" type="hinge" axis="0 1 0" range="0 0.18" stiffness="6" springref="-0.04" damping="0.075" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <geom name="pedal_A" type="box" size="0.075 0.0165 0.006" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0.06 0 0" mass="0" rgba=".85 .52 .15 1" />
+        <site name="pedal_A_touch" pos="0.12 0 0.006" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <geom name="pedestal" type="box" size="0.185 0.245 0.076" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0.198 0 0.076" mass="0" rgba=".33 .095 .055 1" />
+      <geom name="column" type="cylinder" size="0.042" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" fromto="0.058 0 0.144 0.058 0 1.822" rgba=".33 .095 .055 1" />
+      <geom name="crown" type="cylinder" size="0.058 0.038" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0.058 0 1.832" rgba=".85 .52 .15 1" />
+      <geom name="collar0" type="cylinder" size="0.049 0.007" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.058 0 0.17" />
+      <geom name="collar1" type="cylinder" size="0.049 0.007" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.058 0 0.192" />
+      <geom name="collar2" type="cylinder" size="0.049 0.007" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.058 0 0.217" />
+      <geom name="collar3" type="cylinder" size="0.049 0.007" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.058 0 1.73" />
+      <geom name="collar4" type="cylinder" size="0.049 0.007" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.058 0 1.75" />
+      <geom name="collar5" type="cylinder" size="0.049 0.007" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.058 0 1.774" />
+      <geom name="flute0" type="capsule" size="0.0026" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.101 0 0.22 0.101 0 1.73" />
+      <geom name="flute1" type="capsule" size="0.0026" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.09523909236 0.0215 0.22 0.09523909236 0.0215 1.73" />
+      <geom name="flute2" type="capsule" size="0.0026" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.0795 0.03723909236 0.22 0.0795 0.03723909236 1.73" />
+      <geom name="flute3" type="capsule" size="0.0026" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.058 0.043 0.22 0.058 0.043 1.73" />
+      <geom name="flute4" type="capsule" size="0.0026" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.0365 0.03723909236 0.22 0.0365 0.03723909236 1.73" />
+      <geom name="flute5" type="capsule" size="0.0026" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.02076090764 0.0215 0.22 0.02076090764 0.0215 1.73" />
+      <geom name="flute6" type="capsule" size="0.0026" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.015 5.265981236e-18 0.22 0.015 5.265981236e-18 1.73" />
+      <geom name="flute7" type="capsule" size="0.0026" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.02076090764 -0.0215 0.22 0.02076090764 -0.0215 1.73" />
+      <geom name="flute8" type="capsule" size="0.0026" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.0365 -0.03723909236 0.22 0.0365 -0.03723909236 1.73" />
+      <geom name="flute9" type="capsule" size="0.0026" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.058 -0.043 0.22 0.058 -0.043 1.73" />
+      <geom name="flute10" type="capsule" size="0.0026" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.0795 -0.03723909236 0.22 0.0795 -0.03723909236 1.73" />
+      <geom name="flute11" type="capsule" size="0.0026" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.09523909236 -0.0215 0.22 0.09523909236 -0.0215 1.73" />
+      <geom name="soundbox" type="mesh" size="1" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mesh="soundbox" mass="0" rgba=".33 .095 .055 1" />
+      <geom name="soundboard" type="mesh" size="1" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mesh="soundboard" mass="0" rgba=".84 .56 .29 1" />
+      <geom name="purfling0" type="capsule" size="0.002" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.112674 -0.25726484 0.16923 0.882326 -0.05387516 1.35977" />
+      <geom name="purfling1" type="capsule" size="0.002" rgba=".33 .095 .055 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.112674 -0.23536996 0.16923 0.882326 -0.04929004 1.35977" />
+      <geom name="purfling2" type="capsule" size="0.002" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.112674 0 0.16923 0.882326 0 1.35977" />
+      <geom name="purfling3" type="capsule" size="0.002" rgba=".33 .095 .055 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.112674 0.23536996 0.16923 0.882326 0.04929004 1.35977" />
+      <geom name="purfling4" type="capsule" size="0.002" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.112674 0.25726484 0.16923 0.882326 0.05387516 1.35977" />
+      <geom name="eye0" type="sphere" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.127475 0 0.192125" />
+      <geom name="eye1" type="sphere" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.143986413 0 0.2176657609" />
+      <geom name="eye2" type="sphere" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.1604978261 0 0.2432065217" />
+      <geom name="eye3" type="sphere" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.1770092391 0 0.2687472826" />
+      <geom name="eye4" type="sphere" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.1935206522 0 0.2942880435" />
+      <geom name="eye5" type="sphere" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.2100320652 0 0.3198288043" />
+      <geom name="eye6" type="sphere" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.2265434783 0 0.3453695652" />
+      <geom name="eye7" type="sphere" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.2430548913 0 0.3709103261" />
+      <geom name="eye8" type="sphere" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.2595663043 0 0.396451087" />
+      <geom name="eye9" type="sphere" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.2760777174 0 0.4219918478" />
+      <geom name="eye10" type="sphere" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.2925891304 0 0.4475326087" />
+      <geom name="eye11" type="sphere" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.3091005435 0 0.4730733696" />
+      <geom name="eye12" type="sphere" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.3256119565 0 0.4986141304" />
+      <geom name="eye13" type="sphere" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.3421233696 0 0.5241548913" />
+      <geom name="eye14" type="sphere" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.3586347826 0 0.5496956522" />
+      <geom name="eye15" type="sphere" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.3751461957 0 0.575236413" />
+      <geom name="eye16" type="sphere" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.3916576087 0 0.6007771739" />
+      <geom name="eye17" type="sphere" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.4081690217 0 0.6263179348" />
+      <geom name="eye18" type="sphere" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.4246804348 0 0.6518586957" />
+      <geom name="eye19" type="sphere" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.4411918478 0 0.6773994565" />
+      <geom name="eye20" type="sphere" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.4577032609 0 0.7029402174" />
+      <geom name="eye21" type="sphere" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.4742146739 0 0.7284809783" />
+      <geom name="eye22" type="sphere" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.490726087 0 0.7540217391" />
+      <geom name="eye23" type="sphere" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.5072375 0 0.7795625" />
+      <geom name="eye24" type="sphere" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.523748913 0 0.8051032609" />
+      <geom name="eye25" type="sphere" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.5402603261 0 0.8306440217" />
+      <geom name="eye26" type="sphere" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.5567717391 0 0.8561847826" />
+      <geom name="eye27" type="sphere" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.5732831522 0 0.8817255435" />
+      <geom name="eye28" type="sphere" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.5897945652 0 0.9072663043" />
+      <geom name="eye29" type="sphere" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.6063059783 0 0.9328070652" />
+      <geom name="eye30" type="sphere" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.6228173913 0 0.9583478261" />
+      <geom name="eye31" type="sphere" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.6393288043 0 0.983888587" />
+      <geom name="eye32" type="sphere" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.6558402174 0 1.009429348" />
+      <geom name="eye33" type="sphere" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.6723516304 0 1.034970109" />
+      <geom name="eye34" type="sphere" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.6888630435 0 1.06051087" />
+      <geom name="eye35" type="sphere" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.7053744565 0 1.08605163" />
+      <geom name="eye36" type="sphere" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.7218858696 0 1.111592391" />
+      <geom name="eye37" type="sphere" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.7383972826 0 1.137133152" />
+      <geom name="eye38" type="sphere" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.7549086957 0 1.162673913" />
+      <geom name="eye39" type="sphere" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.7714201087 0 1.188214674" />
+      <geom name="eye40" type="sphere" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.7879315217 0 1.213755435" />
+      <geom name="eye41" type="sphere" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.8044429348 0 1.239296196" />
+      <geom name="eye42" type="sphere" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.8209543478 0 1.264836957" />
+      <geom name="eye43" type="sphere" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.8374657609 0 1.290377717" />
+      <geom name="eye44" type="sphere" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.8539771739 0 1.315918478" />
+      <geom name="eye45" type="sphere" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.870488587 0 1.341459239" />
+      <geom name="eye46" type="sphere" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.887 0 1.367" />
+      <geom name="edge0" type="capsule" size="0.004" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.328 -0.275 0.0185 0.997 -0.056 1.295" />
+      <geom name="edge1" type="capsule" size="0.004" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.328 0.275 0.0185 0.997 0.056 1.295" />
+      <site name="string24_bridge" pos="0.137475 0 0.206125" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <site name="string24_nut" pos="0.137475 0 1.706125" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="neck0" type="capsule" size="0.044" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" fromto="0.058 0 1.79 0.137475 0.05 1.728125" rgba=".33 .095 .055 1" />
+      <geom name="bead0" type="capsule" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.058 0.042 1.79 0.137475 0.092 1.728125" />
+      <geom name="pin0" type="cylinder" size="0.0055" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.137475 -0.012 1.706125 0.137475 0.101 1.706125" />
+      <body name="string24" pos="0.137475 0 0.756125">
+        <inertial pos="0 0 0" mass="0.02719723998" diaginertia="5.361482575e-07 5.361482575e-07 5.24000157e-08" />
+        <joint name="pluck24" type="slide" axis="0 1 0" stiffness="1148.325359" damping="0.09791006393" />
+        <geom name="string24" type="capsule" size="0.0017 0.008" contype="2" conaffinity="1" solref=".0001 1" solimp=".999 .9999 .00001" priority="1" rgba=".70 .055 .045 1" />
+        <site name="string24_touch" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="string26_bridge" pos="0.153986413 0 0.2316657609" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <site name="string26_nut" pos="0.153986413 0 1.703288839" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="neck1" type="capsule" size="0.044" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" fromto="0.137475 0.05 1.728125 0.153986413 0.05 1.725288839" rgba=".33 .095 .055 1" />
+      <geom name="bead1" type="capsule" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.137475 0.092 1.728125 0.153986413 0.092 1.725288839" />
+      <geom name="pin1" type="cylinder" size="0.0055" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.153986413 -0.012 1.703288839 0.153986413 0.101 1.703288839" />
+      <body name="string26" pos="0.153986413 0 0.7712608895">
+        <inertial pos="0 0 0" mass="0.02370291919" diaginertia="4.657037578e-07 4.657037578e-07 4.254804589e-08" />
+        <joint name="pluck26" type="slide" axis="0 1 0" stiffness="1260.913487" damping="0.08533050909" />
+        <geom name="string26" type="capsule" size="0.001640909091 0.008" contype="2" conaffinity="1" solref=".0001 1" solimp=".999 .9999 .00001" priority="1" rgba=".68 .70 .74 1" />
+        <site name="string26_touch" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="string28_bridge" pos="0.1704978261 0 0.2572065217" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <site name="string28_nut" pos="0.1704978261 0 1.700452678" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="neck2" type="capsule" size="0.044" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" fromto="0.153986413 0.05 1.725288839 0.1704978261 0.05 1.722452678" rgba=".33 .095 .055 1" />
+      <geom name="bead2" type="capsule" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.153986413 0.092 1.725288839 0.1704978261 0.092 1.722452678" />
+      <geom name="pin2" type="cylinder" size="0.0055" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.1704978261 -0.012 1.700452678 0.1704978261 0.101 1.700452678" />
+      <body name="string28" pos="0.1704978261 0 0.786396779">
+        <inertial pos="0 0 0" mass="0.02055890856" diaginertia="4.026266847e-07 4.026266847e-07 3.429429838e-08" />
+        <joint name="pluck28" type="slide" axis="0 1 0" stiffness="1377.929002" damping="0.07401207082" />
+        <geom name="string28" type="capsule" size="0.001581818182 0.008" contype="2" conaffinity="1" solref=".0001 1" solimp=".999 .9999 .00001" priority="1" rgba=".68 .70 .74 1" />
+        <site name="string28_touch" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="string29_bridge" pos="0.1870092391 0 0.2827472826" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <site name="string29_nut" pos="0.1870092391 0 1.697616517" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="neck3" type="capsule" size="0.044" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" fromto="0.1704978261 0.05 1.722452678 0.1870092391 0.05 1.719616517" rgba=".33 .095 .055 1" />
+      <geom name="bead3" type="capsule" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.1704978261 0.092 1.722452678 0.1870092391 0.092 1.719616517" />
+      <geom name="pin3" type="cylinder" size="0.0055" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.1870092391 -0.012 1.697616517 0.1870092391 0.101 1.697616517" />
+      <body name="string29" pos="0.1870092391 0 0.8015326685">
+        <inertial pos="0 0 0" mass="0.01993370697" diaginertia="3.891637567e-07 3.891637567e-07 3.081350226e-08" />
+        <joint name="pluck29" type="slide" axis="0 1 0" stiffness="1499.638293" damping="0.07176134507" />
+        <geom name="string29" type="capsule" size="0.001522727273 0.008" contype="2" conaffinity="1" solref=".0001 1" solimp=".999 .9999 .00001" priority="1" rgba=".085 .15 .55 1" />
+        <site name="string29_touch" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="string31_bridge" pos="0.2035206522 0 0.3082880435" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <site name="string31_nut" pos="0.2035206522 0 1.694780356" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="neck4" type="capsule" size="0.044" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" fromto="0.1870092391 0.05 1.719616517 0.2035206522 0.05 1.716780356" rgba=".33 .095 .055 1" />
+      <geom name="bead4" type="capsule" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.1870092391 0.092 1.719616517 0.2035206522 0.092 1.716780356" />
+      <geom name="pin4" type="cylinder" size="0.0055" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.2035206522 -0.012 1.694780356 0.2035206522 0.101 1.694780356" />
+      <body name="string31" pos="0.2035206522 0 0.816668558">
+        <inertial pos="0 0 0" mass="0.01715800428" diaginertia="3.339647188e-07 3.339647188e-07 2.450427708e-08" />
+        <joint name="pluck31" type="slide" axis="0 1 0" stiffness="1626.32956" damping="0.06176881541" />
+        <geom name="string31" type="capsule" size="0.001463636364 0.008" contype="2" conaffinity="1" solref=".0001 1" solimp=".999 .9999 .00001" priority="1" rgba=".68 .70 .74 1" />
+        <site name="string31_touch" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="string33_bridge" pos="0.2200320652 0 0.3338288043" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <site name="string33_nut" pos="0.2200320652 0 1.691944195" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="neck5" type="capsule" size="0.044" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" fromto="0.2035206522 0.05 1.716780356 0.2200320652 0.05 1.713944195" rgba=".33 .095 .055 1" />
+      <geom name="bead5" type="capsule" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.2035206522 0.092 1.716780356 0.2200320652 0.092 1.713944195" />
+      <geom name="pin5" type="cylinder" size="0.0055" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.2200320652 -0.012 1.691944195 0.2200320652 0.101 1.691944195" />
+      <body name="string33" pos="0.2200320652 0 0.8318044475">
+        <inertial pos="0 0 0" mass="0.01472351783" diaginertia="2.857478892e-07 2.857478892e-07 1.936385959e-08" />
+        <joint name="pluck33" type="slide" axis="0 1 0" stiffness="1758.315087" damping="0.0530046642" />
+        <geom name="string33" type="capsule" size="0.001404545455 0.008" contype="2" conaffinity="1" solref=".0001 1" solimp=".999 .9999 .00001" priority="1" rgba=".68 .70 .74 1" />
+        <site name="string33_touch" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="string35_bridge" pos="0.2365434783 0 0.3593695652" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <site name="string35_nut" pos="0.2365434783 0 1.689108034" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="neck6" type="capsule" size="0.044" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" fromto="0.2200320652 0.05 1.713944195 0.2365434783 0.05 1.711108034" rgba=".33 .095 .055 1" />
+      <geom name="bead6" type="capsule" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.2200320652 0.092 1.713944195 0.2365434783 0.092 1.711108034" />
+      <geom name="pin6" type="cylinder" size="0.0055" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.2365434783 -0.012 1.689108034 0.2365434783 0.101 1.689108034" />
+      <body name="string35" pos="0.2365434783 0 0.846940337">
+        <inertial pos="0 0 0" mass="0.01260070154" diaginertia="2.438666186e-07 2.438666186e-07 1.520692929e-08" />
+        <joint name="pluck35" type="slide" axis="0 1 0" stiffness="1895.933816" damping="0.04536252556" />
+        <geom name="string35" type="capsule" size="0.001345454545 0.008" contype="2" conaffinity="1" solref=".0001 1" solimp=".999 .9999 .00001" priority="1" rgba=".68 .70 .74 1" />
+        <site name="string35_touch" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="string36_bridge" pos="0.2530548913 0 0.3849103261" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <site name="string36_nut" pos="0.2530548913 0 1.686271873" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="neck7" type="capsule" size="0.044" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" fromto="0.2365434783 0.05 1.711108034 0.2530548913 0.05 1.708271873" rgba=".33 .095 .055 1" />
+      <geom name="bead7" type="capsule" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.2365434783 0.092 1.711108034 0.2530548913 0.092 1.708271873" />
+      <geom name="pin7" type="cylinder" size="0.0055" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.2530548913 -0.012 1.686271873 0.2530548913 0.101 1.686271873" />
+      <body name="string36" pos="0.2530548913 0 0.8620762265">
+        <inertial pos="0 0 0" mass="0.01207633491" diaginertia="2.330923098e-07 2.330923098e-07 1.332206042e-08" />
+        <joint name="pluck36" type="slide" axis="0 1 0" stiffness="2039.554253" damping="0.04347480567" />
+        <geom name="string36" type="capsule" size="0.001286363636 0.008" contype="2" conaffinity="1" solref=".0001 1" solimp=".999 .9999 .00001" priority="1" rgba=".70 .055 .045 1" />
+        <site name="string36_touch" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="string38_bridge" pos="0.2695663043 0 0.410451087" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <site name="string38_nut" pos="0.2695663043 0 1.683435712" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="neck8" type="capsule" size="0.044" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" fromto="0.2530548913 0.05 1.708271873 0.2695663043 0.05 1.705435712" rgba=".33 .095 .055 1" />
+      <geom name="bead8" type="capsule" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.2530548913 0.092 1.708271873 0.2695663043 0.092 1.705435712" />
+      <geom name="pin8" type="cylinder" size="0.0055" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.2695663043 -0.012 1.683435712 0.2695663043 0.101 1.683435712" />
+      <body name="string38" pos="0.2695663043 0 0.877212116">
+        <inertial pos="0 0 0" mass="0.01029003681" diaginertia="1.981044689e-07 1.981044689e-07 1.033255762e-08" />
+        <joint name="pluck38" type="slide" axis="0 1 0" stiffness="2189.577762" damping="0.0370441325" />
+        <geom name="string38" type="capsule" size="0.001227272727 0.008" contype="2" conaffinity="1" solref=".0001 1" solimp=".999 .9999 .00001" priority="1" rgba=".68 .70 .74 1" />
+        <site name="string38_touch" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="string40_bridge" pos="0.2860777174 0 0.4359918478" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <site name="string40_nut" pos="0.2860777174 0 1.680599551" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="neck9" type="capsule" size="0.044" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" fromto="0.2695663043 0.05 1.705435712 0.2860777174 0.05 1.702599551" rgba=".33 .095 .055 1" />
+      <geom name="bead9" type="capsule" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.2695663043 0.092 1.705435712 0.2860777174 0.092 1.702599551" />
+      <geom name="pin9" type="cylinder" size="0.0055" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.2860777174 -0.012 1.680599551 0.2860777174 0.101 1.680599551" />
+      <body name="string40" pos="0.2860777174 0 0.8923480055">
+        <inertial pos="0 0 0" mass="0.008752318307" diaginertia="1.680872484e-07 1.680872484e-07 7.962560219e-09" />
+        <joint name="pluck40" type="slide" axis="0 1 0" stiffness="2346.442311" damping="0.03150834591" />
+        <geom name="string40" type="capsule" size="0.001168181818 0.008" contype="2" conaffinity="1" solref=".0001 1" solimp=".999 .9999 .00001" priority="1" rgba=".68 .70 .74 1" />
+        <site name="string40_touch" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="string41_bridge" pos="0.3025891304 0 0.4615326087" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <site name="string41_nut" pos="0.3025891304 0 1.67776339" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="neck10" type="capsule" size="0.044" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" fromto="0.2860777174 0.05 1.702599551 0.3025891304 0.05 1.69976339" rgba=".33 .095 .055 1" />
+      <geom name="bead10" type="capsule" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.2860777174 0.092 1.702599551 0.3025891304 0.092 1.69976339" />
+      <geom name="pin10" type="cylinder" size="0.0055" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.3025891304 -0.012 1.67776339 0.3025891304 0.101 1.67776339" />
+      <body name="string41" pos="0.3025891304 0 0.907483895">
+        <inertial pos="0 0 0" mass="0.008343028114" diaginertia="1.598526485e-07 1.598526485e-07 6.841742725e-09" />
+        <joint name="pluck41" type="slide" axis="0 1 0" stiffness="2510.626741" damping="0.03003490121" />
+        <geom name="string41" type="capsule" size="0.001109090909 0.008" contype="2" conaffinity="1" solref=".0001 1" solimp=".999 .9999 .00001" priority="1" rgba=".085 .15 .55 1" />
+        <site name="string41_touch" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="string43_bridge" pos="0.3191005435 0 0.4870733696" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <site name="string43_nut" pos="0.3191005435 0 1.674927229" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="neck11" type="capsule" size="0.044" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" fromto="0.3025891304 0.05 1.69976339 0.3191005435 0.05 1.696927229" rgba=".33 .095 .055 1" />
+      <geom name="bead11" type="capsule" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.3025891304 0.092 1.69976339 0.3191005435 0.092 1.696927229" />
+      <geom name="pin11" type="cylinder" size="0.0055" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.3191005435 -0.012 1.674927229 0.3191005435 0.101 1.674927229" />
+      <body name="string43" pos="0.3191005435 0 0.9226197845">
+        <inertial pos="0 0 0" mass="0.007075598073" diaginertia="1.352677462e-07 1.352677462e-07 5.200564584e-09" />
+        <joint name="pluck43" type="slide" axis="0 1 0" stiffness="2682.655654" damping="0.02547215306" />
+        <geom name="string43" type="capsule" size="0.00105 0.008" contype="2" conaffinity="1" solref=".0001 1" solimp=".999 .9999 .00001" priority="1" rgba=".68 .70 .74 1" />
+        <site name="string43_touch" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="string45_bridge" pos="0.3356119565 0 0.5126141304" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <site name="string45_nut" pos="0.3356119565 0 1.672091068" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="neck12" type="capsule" size="0.044" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" fromto="0.3191005435 0.05 1.696927229 0.3356119565 0.05 1.694091068" rgba=".33 .095 .055 1" />
+      <geom name="bead12" type="capsule" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.3191005435 0.092 1.696927229 0.3356119565 0.092 1.694091068" />
+      <geom name="pin12" type="cylinder" size="0.0055" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.3356119565 -0.012 1.672091068 0.3356119565 0.101 1.672091068" />
+      <body name="string45" pos="0.3356119565 0 0.937755674">
+        <inertial pos="0 0 0" mass="0.002403919103" diaginertia="4.610074207e-08 4.610074207e-08 2.054517788e-09" />
+        <joint name="pluck45" type="slide" axis="0 1 0" stiffness="1148.325359" damping="0.008654108769" />
+        <geom name="string45" type="capsule" size="0.001132245643 0.008" contype="2" conaffinity="1" solref=".0001 1" solimp=".999 .9999 .00001" priority="1" rgba=".97 .95 .88 1" />
+        <site name="string45_touch" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="string47_bridge" pos="0.3521233696 0 0.5381548913" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <site name="string47_nut" pos="0.3521233696 0 1.59527609" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="neck13" type="capsule" size="0.044" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" fromto="0.3356119565 0.05 1.694091068 0.3521233696 0.05 1.61727609" rgba=".33 .095 .055 1" />
+      <geom name="bead13" type="capsule" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.3356119565 0.092 1.694091068 0.3521233696 0.092 1.61727609" />
+      <geom name="pin13" type="cylinder" size="0.0055" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.3521233696 -0.012 1.59527609 0.3521233696 0.101 1.59527609" />
+      <body name="string47" pos="0.3521233696 0 0.9257659974">
+        <inertial pos="0 0 0" mass="0.001952589052" diaginertia="3.735440482e-08 3.735440482e-08 1.486720196e-09" />
+        <joint name="pluck47" type="slide" axis="0 1 0" stiffness="1175.166192" damping="0.007029320586" />
+        <geom name="string47" type="capsule" size="0.001068697578 0.008" contype="2" conaffinity="1" solref=".0001 1" solimp=".999 .9999 .00001" priority="1" rgba=".97 .95 .88 1" />
+        <site name="string47_touch" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="string48_bridge" pos="0.3686347826 0 0.5636956522" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <site name="string48_nut" pos="0.3686347826 0 1.573078953" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="neck14" type="capsule" size="0.044" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" fromto="0.3521233696 0.05 1.61727609 0.3686347826 0.05 1.595078953" rgba=".33 .095 .055 1" />
+      <geom name="bead14" type="capsule" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.3521233696 0.092 1.61727609 0.3686347826 0.092 1.595078953" />
+      <geom name="pin14" type="cylinder" size="0.0055" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.3686347826 -0.012 1.573078953 0.3686347826 0.101 1.573078953" />
+      <body name="string48" pos="0.3686347826 0 0.9338028624">
+        <inertial pos="0 0 0" mass="0.001759771786" diaginertia="3.362807301e-08 3.362807301e-08 1.264704048e-09" />
+        <joint name="pluck48" type="slide" axis="0 1 0" stiffness="1188.820965" damping="0.00633517843" />
+        <geom name="string48" type="capsule" size="0.001038273832 0.008" contype="2" conaffinity="1" solref=".0001 1" solimp=".999 .9999 .00001" priority="1" rgba=".70 .055 .045 1" />
+        <site name="string48_touch" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="string50_bridge" pos="0.3851461957 0 0.589236413" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <site name="string50_nut" pos="0.3851461957 0 1.509513868" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="neck15" type="capsule" size="0.044" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" fromto="0.3686347826 0.05 1.595078953 0.3851461957 0.05 1.531513868" rgba=".33 .095 .055 1" />
+      <geom name="bead15" type="capsule" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.3686347826 0.092 1.595078953 0.3851461957 0.092 1.531513868" />
+      <geom name="pin15" type="cylinder" size="0.0055" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.3851461957 -0.012 1.509513868 0.3851461957 0.101 1.509513868" />
+      <body name="string50" pos="0.3851461957 0 0.9266714798">
+        <inertial pos="0 0 0" mass="0.00142937885" diaginertia="2.725844526e-08 2.725844526e-08 9.151836319e-10" />
+        <joint name="pluck50" type="slide" axis="0 1 0" stiffness="1216.608338" damping="0.005145763861" />
+        <geom name="string50" type="capsule" size="0.00098 0.008" contype="2" conaffinity="1" solref=".0001 1" solimp=".999 .9999 .00001" priority="1" rgba=".97 .95 .88 1" />
+        <site name="string50_touch" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="string52_bridge" pos="0.4016576087 0 0.6147771739" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <site name="string52_nut" pos="0.4016576087 0 1.449260944" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="neck16" type="capsule" size="0.044" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" fromto="0.3851461957 0.05 1.531513868 0.4016576087 0.05 1.471260944" rgba=".33 .095 .055 1" />
+      <geom name="bead16" type="capsule" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.3851461957 0.092 1.531513868 0.4016576087 0.092 1.471260944" />
+      <geom name="pin16" type="cylinder" size="0.0055" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.4016576087 -0.012 1.449260944 0.4016576087 0.101 1.449260944" />
+      <body name="string52" pos="0.4016576087 0 0.9207545563">
+        <inertial pos="0 0 0" mass="0.001163306703" diaginertia="2.213843645e-08 2.213843645e-08 6.528715482e-10" />
+        <joint name="pluck52" type="slide" axis="0 1 0" stiffness="1247.501278" damping="0.00418790413" />
+        <geom name="string52" type="capsule" size="0.0009175133365 0.008" contype="2" conaffinity="1" solref=".0001 1" solimp=".999 .9999 .00001" priority="1" rgba=".97 .95 .88 1" />
+        <site name="string52_touch" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="string53_bridge" pos="0.4181690217 0 0.6403179348" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <site name="string53_nut" pos="0.4181690217 0 1.434952497" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="neck17" type="capsule" size="0.044" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" fromto="0.4016576087 0.05 1.471260944 0.4181690217 0.05 1.456952497" rgba=".33 .095 .055 1" />
+      <geom name="bead17" type="capsule" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.4016576087 0.092 1.471260944 0.4181690217 0.092 1.456952497" />
+      <geom name="pin17" type="cylinder" size="0.0055" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.4181690217 -0.012 1.434952497 0.4181690217 0.101 1.434952497" />
+      <body name="string53" pos="0.4181690217 0 0.9316839409">
+        <inertial pos="0 0 0" mass="0.0010494643" diaginertia="1.995316879e-08 1.995316879e-08 5.514263206e-10" />
+        <joint name="pluck53" type="slide" axis="0 1 0" stiffness="1263.240684" damping="0.003778071481" />
+        <geom name="string53" type="capsule" size="0.0008877803755 0.008" contype="2" conaffinity="1" solref=".0001 1" solimp=".999 .9999 .00001" priority="1" rgba=".085 .15 .55 1" />
+        <site name="string53_touch" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="string55_bridge" pos="0.4346804348 0 0.6658586957" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <site name="string55_nut" pos="0.4346804348 0 1.386412743" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="neck18" type="capsule" size="0.044" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" fromto="0.4181690217 0.05 1.456952497 0.4346804348 0.05 1.408412743" rgba=".33 .095 .055 1" />
+      <geom name="bead18" type="capsule" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.4181690217 0.092 1.456952497 0.4346804348 0.092 1.408412743" />
+      <geom name="pin18" type="cylinder" size="0.0055" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.4346804348 -0.012 1.386412743 0.4346804348 0.101 1.386412743" />
+      <body name="string55" pos="0.4346804348 0 0.9300618465">
+        <inertial pos="0 0 0" mass="0.0008541114586" diaginertia="1.621127745e-08 1.621127745e-08 3.933752125e-10" />
+        <joint name="pluck55" type="slide" axis="0 1 0" stiffness="1295.317744" damping="0.003074801251" />
+        <geom name="string55" type="capsule" size="0.0008311738106 0.008" contype="2" conaffinity="1" solref=".0001 1" solimp=".999 .9999 .00001" priority="1" rgba=".97 .95 .88 1" />
+        <site name="string55_touch" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="string57_bridge" pos="0.4511918478 0 0.6913994565" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <site name="string57_nut" pos="0.4511918478 0 1.344779212" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="neck19" type="capsule" size="0.044" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" fromto="0.4346804348 0.05 1.408412743 0.4511918478 0.05 1.366779212" rgba=".33 .095 .055 1" />
+      <geom name="bead19" type="capsule" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.4346804348 0.092 1.408412743 0.4511918478 0.092 1.366779212" />
+      <geom name="pin19" type="cylinder" size="0.0055" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.4511918478 -0.012 1.344779212 0.4511918478 0.101 1.344779212" />
+      <body name="string57" pos="0.4511918478 0 0.9309720335">
+        <inertial pos="0 0 0" mass="0.0006951226293" diaginertia="1.317386184e-08 1.317386184e-08 2.806250845e-10" />
+        <joint name="pluck57" type="slide" axis="0 1 0" stiffness="1328.209326" damping="0.002502441465" />
+        <geom name="string57" type="capsule" size="0.000778176588 0.008" contype="2" conaffinity="1" solref=".0001 1" solimp=".999 .9999 .00001" priority="1" rgba=".97 .95 .88 1" />
+        <site name="string57_touch" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="string59_bridge" pos="0.4677032609 0 0.7169402174" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <site name="string59_nut" pos="0.4677032609 0 1.309408064" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="neck20" type="capsule" size="0.044" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" fromto="0.4511918478 0.05 1.366779212 0.4677032609 0.05 1.331408064" rgba=".33 .095 .055 1" />
+      <geom name="bead20" type="capsule" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.4511918478 0.092 1.366779212 0.4677032609 0.092 1.331408064" />
+      <geom name="pin20" type="cylinder" size="0.0055" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.4677032609 -0.012 1.309408064 0.4677032609 0.101 1.309408064" />
+      <body name="string59" pos="0.4677032609 0 0.9341784277">
+        <inertial pos="0 0 0" mass="0.0005657288225" diaginertia="1.070751125e-08 1.070751125e-08 2.001916632e-10" />
+        <joint name="pluck59" type="slide" axis="0 1 0" stiffness="1361.936113" damping="0.002036623761" />
+        <geom name="string59" type="capsule" size="0.0007285585691 0.008" contype="2" conaffinity="1" solref=".0001 1" solimp=".999 .9999 .00001" priority="1" rgba=".97 .95 .88 1" />
+        <site name="string59_touch" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="string60_bridge" pos="0.4842146739 0 0.7424809783" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <site name="string60_nut" pos="0.4842146739 0 1.306656633" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="neck21" type="capsule" size="0.044" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" fromto="0.4677032609 0.05 1.331408064 0.4842146739 0.05 1.328656633" rgba=".33 .095 .055 1" />
+      <geom name="bead21" type="capsule" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.4677032609 0.092 1.331408064 0.4842146739 0.092 1.328656633" />
+      <geom name="pin21" type="cylinder" size="0.0055" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.4842146739 -0.012 1.306656633 0.4842146739 0.101 1.306656633" />
+      <body name="string60" pos="0.4842146739 0 0.9493453851">
+        <inertial pos="0 0 0" mass="0.0005103660121" diaginertia="9.653905355e-09 9.653905355e-09 1.69085255e-10" />
+        <joint name="pluck60" type="slide" axis="0 1 0" stiffness="1379.119315" damping="0.001837317644" />
+        <geom name="string60" type="capsule" size="0.0007049488811 0.008" contype="2" conaffinity="1" solref=".0001 1" solimp=".999 .9999 .00001" priority="1" rgba=".70 .055 .045 1" />
+        <site name="string60_touch" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="string62_bridge" pos="0.500726087 0 0.7680217391" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <site name="string62_nut" pos="0.500726087 0 1.279601617" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="neck22" type="capsule" size="0.044" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" fromto="0.4842146739 0.05 1.328656633 0.500726087 0.05 1.301601617" rgba=".33 .095 .055 1" />
+      <geom name="bead22" type="capsule" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.4842146739 0.092 1.328656633 0.500726087 0.092 1.301601617" />
+      <geom name="pin22" type="cylinder" size="0.0055" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.500726087 -0.012 1.279601617 0.500726087 0.101 1.279601617" />
+      <body name="string62" pos="0.500726087 0 0.9556010275">
+        <inertial pos="0 0 0" mass="0.0004153637803" diaginertia="7.848381702e-09 7.848381702e-09 1.206216418e-10" />
+        <joint name="pluck62" type="slide" axis="0 1 0" stiffness="1414.138843" damping="0.001495309609" />
+        <geom name="string62" type="capsule" size="0.00066 0.008" contype="2" conaffinity="1" solref=".0001 1" solimp=".999 .9999 .00001" priority="1" rgba=".97 .95 .88 1" />
+        <site name="string62_touch" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="string64_bridge" pos="0.5172375 0 0.7935625" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <site name="string64_nut" pos="0.5172375 0 1.259656868" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="neck23" type="capsule" size="0.044" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" fromto="0.500726087 0.05 1.301601617 0.5172375 0.05 1.281656868" rgba=".33 .095 .055 1" />
+      <geom name="bead23" type="capsule" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.500726087 0.092 1.301601617 0.5172375 0.092 1.281656868" />
+      <geom name="pin23" type="cylinder" size="0.0055" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.5172375 -0.012 1.259656868 0.5172375 0.101 1.259656868" />
+      <body name="string64" pos="0.5172375 0 0.9644637681">
+        <inertial pos="0 0 0" mass="0.0003462621025" diaginertia="6.538551171e-09 6.538551171e-09 9.227349857e-11" />
+        <joint name="pluck64" type="slide" axis="0 1 0" stiffness="1485.291589" damping="0.001246543569" />
+        <geom name="string64" type="capsule" size="0.0006322395245 0.008" contype="2" conaffinity="1" solref=".0001 1" solimp=".999 .9999 .00001" priority="1" rgba=".97 .95 .88 1" />
+        <site name="string64_touch" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="string65_bridge" pos="0.533748913 0 0.8191032609" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <site name="string65_nut" pos="0.533748913 0 1.263994707" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="neck24" type="capsule" size="0.044" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" fromto="0.5172375 0.05 1.281656868 0.533748913 0.05 1.285994707" rgba=".33 .095 .055 1" />
+      <geom name="bead24" type="capsule" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.5172375 0.092 1.281656868 0.533748913 0.092 1.285994707" />
+      <geom name="pin24" type="cylinder" size="0.0055" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.533748913 -0.012 1.263994707 0.533748913 0.101 1.263994707" />
+      <body name="string65" pos="0.533748913 0 0.9822301243">
+        <inertial pos="0 0 0" mass="0.0003161499598" diaginertia="5.968164471e-09 5.968164471e-09 8.070544996e-11" />
+        <joint name="pluck65" type="slide" axis="0 1 0" stiffness="1522.199436" damping="0.001138139855" />
+        <geom name="string65" type="capsule" size="0.0006188002717 0.008" contype="2" conaffinity="1" solref=".0001 1" solimp=".999 .9999 .00001" priority="1" rgba=".085 .15 .55 1" />
+        <site name="string65_touch" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="string67_bridge" pos="0.5502603261 0 0.8446440217" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <site name="string67_nut" pos="0.5502603261 0 1.249979349" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="neck25" type="capsule" size="0.044" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" fromto="0.533748913 0.05 1.285994707 0.5502603261 0.05 1.271979349" rgba=".33 .095 .055 1" />
+      <geom name="bead25" type="capsule" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.533748913 0.092 1.285994707 0.5502603261 0.092 1.271979349" />
+      <geom name="pin25" type="cylinder" size="0.0055" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.5502603261 -0.012 1.249979349 0.5502603261 0.101 1.249979349" />
+      <body name="string67" pos="0.5502603261 0 0.9932669751">
+        <inertial pos="0 0 0" mass="0.0002635539134" diaginertia="4.972505022e-09 4.972505022e-09 6.173829265e-11" />
+        <joint name="pluck67" type="slide" axis="0 1 0" stiffness="1598.789278" damping="0.0009487940882" />
+        <geom name="string67" type="capsule" size="0.0005927727114 0.008" contype="2" conaffinity="1" solref=".0001 1" solimp=".999 .9999 .00001" priority="1" rgba=".97 .95 .88 1" />
+        <site name="string67_touch" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="string69_bridge" pos="0.5667717391 0 0.8701847826" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <site name="string69_nut" pos="0.5667717391 0 1.239480999" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="neck26" type="capsule" size="0.044" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" fromto="0.5502603261 0.05 1.271979349 0.5667717391 0.05 1.261480999" rgba=".33 .095 .055 1" />
+      <geom name="bead26" type="capsule" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.5502603261 0.092 1.271979349 0.5667717391 0.092 1.261480999" />
+      <geom name="pin26" type="cylinder" size="0.0055" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.5667717391 -0.012 1.239480999 0.5667717391 0.101 1.239480999" />
+      <body name="string69" pos="0.5667717391 0 1.005593395">
+        <inertial pos="0 0 0" mass="0.000219707968" diaginertia="4.143138771e-09 4.143138771e-09 4.722874082e-11" />
+        <joint name="pluck69" type="slide" axis="0 1 0" stiffness="1679.232756" damping="0.0007909486849" />
+        <geom name="string69" type="capsule" size="0.0005678399048 0.008" contype="2" conaffinity="1" solref=".0001 1" solimp=".999 .9999 .00001" priority="1" rgba=".97 .95 .88 1" />
+        <site name="string69_touch" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="string71_bridge" pos="0.5832831522 0 0.8957255435" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <site name="string71_nut" pos="0.5832831522 0 1.232186952" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="neck27" type="capsule" size="0.044" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" fromto="0.5667717391 0.05 1.261480999 0.5832831522 0.05 1.254186952" rgba=".33 .095 .055 1" />
+      <geom name="bead27" type="capsule" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.5667717391 0.092 1.261480999 0.5832831522 0.092 1.254186952" />
+      <geom name="pin27" type="cylinder" size="0.0055" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.5832831522 -0.012 1.232186952 0.5832831522 0.101 1.232186952" />
+      <body name="string71" pos="0.5832831522 0 1.019094727">
+        <inertial pos="0 0 0" mass="0.0001831564199" diaginertia="3.452247463e-09 3.452247463e-09 3.612918116e-11" />
+        <joint name="pluck71" type="slide" axis="0 1 0" stiffness="1763.723768" damping="0.0006593631116" />
+        <geom name="string71" type="capsule" size="0.0005439558052 0.008" contype="2" conaffinity="1" solref=".0001 1" solimp=".999 .9999 .00001" priority="1" rgba=".97 .95 .88 1" />
+        <site name="string71_touch" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="string72_bridge" pos="0.5997945652 0 0.9212663043" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <site name="string72_nut" pos="0.5997945652 0 1.242421875" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="neck28" type="capsule" size="0.044" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" fromto="0.5832831522 0.05 1.254186952 0.5997945652 0.05 1.264421875" rgba=".33 .095 .055 1" />
+      <geom name="bead28" type="capsule" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.5832831522 0.092 1.254186952 0.5997945652 0.092 1.264421875" />
+      <geom name="pin28" type="cylinder" size="0.0055" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.5997945652 -0.012 1.242421875 0.5997945652 0.101 1.242421875" />
+      <body name="string72" pos="0.5997945652 0 1.039023347">
+        <inertial pos="0 0 0" mass="0.000167228508" diaginertia="3.151334413e-09 3.151334413e-09 3.159977532e-11" />
+        <joint name="pluck72" type="slide" axis="0 1 0" stiffness="1807.550346" damping="0.0006020226288" />
+        <geom name="string72" type="capsule" size="0.0005323931627 0.008" contype="2" conaffinity="1" solref=".0001 1" solimp=".999 .9999 .00001" priority="1" rgba=".70 .055 .045 1" />
+        <site name="string72_touch" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="string74_bridge" pos="0.6163059783 0 0.9468070652" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <site name="string74_nut" pos="0.6163059783 0 1.239408102" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="neck29" type="capsule" size="0.044" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" fromto="0.5997945652 0.05 1.264421875 0.6163059783 0.05 1.261408102" rgba=".33 .095 .055 1" />
+      <geom name="bead29" type="capsule" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.5997945652 0.092 1.264421875 0.6163059783 0.092 1.261408102" />
+      <geom name="pin29" type="cylinder" size="0.0055" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.6163059783 -0.012 1.239408102 0.6163059783 0.101 1.239408102" />
+      <body name="string74" pos="0.6163059783 0 1.054094112">
+        <inertial pos="0 0 0" mass="0.0001394076651" diaginertia="2.625980365e-09 2.625980365e-09 2.417328913e-11" />
+        <joint name="pluck74" type="slide" axis="0 1 0" stiffness="1898.497689" damping="0.0005018675943" />
+        <geom name="string74" type="capsule" size="0.00051 0.008" contype="2" conaffinity="1" solref=".0001 1" solimp=".999 .9999 .00001" priority="1" rgba=".97 .95 .88 1" />
+        <site name="string74_touch" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="string76_bridge" pos="0.6328173913 0 0.9723478261" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <site name="string76_nut" pos="0.6328173913 0 1.238604819" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="neck30" type="capsule" size="0.044" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" fromto="0.6163059783 0.05 1.261408102 0.6328173913 0.05 1.260604819" rgba=".33 .095 .055 1" />
+      <geom name="bead30" type="capsule" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.6163059783 0.092 1.261408102 0.6328173913 0.092 1.260604819" />
+      <geom name="pin30" type="cylinder" size="0.0055" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.6328173913 -0.012 1.238604819 0.6328173913 0.101 1.238604819" />
+      <body name="string76" pos="0.6328173913 0 1.06997539">
+        <inertial pos="0 0 0" mass="0.000113650046" diaginertia="2.139629728e-09 2.139629728e-09 1.738273056e-11" />
+        <joint name="pluck76" type="slide" axis="0 1 0" stiffness="1950.007884" damping="0.0004091401657" />
+        <geom name="string76" type="capsule" size="0.0004789826923 0.008" contype="2" conaffinity="1" solref=".0001 1" solimp=".999 .9999 .00001" priority="1" rgba=".97 .95 .88 1" />
+        <site name="string76_touch" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="string77_bridge" pos="0.6493288043 0 0.997888587" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <site name="string77_nut" pos="0.6493288043 0 1.251876824" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="neck31" type="capsule" size="0.044" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" fromto="0.6328173913 0.05 1.260604819 0.6493288043 0.05 1.273876824" rgba=".33 .095 .055 1" />
+      <geom name="bead31" type="capsule" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.6328173913 0.092 1.260604819 0.6493288043 0.092 1.273876824" />
+      <geom name="pin31" type="cylinder" size="0.0055" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.6493288043 -0.012 1.251876824 0.6493288043 0.101 1.251876824" />
+      <body name="string77" pos="0.6493288043 0 1.091017607">
+        <inertial pos="0 0 0" mass="0.0001026150585" diaginertia="1.931402545e-09 1.931402545e-09 1.47403951e-11" />
+        <joint name="pluck77" type="slide" axis="0 1 0" stiffness="1976.284728" damping="0.0003694142108" />
+        <geom name="string77" type="capsule" size="0.0004641887846 0.008" contype="2" conaffinity="1" solref=".0001 1" solimp=".999 .9999 .00001" priority="1" rgba=".085 .15 .55 1" />
+        <site name="string77_touch" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="string79_bridge" pos="0.6658402174 0 1.023429348" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <site name="string79_nut" pos="0.6658402174 0 1.254550007" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="neck32" type="capsule" size="0.044" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" fromto="0.6493288043 0.05 1.273876824 0.6658402174 0.05 1.276550007" rgba=".33 .095 .055 1" />
+      <geom name="bead32" type="capsule" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.6493288043 0.092 1.273876824 0.6658402174 0.092 1.276550007" />
+      <geom name="pin32" type="cylinder" size="0.0055" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.6658402174 -0.012 1.254550007 0.6658402174 0.101 1.254550007" />
+      <body name="string79" pos="0.6658402174 0 1.108173589">
+        <inertial pos="0 0 0" mass="8.365541536e-05" diaginertia="1.573838861e-09 1.573838861e-09 1.059964637e-11" />
+        <joint name="pluck79" type="slide" axis="0 1 0" stiffness="2029.905447" damping="0.0003011594953" />
+        <geom name="string79" type="capsule" size="0.0004359576349 0.008" contype="2" conaffinity="1" solref=".0001 1" solimp=".999 .9999 .00001" priority="1" rgba=".97 .95 .88 1" />
+        <site name="string79_touch" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="string81_bridge" pos="0.6823516304 0 1.048970109" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <site name="string81_nut" pos="0.6823516304 0 1.259282048" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="neck33" type="capsule" size="0.044" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" fromto="0.6658402174 0.05 1.276550007 0.6823516304 0.05 1.281282048" rgba=".33 .095 .055 1" />
+      <geom name="bead33" type="capsule" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.6658402174 0.092 1.276550007 0.6823516304 0.092 1.281282048" />
+      <geom name="pin33" type="cylinder" size="0.0055" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.6823516304 -0.012 1.259282048 0.6823516304 0.101 1.259282048" />
+      <body name="string81" pos="0.6823516304 0 1.126084487">
+        <inertial pos="0 0 0" mass="6.819884545e-05" diaginertia="1.282539393e-09 1.282539393e-09 7.622082209e-12" />
+        <joint name="pluck81" type="slide" axis="0 1 0" stiffness="2084.981009" damping="0.0002455158436" />
+        <geom name="string81" type="capsule" size="0.0004094434544 0.008" contype="2" conaffinity="1" solref=".0001 1" solimp=".999 .9999 .00001" priority="1" rgba=".97 .95 .88 1" />
+        <site name="string81_touch" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="string83_bridge" pos="0.6988630435 0 1.07451087" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <site name="string83_nut" pos="0.6988630435 0 1.265887583" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="neck34" type="capsule" size="0.044" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" fromto="0.6823516304 0.05 1.281282048 0.6988630435 0.05 1.287887583" rgba=".33 .095 .055 1" />
+      <geom name="bead34" type="capsule" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.6823516304 0.092 1.281282048 0.6988630435 0.092 1.287887583" />
+      <geom name="pin34" type="cylinder" size="0.0055" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.6988630435 -0.012 1.265887583 0.6988630435 0.101 1.265887583" />
+      <body name="string83" pos="0.6988630435 0 1.144682331">
+        <inertial pos="0 0 0" mass="5.559810445e-05" diaginertia="1.045204934e-09 1.045204934e-09 5.480950509e-12" />
+        <joint name="pluck83" type="slide" axis="0 1 0" stiffness="2141.550885" damping="0.000200153176" />
+        <geom name="string83" type="capsule" size="0.0003845418199 0.008" contype="2" conaffinity="1" solref=".0001 1" solimp=".999 .9999 .00001" priority="1" rgba=".97 .95 .88 1" />
+        <site name="string83_touch" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="string84_bridge" pos="0.7153744565 0 1.10005163" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <site name="string84_nut" pos="0.7153744565 0 1.282609968" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="neck35" type="capsule" size="0.044" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" fromto="0.6988630435 0.05 1.287887583 0.7153744565 0.05 1.304609968" rgba=".33 .095 .055 1" />
+      <geom name="bead35" type="capsule" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.6988630435 0.092 1.287887583 0.7153744565 0.092 1.304609968" />
+      <geom name="pin35" type="cylinder" size="0.0055" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.7153744565 -0.012 1.282609968 0.7153744565 0.101 1.282609968" />
+      <body name="string84" pos="0.7153744565 0 1.166989688">
+        <inertial pos="0 0 0" mass="5.019973984e-05" diaginertia="9.435690197e-10 9.435690197e-10 4.647795452e-12" />
+        <joint name="pluck84" type="slide" axis="0 1 0" stiffness="2170.408818" damping="0.0001807190634" />
+        <geom name="string84" type="capsule" size="0.0003726648225 0.008" contype="2" conaffinity="1" solref=".0001 1" solimp=".999 .9999 .00001" priority="1" rgba=".70 .055 .045 1" />
+        <site name="string84_touch" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="string86_bridge" pos="0.7318858696 0 1.125592391" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <site name="string86_nut" pos="0.7318858696 0 1.29171427" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="neck36" type="capsule" size="0.044" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" fromto="0.7153744565 0.05 1.304609968 0.7318858696 0.05 1.31371427" rgba=".33 .095 .055 1" />
+      <geom name="bead36" type="capsule" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.7153744565 0.092 1.304609968 0.7318858696 0.092 1.31371427" />
+      <geom name="pin36" type="cylinder" size="0.0055" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.7318858696 -0.012 1.29171427 0.7318858696 0.101 1.29171427" />
+      <body name="string86" pos="0.7318858696 0 1.186503747">
+        <inertial pos="0 0 0" mass="4.092459865e-05" diaginertia="7.690073125e-10 7.690073125e-10 3.342175557e-12" />
+        <joint name="pluck86" type="slide" axis="0 1 0" stiffness="2229.296528" damping="0.0001473285552" />
+        <geom name="string86" type="capsule" size="0.00035 0.008" contype="2" conaffinity="1" solref=".0001 1" solimp=".999 .9999 .00001" priority="1" rgba=".97 .95 .88 1" />
+        <site name="string86_touch" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="string88_bridge" pos="0.7483972826 0 1.151133152" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <site name="string88_nut" pos="0.7483972826 0 1.302590205" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="neck37" type="capsule" size="0.044" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" fromto="0.7318858696 0.05 1.31371427 0.7483972826 0.05 1.324590205" rgba=".33 .095 .055 1" />
+      <geom name="bead37" type="capsule" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.7318858696 0.092 1.31371427 0.7483972826 0.092 1.324590205" />
+      <geom name="pin37" type="cylinder" size="0.0055" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.7483972826 -0.012 1.302590205 0.7483972826 0.101 1.302590205" />
+      <body name="string88" pos="0.7483972826 0 1.206667405">
+        <inertial pos="0 0 0" mass="3.324110333e-05" diaginertia="6.244799443e-10 6.244799443e-10 2.418513935e-12" />
+        <joint name="pluck88" type="slide" axis="0 1 0" stiffness="2281.403865" damping="0.000119667972" />
+        <geom name="string88" type="capsule" size="0.0003303560094 0.008" contype="2" conaffinity="1" solref=".0001 1" solimp=".999 .9999 .00001" priority="1" rgba=".97 .95 .88 1" />
+        <site name="string88_touch" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="string89_bridge" pos="0.7649086957 0 1.176673913" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <site name="string89_nut" pos="0.7649086957 0 1.321291408" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="neck38" type="capsule" size="0.044" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" fromto="0.7483972826 0.05 1.324590205 0.7649086957 0.05 1.343291408" rgba=".33 .095 .055 1" />
+      <geom name="bead38" type="capsule" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.7483972826 0.092 1.324590205 0.7649086957 0.092 1.343291408" />
+      <geom name="pin38" type="cylinder" size="0.0055" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.7649086957 -0.012 1.321291408 0.7649086957 0.101 1.321291408" />
+      <body name="string89" pos="0.7649086957 0 1.229700328">
+        <inertial pos="0 0 0" mass="2.995855975e-05" diaginertia="5.627516705e-10 5.627516705e-10 2.057350383e-12" />
+        <joint name="pluck89" type="slide" axis="0 1 0" stiffness="2307.912501" damping="0.0001078508151" />
+        <geom name="string89" type="capsule" size="0.0003209514151 0.008" contype="2" conaffinity="1" solref=".0001 1" solimp=".999 .9999 .00001" priority="1" rgba=".085 .15 .55 1" />
+        <site name="string89_touch" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="string91_bridge" pos="0.7814201087 0 1.202214674" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <site name="string91_nut" pos="0.7814201087 0 1.334065697" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="neck39" type="capsule" size="0.044" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" fromto="0.7649086957 0.05 1.343291408 0.7814201087 0.05 1.356065697" rgba=".33 .095 .055 1" />
+      <geom name="bead39" type="capsule" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.7649086957 0.092 1.343291408 0.7814201087 0.092 1.356065697" />
+      <geom name="pin39" type="cylinder" size="0.0055" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.7814201087 -0.012 1.334065697 0.7814201087 0.101 1.334065697" />
+      <body name="string91" pos="0.7814201087 0 1.250560049">
+        <inertial pos="0 0 0" mass="2.433391195e-05" diaginertia="4.57005234e-10 4.57005234e-10 1.48876996e-12" />
+        <joint name="pluck91" type="slide" axis="0 1 0" stiffness="2361.857398" damping="8.760208302e-05" />
+        <geom name="string91" type="capsule" size="0.0003029377964 0.008" contype="2" conaffinity="1" solref=".0001 1" solimp=".999 .9999 .00001" priority="1" rgba=".97 .95 .88 1" />
+        <site name="string91_touch" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="string93_bridge" pos="0.7979315217 0 1.227755435" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <site name="string93_nut" pos="0.7979315217 0 1.347966977" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="neck40" type="capsule" size="0.044" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" fromto="0.7814201087 0.05 1.356065697 0.7979315217 0.05 1.369966977" rgba=".33 .095 .055 1" />
+      <geom name="bead40" type="capsule" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.7814201087 0.092 1.356065697 0.7979315217 0.092 1.369966977" />
+      <geom name="pin40" type="cylinder" size="0.0055" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.7979315217 -0.012 1.347966977 0.7979315217 0.101 1.347966977" />
+      <body name="string93" pos="0.7979315217 0 1.271833">
+        <inertial pos="0 0 0" mass="1.976527829e-05" diaginertia="3.711376307e-10 3.711376307e-10 1.077325482e-12" />
+        <joint name="pluck93" type="slide" axis="0 1 0" stiffness="2417.063198" damping="7.115500186e-05" />
+        <geom name="string93" type="capsule" size="0.0002859352043 0.008" contype="2" conaffinity="1" solref=".0001 1" solimp=".999 .9999 .00001" priority="1" rgba=".97 .95 .88 1" />
+        <site name="string93_touch" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="string95_bridge" pos="0.8144429348 0 1.253296196" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <site name="string95_nut" pos="0.8144429348 0 1.362895762" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="neck41" type="capsule" size="0.044" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" fromto="0.7979315217 0.05 1.369966977 0.8144429348 0.05 1.384895762" rgba=".33 .095 .055 1" />
+      <geom name="bead41" type="capsule" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.7979315217 0.092 1.369966977 0.8144429348 0.092 1.384895762" />
+      <geom name="pin41" type="cylinder" size="0.0055" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.8144429348 -0.012 1.362895762 0.8144429348 0.101 1.362895762" />
+      <body name="string95" pos="0.8144429348 0 1.293482703">
+        <inertial pos="0 0 0" mass="1.605439466e-05" diaginertia="3.014096949e-10 3.014096949e-10 7.795900145e-13" />
+        <joint name="pluck95" type="slide" axis="0 1 0" stiffness="2473.559372" damping="5.779582077e-05" />
+        <geom name="string95" type="capsule" size="0.0002698868944 0.008" contype="2" conaffinity="1" solref=".0001 1" solimp=".999 .9999 .00001" priority="1" rgba=".97 .95 .88 1" />
+        <site name="string95_touch" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="string96_bridge" pos="0.8309543478 0 1.278836957" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <site name="string96_nut" pos="0.8309543478 0 1.383487183" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="neck42" type="capsule" size="0.044" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" fromto="0.8144429348 0.05 1.384895762 0.8309543478 0.05 1.405487183" rgba=".33 .095 .055 1" />
+      <geom name="bead42" type="capsule" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.8144429348 0.092 1.384895762 0.8309543478 0.092 1.405487183" />
+      <geom name="pin42" type="cylinder" size="0.0055" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.8309543478 -0.012 1.383487183 0.8309543478 0.101 1.383487183" />
+      <body name="string96" pos="0.8309543478 0 1.317208706">
+        <inertial pos="0 0 0" mass="1.446903061e-05" diaginertia="2.716259098e-10 2.716259098e-10 6.631716243e-13" />
+        <joint name="pluck96" type="slide" axis="0 1 0" stiffness="2502.300748" damping="5.208851021e-05" />
+        <geom name="string96" type="capsule" size="0.0002622037385 0.008" contype="2" conaffinity="1" solref=".0001 1" solimp=".999 .9999 .00001" priority="1" rgba=".70 .055 .045 1" />
+        <site name="string96_touch" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="string98_bridge" pos="0.8474657609 0 1.304377717" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <site name="string98_nut" pos="0.8474657609 0 1.399789682" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="neck43" type="capsule" size="0.044" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" fromto="0.8309543478 0.05 1.405487183 0.8474657609 0.05 1.421789682" rgba=".33 .095 .055 1" />
+      <geom name="bead43" type="capsule" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.8309543478 0.092 1.405487183 0.8474657609 0.092 1.421789682" />
+      <geom name="pin43" type="cylinder" size="0.0055" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.8474657609 -0.012 1.399789682 0.8474657609 0.101 1.399789682" />
+      <body name="string98" pos="0.8474657609 0 1.339362104">
+        <inertial pos="0 0 0" mass="1.175250479e-05" diaginertia="2.205994118e-10 2.205994118e-10 4.798939455e-13" />
+        <joint name="pluck98" type="slide" axis="0 1 0" stiffness="2560.789255" damping="4.230901724e-05" />
+        <geom name="string98" type="capsule" size="0.0002474873734 0.008" contype="2" conaffinity="1" solref=".0001 1" solimp=".999 .9999 .00001" priority="1" rgba=".97 .95 .88 1" />
+        <site name="string98_touch" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="string100_bridge" pos="0.8639771739 0 1.329918478" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <site name="string100_nut" pos="0.8639771739 0 1.416907712" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="neck44" type="capsule" size="0.044" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" fromto="0.8474657609 0.05 1.421789682 0.8639771739 0.05 1.438907712" rgba=".33 .095 .055 1" />
+      <geom name="bead44" type="capsule" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.8474657609 0.092 1.421789682 0.8639771739 0.092 1.438907712" />
+      <geom name="pin44" type="cylinder" size="0.0055" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.8639771739 -0.012 1.416907712 0.8639771739 0.101 1.416907712" />
+      <body name="string100" pos="0.8639771739 0 1.361814531">
+        <inertial pos="0 0 0" mass="9.546000177e-06" diaginertia="1.791611373e-10 1.791611373e-10 3.472678723e-13" />
+        <joint name="pluck100" type="slide" axis="0 1 0" stiffness="2620.644867" damping="3.436560064e-05" />
+        <geom name="string100" type="capsule" size="0.0002335969745 0.008" contype="2" conaffinity="1" solref=".0001 1" solimp=".999 .9999 .00001" priority="1" rgba=".97 .95 .88 1" />
+        <site name="string100_touch" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="string101_bridge" pos="0.880488587 0 1.355459239" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <site name="string101_nut" pos="0.880488587 0 1.438520179" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="neck45" type="capsule" size="0.044" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" fromto="0.8639771739 0.05 1.438907712 0.880488587 0.05 1.460520179" rgba=".33 .095 .055 1" />
+      <geom name="bead45" type="capsule" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.8639771739 0.092 1.438907712 0.880488587 0.092 1.460520179" />
+      <geom name="pin45" type="cylinder" size="0.0055" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.880488587 -0.012 1.438520179 0.880488587 0.101 1.438520179" />
+      <body name="string101" pos="0.880488587 0 1.385914917">
+        <inertial pos="0 0 0" mass="8.603337076e-06" diaginertia="1.614602749e-10 1.614602749e-10 2.95409375e-13" />
+        <joint name="pluck101" type="slide" axis="0 1 0" stiffness="2651.095293" damping="3.097201347e-05" />
+        <geom name="string101" type="capsule" size="0.0002269469221 0.008" contype="2" conaffinity="1" solref=".0001 1" solimp=".999 .9999 .00001" priority="1" rgba=".085 .15 .55 1" />
+        <site name="string101_touch" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="string103_bridge" pos="0.897 0 1.381" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <site name="string103_nut" pos="0.897 0 1.456728526" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="neck46" type="capsule" size="0.044" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" fromto="0.880488587 0.05 1.460520179 0.897 0.05 1.478728526" rgba=".33 .095 .055 1" />
+      <geom name="bead46" type="capsule" size="0.005" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.880488587 0.092 1.460520179 0.897 0.092 1.478728526" />
+      <geom name="pin46" type="cylinder" size="0.0055" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0.897 -0.012 1.456728526 0.897 0.101 1.456728526" />
+      <body name="string103" pos="0.897 0 1.408767126">
+        <inertial pos="0 0 0" mass="6.988081157e-06" diaginertia="1.311334059e-10 1.311334059e-10 2.137684505e-13" />
+        <joint name="pluck103" type="slide" axis="0 1 0" stiffness="2713.061708" damping="2.515709216e-05" />
+        <geom name="string103" type="capsule" size="0.0002142093701 0.008" contype="2" conaffinity="1" solref=".0001 1" solimp=".999 .9999 .00001" priority="1" rgba=".97 .95 .88 1" />
+        <site name="string103_touch" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <geom name="shoulder" type="capsule" size="0.04" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" fromto="0.897 0.05 1.478728526 0.944 0.05 1.34" rgba=".33 .095 .055 1" />
+      <inertial pos="0.32 0 0.82" mass="38.20746354" diaginertia="12.09711975 14.31792857 4.147101772" />
+    </body>
+  </worldbody>
+  <asset>
+    <mesh name="soundbox" vertex="0.118 -0.275 0.155 0.118 0.275 0.155 0.328 -0.275 0.0185 0.328 0.275 0.0185 0.897 -0.056 1.36 0.897 0.056 1.36 0.997 -0.056 1.295 0.997 0.056 1.295" />
+    <mesh name="soundboard" vertex="0.118 -0.275 0.155 0.118 0.275 0.155 0.109 -0.275 0.16085 0.109 0.275 0.16085 0.897 -0.056 1.36 0.897 0.056 1.36 0.888 -0.056 1.36585 0.888 0.056 1.36585" />
+  </asset>
+  <tendon>
+    <spatial name="string24" width="0.0017" rgba=".70 .055 .045 1">
+      <site site="string24_bridge" />
+      <site site="string24_touch" />
+      <site site="string24_nut" />
+    </spatial>
+    <spatial name="string26" width="0.001640909091" rgba=".68 .70 .74 1">
+      <site site="string26_bridge" />
+      <site site="string26_touch" />
+      <site site="string26_nut" />
+    </spatial>
+    <spatial name="string28" width="0.001581818182" rgba=".68 .70 .74 1">
+      <site site="string28_bridge" />
+      <site site="string28_touch" />
+      <site site="string28_nut" />
+    </spatial>
+    <spatial name="string29" width="0.001522727273" rgba=".085 .15 .55 1">
+      <site site="string29_bridge" />
+      <site site="string29_touch" />
+      <site site="string29_nut" />
+    </spatial>
+    <spatial name="string31" width="0.001463636364" rgba=".68 .70 .74 1">
+      <site site="string31_bridge" />
+      <site site="string31_touch" />
+      <site site="string31_nut" />
+    </spatial>
+    <spatial name="string33" width="0.001404545455" rgba=".68 .70 .74 1">
+      <site site="string33_bridge" />
+      <site site="string33_touch" />
+      <site site="string33_nut" />
+    </spatial>
+    <spatial name="string35" width="0.001345454545" rgba=".68 .70 .74 1">
+      <site site="string35_bridge" />
+      <site site="string35_touch" />
+      <site site="string35_nut" />
+    </spatial>
+    <spatial name="string36" width="0.001286363636" rgba=".70 .055 .045 1">
+      <site site="string36_bridge" />
+      <site site="string36_touch" />
+      <site site="string36_nut" />
+    </spatial>
+    <spatial name="string38" width="0.001227272727" rgba=".68 .70 .74 1">
+      <site site="string38_bridge" />
+      <site site="string38_touch" />
+      <site site="string38_nut" />
+    </spatial>
+    <spatial name="string40" width="0.001168181818" rgba=".68 .70 .74 1">
+      <site site="string40_bridge" />
+      <site site="string40_touch" />
+      <site site="string40_nut" />
+    </spatial>
+    <spatial name="string41" width="0.001109090909" rgba=".085 .15 .55 1">
+      <site site="string41_bridge" />
+      <site site="string41_touch" />
+      <site site="string41_nut" />
+    </spatial>
+    <spatial name="string43" width="0.00105" rgba=".68 .70 .74 1">
+      <site site="string43_bridge" />
+      <site site="string43_touch" />
+      <site site="string43_nut" />
+    </spatial>
+    <spatial name="string45" width="0.001132245643" rgba=".97 .95 .88 1">
+      <site site="string45_bridge" />
+      <site site="string45_touch" />
+      <site site="string45_nut" />
+    </spatial>
+    <spatial name="string47" width="0.001068697578" rgba=".97 .95 .88 1">
+      <site site="string47_bridge" />
+      <site site="string47_touch" />
+      <site site="string47_nut" />
+    </spatial>
+    <spatial name="string48" width="0.001038273832" rgba=".70 .055 .045 1">
+      <site site="string48_bridge" />
+      <site site="string48_touch" />
+      <site site="string48_nut" />
+    </spatial>
+    <spatial name="string50" width="0.00098" rgba=".97 .95 .88 1">
+      <site site="string50_bridge" />
+      <site site="string50_touch" />
+      <site site="string50_nut" />
+    </spatial>
+    <spatial name="string52" width="0.0009175133365" rgba=".97 .95 .88 1">
+      <site site="string52_bridge" />
+      <site site="string52_touch" />
+      <site site="string52_nut" />
+    </spatial>
+    <spatial name="string53" width="0.0008877803755" rgba=".085 .15 .55 1">
+      <site site="string53_bridge" />
+      <site site="string53_touch" />
+      <site site="string53_nut" />
+    </spatial>
+    <spatial name="string55" width="0.0008311738106" rgba=".97 .95 .88 1">
+      <site site="string55_bridge" />
+      <site site="string55_touch" />
+      <site site="string55_nut" />
+    </spatial>
+    <spatial name="string57" width="0.000778176588" rgba=".97 .95 .88 1">
+      <site site="string57_bridge" />
+      <site site="string57_touch" />
+      <site site="string57_nut" />
+    </spatial>
+    <spatial name="string59" width="0.0007285585691" rgba=".97 .95 .88 1">
+      <site site="string59_bridge" />
+      <site site="string59_touch" />
+      <site site="string59_nut" />
+    </spatial>
+    <spatial name="string60" width="0.0007049488811" rgba=".70 .055 .045 1">
+      <site site="string60_bridge" />
+      <site site="string60_touch" />
+      <site site="string60_nut" />
+    </spatial>
+    <spatial name="string62" width="0.00066" rgba=".97 .95 .88 1">
+      <site site="string62_bridge" />
+      <site site="string62_touch" />
+      <site site="string62_nut" />
+    </spatial>
+    <spatial name="string64" width="0.0006322395245" rgba=".97 .95 .88 1">
+      <site site="string64_bridge" />
+      <site site="string64_touch" />
+      <site site="string64_nut" />
+    </spatial>
+    <spatial name="string65" width="0.0006188002717" rgba=".085 .15 .55 1">
+      <site site="string65_bridge" />
+      <site site="string65_touch" />
+      <site site="string65_nut" />
+    </spatial>
+    <spatial name="string67" width="0.0005927727114" rgba=".97 .95 .88 1">
+      <site site="string67_bridge" />
+      <site site="string67_touch" />
+      <site site="string67_nut" />
+    </spatial>
+    <spatial name="string69" width="0.0005678399048" rgba=".97 .95 .88 1">
+      <site site="string69_bridge" />
+      <site site="string69_touch" />
+      <site site="string69_nut" />
+    </spatial>
+    <spatial name="string71" width="0.0005439558052" rgba=".97 .95 .88 1">
+      <site site="string71_bridge" />
+      <site site="string71_touch" />
+      <site site="string71_nut" />
+    </spatial>
+    <spatial name="string72" width="0.0005323931627" rgba=".70 .055 .045 1">
+      <site site="string72_bridge" />
+      <site site="string72_touch" />
+      <site site="string72_nut" />
+    </spatial>
+    <spatial name="string74" width="0.00051" rgba=".97 .95 .88 1">
+      <site site="string74_bridge" />
+      <site site="string74_touch" />
+      <site site="string74_nut" />
+    </spatial>
+    <spatial name="string76" width="0.0004789826923" rgba=".97 .95 .88 1">
+      <site site="string76_bridge" />
+      <site site="string76_touch" />
+      <site site="string76_nut" />
+    </spatial>
+    <spatial name="string77" width="0.0004641887846" rgba=".085 .15 .55 1">
+      <site site="string77_bridge" />
+      <site site="string77_touch" />
+      <site site="string77_nut" />
+    </spatial>
+    <spatial name="string79" width="0.0004359576349" rgba=".97 .95 .88 1">
+      <site site="string79_bridge" />
+      <site site="string79_touch" />
+      <site site="string79_nut" />
+    </spatial>
+    <spatial name="string81" width="0.0004094434544" rgba=".97 .95 .88 1">
+      <site site="string81_bridge" />
+      <site site="string81_touch" />
+      <site site="string81_nut" />
+    </spatial>
+    <spatial name="string83" width="0.0003845418199" rgba=".97 .95 .88 1">
+      <site site="string83_bridge" />
+      <site site="string83_touch" />
+      <site site="string83_nut" />
+    </spatial>
+    <spatial name="string84" width="0.0003726648225" rgba=".70 .055 .045 1">
+      <site site="string84_bridge" />
+      <site site="string84_touch" />
+      <site site="string84_nut" />
+    </spatial>
+    <spatial name="string86" width="0.00035" rgba=".97 .95 .88 1">
+      <site site="string86_bridge" />
+      <site site="string86_touch" />
+      <site site="string86_nut" />
+    </spatial>
+    <spatial name="string88" width="0.0003303560094" rgba=".97 .95 .88 1">
+      <site site="string88_bridge" />
+      <site site="string88_touch" />
+      <site site="string88_nut" />
+    </spatial>
+    <spatial name="string89" width="0.0003209514151" rgba=".085 .15 .55 1">
+      <site site="string89_bridge" />
+      <site site="string89_touch" />
+      <site site="string89_nut" />
+    </spatial>
+    <spatial name="string91" width="0.0003029377964" rgba=".97 .95 .88 1">
+      <site site="string91_bridge" />
+      <site site="string91_touch" />
+      <site site="string91_nut" />
+    </spatial>
+    <spatial name="string93" width="0.0002859352043" rgba=".97 .95 .88 1">
+      <site site="string93_bridge" />
+      <site site="string93_touch" />
+      <site site="string93_nut" />
+    </spatial>
+    <spatial name="string95" width="0.0002698868944" rgba=".97 .95 .88 1">
+      <site site="string95_bridge" />
+      <site site="string95_touch" />
+      <site site="string95_nut" />
+    </spatial>
+    <spatial name="string96" width="0.0002622037385" rgba=".70 .055 .045 1">
+      <site site="string96_bridge" />
+      <site site="string96_touch" />
+      <site site="string96_nut" />
+    </spatial>
+    <spatial name="string98" width="0.0002474873734" rgba=".97 .95 .88 1">
+      <site site="string98_bridge" />
+      <site site="string98_touch" />
+      <site site="string98_nut" />
+    </spatial>
+    <spatial name="string100" width="0.0002335969745" rgba=".97 .95 .88 1">
+      <site site="string100_bridge" />
+      <site site="string100_touch" />
+      <site site="string100_nut" />
+    </spatial>
+    <spatial name="string101" width="0.0002269469221" rgba=".085 .15 .55 1">
+      <site site="string101_bridge" />
+      <site site="string101_touch" />
+      <site site="string101_nut" />
+    </spatial>
+    <spatial name="string103" width="0.0002142093701" rgba=".97 .95 .88 1">
+      <site site="string103_bridge" />
+      <site site="string103_touch" />
+      <site site="string103_nut" />
+    </spatial>
+  </tendon>
+</mujoco>

@@ -1,0 +1,1198 @@
+<mujoco model="celesta">
+  <compiler angle="radian" />
+  <option timestep="0.0005" integrator="implicitfast" cone="elliptic" impratio="10" />
+  <worldbody>
+    <body name="celesta">
+      <freejoint name="root" />
+      <site name="origin" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <body name="key60" pos="-0.3776 0.284 0.728">
+        <inertial mass="0.105" pos="0 0.02090499135 0" diaginertia="0.005997048313 5.145e-06 0.005997048313" />
+        <joint name="key60" type="hinge" axis="1 0 0" range="0 0.04064646336" damping="0.095256" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <site name="key60_touch" pos="0 -0.252 0.012" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom name="key60" type="box" size="0.0113 0.0245 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.24 0" mass="0" rgba=".97 .95 .88 1" priority="1" />
+        <geom name="key60_tail" type="box" size="0.008175 0.05 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="-0.003125 -0.165 0" mass="0" rgba=".97 .95 .88 1" />
+        <geom name="key60_lever" type="box" size="0.0048 0.155 0.009" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.003125 0.035 0" />
+        <geom name="key60_pin" type="cylinder" size="0.0016 0.015" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.003125 0 0" />
+      </body>
+      <body name="hammer60" pos="-0.3824464286 0.3780474535 0.769">
+        <inertial pos="0 0.15 0" mass="0.009" diaginertia="7.29e-07 5.76e-07 7.29e-07" />
+        <joint name="hammer60" type="hinge" axis="1 0 0" />
+        <geom name="hammer60" type="ellipsoid" size="0.0047 0.01 0.015" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.15 0" rgba=".97 .95 .88 1" />
+        <geom name="hammer60_shank" type="capsule" size="0.002" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0 0 0 0 0.15 0" />
+        <site name="hammer60_crown" pos="0 0.15 0.015" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="strike60" pos="-0.3824464286 0.515 0.832" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="plate60" type="box" size="0.0055 0.1175 0.0025" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="-0.3824464286 0.515 0.8345" mass="0" rgba=".68 .70 .74 1" />
+      <geom name="resonator60" type="box" size="0.005 0.1175 0.053" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.3824464286 0.515 0.898" />
+      <body name="key61" pos="-0.3658 0.284 0.728">
+        <inertial mass="0.105" pos="0 0.01675527839 0" diaginertia="0.003820581613 5.145e-06 0.003820581613" />
+        <joint name="key61" type="hinge" axis="1 0 0" range="0 0.05061203878" damping="0.061206" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <site name="key61_touch" pos="0 -0.202 0.024" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom name="key61" type="box" size="0.00575 0.0475 0.018" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.1675 0.006" mass="0" rgba=".13 .115 .125 1" priority="1" />
+        <geom name="key61_lever" type="box" size="0.0048 0.155 0.009" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0.035 0" />
+        <geom name="key61_pin" type="cylinder" size="0.0016 0.015" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0 0" />
+      </body>
+      <body name="hammer61" pos="-0.3685392857 0.3780474535 0.769">
+        <inertial pos="0 0.15 0" mass="0.009" diaginertia="7.29e-07 5.76e-07 7.29e-07" />
+        <joint name="hammer61" type="hinge" axis="1 0 0" />
+        <geom name="hammer61" type="ellipsoid" size="0.0047 0.01 0.015" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.15 0" rgba=".97 .95 .88 1" />
+        <geom name="hammer61_shank" type="capsule" size="0.002" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0 0 0 0 0.15 0" />
+        <site name="hammer61_crown" pos="0 0.15 0.015" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="strike61" pos="-0.3685392857 0.515 0.832" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="plate61" type="box" size="0.0055 0.1141550031 0.0025" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="-0.3685392857 0.515 0.8345" mass="0" rgba=".68 .70 .74 1" />
+      <geom name="resonator61" type="box" size="0.005 0.1141550031 0.053" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.3685392857 0.515 0.898" />
+      <body name="key62" pos="-0.354 0.284 0.728">
+        <inertial mass="0.105" pos="0 0.02090499135 0" diaginertia="0.005997048313 5.145e-06 0.005997048313" />
+        <joint name="key62" type="hinge" axis="1 0 0" range="0 0.04064646336" damping="0.095256" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <site name="key62_touch" pos="0 -0.252 0.012" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom name="key62" type="box" size="0.0113 0.0245 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.24 0" mass="0" rgba=".97 .95 .88 1" priority="1" />
+        <geom name="key62_tail" type="box" size="0.00505 0.05 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.165 0" mass="0" rgba=".97 .95 .88 1" />
+        <geom name="key62_lever" type="box" size="0.0048 0.155 0.009" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0.035 0" />
+        <geom name="key62_pin" type="cylinder" size="0.0016 0.015" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0 0" />
+      </body>
+      <body name="hammer62" pos="-0.3546321429 0.3780474535 0.769">
+        <inertial pos="0 0.15 0" mass="0.009" diaginertia="7.29e-07 5.76e-07 7.29e-07" />
+        <joint name="hammer62" type="hinge" axis="1 0 0" />
+        <geom name="hammer62" type="ellipsoid" size="0.0047 0.01 0.015" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.15 0" rgba=".97 .95 .88 1" />
+        <geom name="hammer62_shank" type="capsule" size="0.002" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0 0 0 0 0.15 0" />
+        <site name="hammer62_crown" pos="0 0.15 0.015" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="strike62" pos="-0.3546321429 0.515 0.832" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="plate62" type="box" size="0.0055 0.1109052317 0.0025" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="-0.3546321429 0.515 0.8345" mass="0" rgba=".68 .70 .74 1" />
+      <geom name="resonator62" type="box" size="0.005 0.1109052317 0.053" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.3546321429 0.515 0.898" />
+      <body name="key63" pos="-0.3422 0.284 0.728">
+        <inertial mass="0.105" pos="0 0.01675527839 0" diaginertia="0.003820581613 5.145e-06 0.003820581613" />
+        <joint name="key63" type="hinge" axis="1 0 0" range="0 0.05061203878" damping="0.061206" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <site name="key63_touch" pos="0 -0.202 0.024" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom name="key63" type="box" size="0.00575 0.0475 0.018" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.1675 0.006" mass="0" rgba=".13 .115 .125 1" priority="1" />
+        <geom name="key63_lever" type="box" size="0.0048 0.155 0.009" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0.035 0" />
+        <geom name="key63_pin" type="cylinder" size="0.0016 0.015" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0 0" />
+      </body>
+      <body name="hammer63" pos="-0.340725 0.3780474535 0.769">
+        <inertial pos="0 0.15 0" mass="0.009" diaginertia="7.29e-07 5.76e-07 7.29e-07" />
+        <joint name="hammer63" type="hinge" axis="1 0 0" />
+        <geom name="hammer63" type="ellipsoid" size="0.0047 0.01 0.015" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.15 0" rgba=".97 .95 .88 1" />
+        <geom name="hammer63_shank" type="capsule" size="0.002" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0 0 0 0 0.15 0" />
+        <site name="hammer63_crown" pos="0 0.15 0.015" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="strike63" pos="-0.340725 0.515 0.832" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="plate63" type="box" size="0.0055 0.1077479751 0.0025" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="-0.340725 0.515 0.8345" mass="0" rgba=".68 .70 .74 1" />
+      <geom name="resonator63" type="box" size="0.005 0.1077479751 0.053" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.340725 0.515 0.898" />
+      <body name="key64" pos="-0.3304 0.284 0.728">
+        <inertial mass="0.105" pos="0 0.02090499135 0" diaginertia="0.005997048313 5.145e-06 0.005997048313" />
+        <joint name="key64" type="hinge" axis="1 0 0" range="0 0.04064646336" damping="0.095256" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <site name="key64_touch" pos="0 -0.252 0.012" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom name="key64" type="box" size="0.0113 0.0245 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.24 0" mass="0" rgba=".97 .95 .88 1" priority="1" />
+        <geom name="key64_tail" type="box" size="0.008175 0.05 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0.003125 -0.165 0" mass="0" rgba=".97 .95 .88 1" />
+        <geom name="key64_lever" type="box" size="0.0048 0.155 0.009" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.003125 0.035 0" />
+        <geom name="key64_pin" type="cylinder" size="0.0016 0.015" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.003125 0 0" />
+      </body>
+      <body name="hammer64" pos="-0.3268178571 0.3780474535 0.769">
+        <inertial pos="0 0.15 0" mass="0.009" diaginertia="7.29e-07 5.76e-07 7.29e-07" />
+        <joint name="hammer64" type="hinge" axis="1 0 0" />
+        <geom name="hammer64" type="ellipsoid" size="0.0047 0.01 0.015" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.15 0" rgba=".97 .95 .88 1" />
+        <geom name="hammer64_shank" type="capsule" size="0.002" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0 0 0 0 0.15 0" />
+        <site name="hammer64_crown" pos="0 0.15 0.015" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="strike64" pos="-0.3268178571 0.515 0.832" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="plate64" type="box" size="0.0055 0.1046805994 0.0025" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="-0.3268178571 0.515 0.8345" mass="0" rgba=".68 .70 .74 1" />
+      <geom name="resonator64" type="box" size="0.005 0.1046805994 0.053" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.3268178571 0.515 0.898" />
+      <body name="key65" pos="-0.3068 0.284 0.728">
+        <inertial mass="0.105" pos="0 0.02090499135 0" diaginertia="0.005997048313 5.145e-06 0.005997048313" />
+        <joint name="key65" type="hinge" axis="1 0 0" range="0 0.04064646336" damping="0.095256" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <site name="key65_touch" pos="0 -0.252 0.012" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom name="key65" type="box" size="0.0113 0.0245 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.24 0" mass="0" rgba=".97 .95 .88 1" priority="1" />
+        <geom name="key65_tail" type="box" size="0.008175 0.05 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="-0.003125 -0.165 0" mass="0" rgba=".97 .95 .88 1" />
+        <geom name="key65_lever" type="box" size="0.0048 0.155 0.009" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.003125 0.035 0" />
+        <geom name="key65_pin" type="cylinder" size="0.0016 0.015" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.003125 0 0" />
+      </body>
+      <body name="hammer65" pos="-0.3129107143 0.3780474535 0.769">
+        <inertial pos="0 0.15 0" mass="0.009" diaginertia="7.29e-07 5.76e-07 7.29e-07" />
+        <joint name="hammer65" type="hinge" axis="1 0 0" />
+        <geom name="hammer65" type="ellipsoid" size="0.0047 0.01 0.015" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.15 0" rgba=".97 .95 .88 1" />
+        <geom name="hammer65_shank" type="capsule" size="0.002" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0 0 0 0 0.15 0" />
+        <site name="hammer65_crown" pos="0 0.15 0.015" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="strike65" pos="-0.3129107143 0.515 0.832" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="plate65" type="box" size="0.0055 0.1017005459 0.0025" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="-0.3129107143 0.515 0.8345" mass="0" rgba=".68 .70 .74 1" />
+      <geom name="resonator65" type="box" size="0.005 0.1017005459 0.053" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.3129107143 0.515 0.898" />
+      <body name="key66" pos="-0.295 0.284 0.728">
+        <inertial mass="0.105" pos="0 0.01675527839 0" diaginertia="0.003820581613 5.145e-06 0.003820581613" />
+        <joint name="key66" type="hinge" axis="1 0 0" range="0 0.05061203878" damping="0.061206" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <site name="key66_touch" pos="0 -0.202 0.024" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom name="key66" type="box" size="0.00575 0.0475 0.018" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.1675 0.006" mass="0" rgba=".13 .115 .125 1" priority="1" />
+        <geom name="key66_lever" type="box" size="0.0048 0.155 0.009" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0.035 0" />
+        <geom name="key66_pin" type="cylinder" size="0.0016 0.015" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0 0" />
+      </body>
+      <body name="hammer66" pos="-0.2990035714 0.3780474535 0.769">
+        <inertial pos="0 0.15 0" mass="0.009" diaginertia="7.29e-07 5.76e-07 7.29e-07" />
+        <joint name="hammer66" type="hinge" axis="1 0 0" />
+        <geom name="hammer66" type="ellipsoid" size="0.0047 0.01 0.015" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.15 0" rgba=".97 .95 .88 1" />
+        <geom name="hammer66_shank" type="capsule" size="0.002" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0 0 0 0 0.15 0" />
+        <site name="hammer66_crown" pos="0 0.15 0.015" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="strike66" pos="-0.2990035714 0.515 0.832" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="plate66" type="box" size="0.0055 0.09880532879 0.0025" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="-0.2990035714 0.515 0.8345" mass="0" rgba=".68 .70 .74 1" />
+      <geom name="resonator66" type="box" size="0.005 0.09880532879 0.053" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.2990035714 0.515 0.898" />
+      <body name="key67" pos="-0.2832 0.284 0.728">
+        <inertial mass="0.105" pos="0 0.02090499135 0" diaginertia="0.005997048313 5.145e-06 0.005997048313" />
+        <joint name="key67" type="hinge" axis="1 0 0" range="0 0.04064646336" damping="0.095256" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <site name="key67_touch" pos="0 -0.252 0.012" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom name="key67" type="box" size="0.0113 0.0245 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.24 0" mass="0" rgba=".97 .95 .88 1" priority="1" />
+        <geom name="key67_tail" type="box" size="0.00505 0.05 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.165 0" mass="0" rgba=".97 .95 .88 1" />
+        <geom name="key67_lever" type="box" size="0.0048 0.155 0.009" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0.035 0" />
+        <geom name="key67_pin" type="cylinder" size="0.0016 0.015" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0 0" />
+      </body>
+      <body name="hammer67" pos="-0.2850964286 0.3780474535 0.769">
+        <inertial pos="0 0.15 0" mass="0.009" diaginertia="7.29e-07 5.76e-07 7.29e-07" />
+        <joint name="hammer67" type="hinge" axis="1 0 0" />
+        <geom name="hammer67" type="ellipsoid" size="0.0047 0.01 0.015" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.15 0" rgba=".97 .95 .88 1" />
+        <geom name="hammer67_shank" type="capsule" size="0.002" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0 0 0 0 0.15 0" />
+        <site name="hammer67_crown" pos="0 0.15 0.015" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="strike67" pos="-0.2850964286 0.515 0.832" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="plate67" type="box" size="0.0055 0.09599253288 0.0025" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="-0.2850964286 0.515 0.8345" mass="0" rgba=".68 .70 .74 1" />
+      <geom name="resonator67" type="box" size="0.005 0.09599253288 0.053" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.2850964286 0.515 0.898" />
+      <body name="key68" pos="-0.2714 0.284 0.728">
+        <inertial mass="0.105" pos="0 0.01675527839 0" diaginertia="0.003820581613 5.145e-06 0.003820581613" />
+        <joint name="key68" type="hinge" axis="1 0 0" range="0 0.05061203878" damping="0.061206" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <site name="key68_touch" pos="0 -0.202 0.024" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom name="key68" type="box" size="0.00575 0.0475 0.018" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.1675 0.006" mass="0" rgba=".13 .115 .125 1" priority="1" />
+        <geom name="key68_lever" type="box" size="0.0048 0.155 0.009" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0.035 0" />
+        <geom name="key68_pin" type="cylinder" size="0.0016 0.015" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0 0" />
+      </body>
+      <body name="hammer68" pos="-0.2711892857 0.3780474535 0.769">
+        <inertial pos="0 0.15 0" mass="0.009" diaginertia="7.29e-07 5.76e-07 7.29e-07" />
+        <joint name="hammer68" type="hinge" axis="1 0 0" />
+        <geom name="hammer68" type="ellipsoid" size="0.0047 0.01 0.015" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.15 0" rgba=".97 .95 .88 1" />
+        <geom name="hammer68_shank" type="capsule" size="0.002" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0 0 0 0 0.15 0" />
+        <site name="hammer68_crown" pos="0 0.15 0.015" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="strike68" pos="-0.2711892857 0.515 0.832" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="plate68" type="box" size="0.0055 0.0932598118 0.0025" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="-0.2711892857 0.515 0.8345" mass="0" rgba=".68 .70 .74 1" />
+      <geom name="resonator68" type="box" size="0.005 0.0932598118 0.053" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.2711892857 0.515 0.898" />
+      <body name="key69" pos="-0.2596 0.284 0.728">
+        <inertial mass="0.105" pos="0 0.02090499135 0" diaginertia="0.005997048313 5.145e-06 0.005997048313" />
+        <joint name="key69" type="hinge" axis="1 0 0" range="0 0.04064646336" damping="0.095256" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <site name="key69_touch" pos="0 -0.252 0.012" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom name="key69" type="box" size="0.0113 0.0245 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.24 0" mass="0" rgba=".97 .95 .88 1" priority="1" />
+        <geom name="key69_tail" type="box" size="0.00505 0.05 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.165 0" mass="0" rgba=".97 .95 .88 1" />
+        <geom name="key69_lever" type="box" size="0.0048 0.155 0.009" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0.035 0" />
+        <geom name="key69_pin" type="cylinder" size="0.0016 0.015" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0 0" />
+      </body>
+      <body name="hammer69" pos="-0.2572821429 0.3780474535 0.769">
+        <inertial pos="0 0.15 0" mass="0.009" diaginertia="7.29e-07 5.76e-07 7.29e-07" />
+        <joint name="hammer69" type="hinge" axis="1 0 0" />
+        <geom name="hammer69" type="ellipsoid" size="0.0047 0.01 0.015" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.15 0" rgba=".97 .95 .88 1" />
+        <geom name="hammer69_shank" type="capsule" size="0.002" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0 0 0 0 0.15 0" />
+        <site name="hammer69_crown" pos="0 0.15 0.015" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="strike69" pos="-0.2572821429 0.515 0.832" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="plate69" type="box" size="0.0055 0.09060488599 0.0025" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="-0.2572821429 0.515 0.8345" mass="0" rgba=".68 .70 .74 1" />
+      <geom name="resonator69" type="box" size="0.005 0.09060488599 0.053" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.2572821429 0.515 0.898" />
+      <body name="key70" pos="-0.2478 0.284 0.728">
+        <inertial mass="0.105" pos="0 0.01675527839 0" diaginertia="0.003820581613 5.145e-06 0.003820581613" />
+        <joint name="key70" type="hinge" axis="1 0 0" range="0 0.05061203878" damping="0.061206" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <site name="key70_touch" pos="0 -0.202 0.024" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom name="key70" type="box" size="0.00575 0.0475 0.018" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.1675 0.006" mass="0" rgba=".13 .115 .125 1" priority="1" />
+        <geom name="key70_lever" type="box" size="0.0048 0.155 0.009" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0.035 0" />
+        <geom name="key70_pin" type="cylinder" size="0.0016 0.015" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0 0" />
+      </body>
+      <body name="hammer70" pos="-0.243375 0.3780474535 0.769">
+        <inertial pos="0 0.15 0" mass="0.009" diaginertia="7.29e-07 5.76e-07 7.29e-07" />
+        <joint name="hammer70" type="hinge" axis="1 0 0" />
+        <geom name="hammer70" type="ellipsoid" size="0.0047 0.01 0.015" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.15 0" rgba=".97 .95 .88 1" />
+        <geom name="hammer70_shank" type="capsule" size="0.002" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0 0 0 0 0.15 0" />
+        <site name="hammer70_crown" pos="0 0.15 0.015" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="strike70" pos="-0.243375 0.515 0.832" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="plate70" type="box" size="0.0055 0.08802554077 0.0025" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="-0.243375 0.515 0.8345" mass="0" rgba=".68 .70 .74 1" />
+      <geom name="resonator70" type="box" size="0.005 0.08802554077 0.053" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.243375 0.515 0.898" />
+      <body name="key71" pos="-0.236 0.284 0.728">
+        <inertial mass="0.105" pos="0 0.02090499135 0" diaginertia="0.005997048313 5.145e-06 0.005997048313" />
+        <joint name="key71" type="hinge" axis="1 0 0" range="0 0.04064646336" damping="0.095256" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <site name="key71_touch" pos="0 -0.252 0.012" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom name="key71" type="box" size="0.0113 0.0245 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.24 0" mass="0" rgba=".97 .95 .88 1" priority="1" />
+        <geom name="key71_tail" type="box" size="0.008175 0.05 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0.003125 -0.165 0" mass="0" rgba=".97 .95 .88 1" />
+        <geom name="key71_lever" type="box" size="0.0048 0.155 0.009" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.003125 0.035 0" />
+        <geom name="key71_pin" type="cylinder" size="0.0016 0.015" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.003125 0 0" />
+      </body>
+      <body name="hammer71" pos="-0.2294678571 0.3780474535 0.769">
+        <inertial pos="0 0.15 0" mass="0.009" diaginertia="7.29e-07 5.76e-07 7.29e-07" />
+        <joint name="hammer71" type="hinge" axis="1 0 0" />
+        <geom name="hammer71" type="ellipsoid" size="0.0047 0.01 0.015" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.15 0" rgba=".97 .95 .88 1" />
+        <geom name="hammer71_shank" type="capsule" size="0.002" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0 0 0 0 0.15 0" />
+        <site name="hammer71_crown" pos="0 0.15 0.015" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="strike71" pos="-0.2294678571 0.515 0.832" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="plate71" type="box" size="0.0055 0.08551962449 0.0025" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="-0.2294678571 0.515 0.8345" mass="0" rgba=".68 .70 .74 1" />
+      <geom name="resonator71" type="box" size="0.005 0.08551962449 0.053" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.2294678571 0.515 0.898" />
+      <body name="key72" pos="-0.2124 0.284 0.728">
+        <inertial mass="0.105" pos="0 0.01490045734 0" diaginertia="0.006019622792 5.145e-06 0.006019622792" />
+        <joint name="key72" type="hinge" axis="1 0 0" range="0 0.04064646336" damping="0.095256" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <site name="key72_touch" pos="0 -0.252 0.012" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom name="key72" type="box" size="0.0113 0.0245 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.24 0" mass="0" rgba=".97 .95 .88 1" priority="1" />
+        <geom name="key72_tail" type="box" size="0.008175 0.05 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="-0.003125 -0.165 0" mass="0" rgba=".97 .95 .88 1" />
+        <geom name="key72_lever" type="box" size="0.0048 0.155 0.009" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.003125 0.035 0" />
+        <geom name="key72_pin" type="cylinder" size="0.0016 0.015" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.003125 0 0" />
+      </body>
+      <body name="hammer72" pos="-0.2155607143 0.3780474535 0.769">
+        <inertial pos="0 0.15 0" mass="0.009" diaginertia="7.29e-07 5.76e-07 7.29e-07" />
+        <joint name="hammer72" type="hinge" axis="1 0 0" />
+        <geom name="hammer72" type="ellipsoid" size="0.0047 0.01 0.015" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.15 0" rgba=".97 .95 .88 1" />
+        <geom name="hammer72_shank" type="capsule" size="0.002" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0 0 0 0 0.15 0" />
+        <site name="hammer72_crown" pos="0 0.15 0.015" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="strike72" pos="-0.2155607143 0.515 0.832" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="plate72" type="box" size="0.0055 0.08308504679 0.0025" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="-0.2155607143 0.515 0.8345" mass="0" rgba=".68 .70 .74 1" />
+      <geom name="resonator72" type="box" size="0.005 0.08308504679 0.053" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.2155607143 0.515 0.898" />
+      <body name="key73" pos="-0.2006 0.284 0.728">
+        <inertial mass="0.105" pos="0 0.01193445024 0" diaginertia="0.00383510398 5.145e-06 0.00383510398" />
+        <joint name="key73" type="hinge" axis="1 0 0" range="0 0.05061203878" damping="0.061206" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <site name="key73_touch" pos="0 -0.202 0.024" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom name="key73" type="box" size="0.00575 0.0475 0.018" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.1675 0.006" mass="0" rgba=".13 .115 .125 1" priority="1" />
+        <geom name="key73_lever" type="box" size="0.0048 0.155 0.009" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0.035 0" />
+        <geom name="key73_pin" type="cylinder" size="0.0016 0.015" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0 0" />
+      </body>
+      <body name="hammer73" pos="-0.2016535714 0.3780474535 0.769">
+        <inertial pos="0 0.15 0" mass="0.009" diaginertia="7.29e-07 5.76e-07 7.29e-07" />
+        <joint name="hammer73" type="hinge" axis="1 0 0" />
+        <geom name="hammer73" type="ellipsoid" size="0.0047 0.01 0.015" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.15 0" rgba=".97 .95 .88 1" />
+        <geom name="hammer73_shank" type="capsule" size="0.002" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0 0 0 0 0.15 0" />
+        <site name="hammer73_crown" pos="0 0.15 0.015" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="strike73" pos="-0.2016535714 0.515 0.832" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="plate73" type="box" size="0.0055 0.08071977679 0.0025" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="-0.2016535714 0.515 0.8345" mass="0" rgba=".68 .70 .74 1" />
+      <geom name="resonator73" type="box" size="0.005 0.08071977679 0.053" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.2016535714 0.515 0.898" />
+      <body name="key74" pos="-0.1888 0.284 0.728">
+        <inertial mass="0.105" pos="0 0.01490045734 0" diaginertia="0.006019622792 5.145e-06 0.006019622792" />
+        <joint name="key74" type="hinge" axis="1 0 0" range="0 0.04064646336" damping="0.095256" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <site name="key74_touch" pos="0 -0.252 0.012" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom name="key74" type="box" size="0.0113 0.0245 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.24 0" mass="0" rgba=".97 .95 .88 1" priority="1" />
+        <geom name="key74_tail" type="box" size="0.00505 0.05 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.165 0" mass="0" rgba=".97 .95 .88 1" />
+        <geom name="key74_lever" type="box" size="0.0048 0.155 0.009" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0.035 0" />
+        <geom name="key74_pin" type="cylinder" size="0.0016 0.015" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0 0" />
+      </body>
+      <body name="hammer74" pos="-0.1877464286 0.3780474535 0.769">
+        <inertial pos="0 0.15 0" mass="0.009" diaginertia="7.29e-07 5.76e-07 7.29e-07" />
+        <joint name="hammer74" type="hinge" axis="1 0 0" />
+        <geom name="hammer74" type="ellipsoid" size="0.0047 0.01 0.015" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.15 0" rgba=".97 .95 .88 1" />
+        <geom name="hammer74_shank" type="capsule" size="0.002" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0 0 0 0 0.15 0" />
+        <site name="hammer74_crown" pos="0 0.15 0.015" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="strike74" pos="-0.1877464286 0.515 0.832" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="plate74" type="box" size="0.0055 0.07842184143 0.0025" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="-0.1877464286 0.515 0.8345" mass="0" rgba=".68 .70 .74 1" />
+      <geom name="resonator74" type="box" size="0.005 0.07842184143 0.053" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.1877464286 0.515 0.898" />
+      <body name="key75" pos="-0.177 0.284 0.728">
+        <inertial mass="0.105" pos="0 0.01193445024 0" diaginertia="0.00383510398 5.145e-06 0.00383510398" />
+        <joint name="key75" type="hinge" axis="1 0 0" range="0 0.05061203878" damping="0.061206" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <site name="key75_touch" pos="0 -0.202 0.024" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom name="key75" type="box" size="0.00575 0.0475 0.018" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.1675 0.006" mass="0" rgba=".13 .115 .125 1" priority="1" />
+        <geom name="key75_lever" type="box" size="0.0048 0.155 0.009" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0.035 0" />
+        <geom name="key75_pin" type="cylinder" size="0.0016 0.015" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0 0" />
+      </body>
+      <body name="hammer75" pos="-0.1738392857 0.3780474535 0.769">
+        <inertial pos="0 0.15 0" mass="0.009" diaginertia="7.29e-07 5.76e-07 7.29e-07" />
+        <joint name="hammer75" type="hinge" axis="1 0 0" />
+        <geom name="hammer75" type="ellipsoid" size="0.0047 0.01 0.015" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.15 0" rgba=".97 .95 .88 1" />
+        <geom name="hammer75_shank" type="capsule" size="0.002" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0 0 0 0 0.15 0" />
+        <site name="hammer75_crown" pos="0 0.15 0.015" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="strike75" pos="-0.1738392857 0.515 0.832" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="plate75" type="box" size="0.0055 0.07618932384 0.0025" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="-0.1738392857 0.515 0.8345" mass="0" rgba=".68 .70 .74 1" />
+      <geom name="resonator75" type="box" size="0.005 0.07618932384 0.053" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.1738392857 0.515 0.898" />
+      <body name="key76" pos="-0.1652 0.284 0.728">
+        <inertial mass="0.105" pos="0 0.01490045734 0" diaginertia="0.006019622792 5.145e-06 0.006019622792" />
+        <joint name="key76" type="hinge" axis="1 0 0" range="0 0.04064646336" damping="0.095256" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <site name="key76_touch" pos="0 -0.252 0.012" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom name="key76" type="box" size="0.0113 0.0245 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.24 0" mass="0" rgba=".97 .95 .88 1" priority="1" />
+        <geom name="key76_tail" type="box" size="0.008175 0.05 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0.003125 -0.165 0" mass="0" rgba=".97 .95 .88 1" />
+        <geom name="key76_lever" type="box" size="0.0048 0.155 0.009" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.003125 0.035 0" />
+        <geom name="key76_pin" type="cylinder" size="0.0016 0.015" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.003125 0 0" />
+      </body>
+      <body name="hammer76" pos="-0.1599321429 0.3780474535 0.769">
+        <inertial pos="0 0.15 0" mass="0.009" diaginertia="7.29e-07 5.76e-07 7.29e-07" />
+        <joint name="hammer76" type="hinge" axis="1 0 0" />
+        <geom name="hammer76" type="ellipsoid" size="0.0047 0.01 0.015" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.15 0" rgba=".97 .95 .88 1" />
+        <geom name="hammer76_shank" type="capsule" size="0.002" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0 0 0 0 0.15 0" />
+        <site name="hammer76_crown" pos="0 0.15 0.015" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="strike76" pos="-0.1599321429 0.515 0.832" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="plate76" type="box" size="0.0055 0.07402036168 0.0025" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="-0.1599321429 0.515 0.8345" mass="0" rgba=".68 .70 .74 1" />
+      <geom name="resonator76" type="box" size="0.005 0.07402036168 0.053" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.1599321429 0.515 0.898" />
+      <body name="key77" pos="-0.1416 0.284 0.728">
+        <inertial mass="0.105" pos="0 0.01490045734 0" diaginertia="0.006019622792 5.145e-06 0.006019622792" />
+        <joint name="key77" type="hinge" axis="1 0 0" range="0 0.04064646336" damping="0.095256" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <site name="key77_touch" pos="0 -0.252 0.012" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom name="key77" type="box" size="0.0113 0.0245 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.24 0" mass="0" rgba=".97 .95 .88 1" priority="1" />
+        <geom name="key77_tail" type="box" size="0.008175 0.05 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="-0.003125 -0.165 0" mass="0" rgba=".97 .95 .88 1" />
+        <geom name="key77_lever" type="box" size="0.0048 0.155 0.009" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.003125 0.035 0" />
+        <geom name="key77_pin" type="cylinder" size="0.0016 0.015" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.003125 0 0" />
+      </body>
+      <body name="hammer77" pos="-0.146025 0.3780474535 0.769">
+        <inertial pos="0 0.15 0" mass="0.009" diaginertia="7.29e-07 5.76e-07 7.29e-07" />
+        <joint name="hammer77" type="hinge" axis="1 0 0" />
+        <geom name="hammer77" type="ellipsoid" size="0.0047 0.01 0.015" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.15 0" rgba=".97 .95 .88 1" />
+        <geom name="hammer77_shank" type="capsule" size="0.002" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0 0 0 0 0.15 0" />
+        <site name="hammer77_crown" pos="0 0.15 0.015" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="strike77" pos="-0.146025 0.515 0.832" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="plate77" type="box" size="0.0055 0.07191314567 0.0025" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="-0.146025 0.515 0.8345" mass="0" rgba=".68 .70 .74 1" />
+      <geom name="resonator77" type="box" size="0.005 0.07191314567 0.053" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.146025 0.515 0.898" />
+      <body name="key78" pos="-0.1298 0.284 0.728">
+        <inertial mass="0.105" pos="0 0.01193445024 0" diaginertia="0.00383510398 5.145e-06 0.00383510398" />
+        <joint name="key78" type="hinge" axis="1 0 0" range="0 0.05061203878" damping="0.061206" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <site name="key78_touch" pos="0 -0.202 0.024" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom name="key78" type="box" size="0.00575 0.0475 0.018" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.1675 0.006" mass="0" rgba=".13 .115 .125 1" priority="1" />
+        <geom name="key78_lever" type="box" size="0.0048 0.155 0.009" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0.035 0" />
+        <geom name="key78_pin" type="cylinder" size="0.0016 0.015" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0 0" />
+      </body>
+      <body name="hammer78" pos="-0.1321178571 0.3780474535 0.769">
+        <inertial pos="0 0.15 0" mass="0.009" diaginertia="7.29e-07 5.76e-07 7.29e-07" />
+        <joint name="hammer78" type="hinge" axis="1 0 0" />
+        <geom name="hammer78" type="ellipsoid" size="0.0047 0.01 0.015" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.15 0" rgba=".97 .95 .88 1" />
+        <geom name="hammer78_shank" type="capsule" size="0.002" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0 0 0 0 0.15 0" />
+        <site name="hammer78_crown" pos="0 0.15 0.015" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="strike78" pos="-0.1321178571 0.515 0.832" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="plate78" type="box" size="0.0055 0.06986591801 0.0025" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="-0.1321178571 0.515 0.8345" mass="0" rgba=".68 .70 .74 1" />
+      <geom name="resonator78" type="box" size="0.005 0.06986591801 0.053" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.1321178571 0.515 0.898" />
+      <body name="key79" pos="-0.118 0.284 0.728">
+        <inertial mass="0.105" pos="0 0.01490045734 0" diaginertia="0.006019622792 5.145e-06 0.006019622792" />
+        <joint name="key79" type="hinge" axis="1 0 0" range="0 0.04064646336" damping="0.095256" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <site name="key79_touch" pos="0 -0.252 0.012" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom name="key79" type="box" size="0.0113 0.0245 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.24 0" mass="0" rgba=".97 .95 .88 1" priority="1" />
+        <geom name="key79_tail" type="box" size="0.00505 0.05 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.165 0" mass="0" rgba=".97 .95 .88 1" />
+        <geom name="key79_lever" type="box" size="0.0048 0.155 0.009" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0.035 0" />
+        <geom name="key79_pin" type="cylinder" size="0.0016 0.015" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0 0" />
+      </body>
+      <body name="hammer79" pos="-0.1182107143 0.3780474535 0.769">
+        <inertial pos="0 0.15 0" mass="0.009" diaginertia="7.29e-07 5.76e-07 7.29e-07" />
+        <joint name="hammer79" type="hinge" axis="1 0 0" />
+        <geom name="hammer79" type="ellipsoid" size="0.0047 0.01 0.015" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.15 0" rgba=".97 .95 .88 1" />
+        <geom name="hammer79_shank" type="capsule" size="0.002" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0 0 0 0 0.15 0" />
+        <site name="hammer79_crown" pos="0 0.15 0.015" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="strike79" pos="-0.1182107143 0.515 0.832" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="plate79" type="box" size="0.0055 0.06787697094 0.0025" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="-0.1182107143 0.515 0.8345" mass="0" rgba=".68 .70 .74 1" />
+      <geom name="resonator79" type="box" size="0.005 0.06787697094 0.053" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.1182107143 0.515 0.898" />
+      <body name="key80" pos="-0.1062 0.284 0.728">
+        <inertial mass="0.105" pos="0 0.01193445024 0" diaginertia="0.00383510398 5.145e-06 0.00383510398" />
+        <joint name="key80" type="hinge" axis="1 0 0" range="0 0.05061203878" damping="0.061206" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <site name="key80_touch" pos="0 -0.202 0.024" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom name="key80" type="box" size="0.00575 0.0475 0.018" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.1675 0.006" mass="0" rgba=".13 .115 .125 1" priority="1" />
+        <geom name="key80_lever" type="box" size="0.0048 0.155 0.009" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0.035 0" />
+        <geom name="key80_pin" type="cylinder" size="0.0016 0.015" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0 0" />
+      </body>
+      <body name="hammer80" pos="-0.1043035714 0.3780474535 0.769">
+        <inertial pos="0 0.15 0" mass="0.009" diaginertia="7.29e-07 5.76e-07 7.29e-07" />
+        <joint name="hammer80" type="hinge" axis="1 0 0" />
+        <geom name="hammer80" type="ellipsoid" size="0.0047 0.01 0.015" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.15 0" rgba=".97 .95 .88 1" />
+        <geom name="hammer80_shank" type="capsule" size="0.002" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0 0 0 0 0.15 0" />
+        <site name="hammer80_crown" pos="0 0.15 0.015" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="strike80" pos="-0.1043035714 0.515 0.832" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="plate80" type="box" size="0.0055 0.06594464534 0.0025" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="-0.1043035714 0.515 0.8345" mass="0" rgba=".68 .70 .74 1" />
+      <geom name="resonator80" type="box" size="0.005 0.06594464534 0.053" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.1043035714 0.515 0.898" />
+      <body name="key81" pos="-0.0944 0.284 0.728">
+        <inertial mass="0.105" pos="0 0.01490045734 0" diaginertia="0.006019622792 5.145e-06 0.006019622792" />
+        <joint name="key81" type="hinge" axis="1 0 0" range="0 0.04064646336" damping="0.095256" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <site name="key81_touch" pos="0 -0.252 0.012" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom name="key81" type="box" size="0.0113 0.0245 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.24 0" mass="0" rgba=".97 .95 .88 1" priority="1" />
+        <geom name="key81_tail" type="box" size="0.00505 0.05 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.165 0" mass="0" rgba=".97 .95 .88 1" />
+        <geom name="key81_lever" type="box" size="0.0048 0.155 0.009" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0.035 0" />
+        <geom name="key81_pin" type="cylinder" size="0.0016 0.015" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0 0" />
+      </body>
+      <body name="hammer81" pos="-0.09039642857 0.3780474535 0.769">
+        <inertial pos="0 0.15 0" mass="0.009" diaginertia="7.29e-07 5.76e-07 7.29e-07" />
+        <joint name="hammer81" type="hinge" axis="1 0 0" />
+        <geom name="hammer81" type="ellipsoid" size="0.0047 0.01 0.015" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.15 0" rgba=".97 .95 .88 1" />
+        <geom name="hammer81_shank" type="capsule" size="0.002" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0 0 0 0 0.15 0" />
+        <site name="hammer81_crown" pos="0 0.15 0.015" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="strike81" pos="-0.09039642857 0.515 0.832" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="plate81" type="box" size="0.0055 0.06406732929 0.0025" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="-0.09039642857 0.515 0.8345" mass="0" rgba=".68 .70 .74 1" />
+      <geom name="resonator81" type="box" size="0.005 0.06406732929 0.053" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.09039642857 0.515 0.898" />
+      <body name="key82" pos="-0.0826 0.284 0.728">
+        <inertial mass="0.105" pos="0 0.01193445024 0" diaginertia="0.00383510398 5.145e-06 0.00383510398" />
+        <joint name="key82" type="hinge" axis="1 0 0" range="0 0.05061203878" damping="0.061206" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <site name="key82_touch" pos="0 -0.202 0.024" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom name="key82" type="box" size="0.00575 0.0475 0.018" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.1675 0.006" mass="0" rgba=".13 .115 .125 1" priority="1" />
+        <geom name="key82_lever" type="box" size="0.0048 0.155 0.009" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0.035 0" />
+        <geom name="key82_pin" type="cylinder" size="0.0016 0.015" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0 0" />
+      </body>
+      <body name="hammer82" pos="-0.07648928571 0.3780474535 0.769">
+        <inertial pos="0 0.15 0" mass="0.009" diaginertia="7.29e-07 5.76e-07 7.29e-07" />
+        <joint name="hammer82" type="hinge" axis="1 0 0" />
+        <geom name="hammer82" type="ellipsoid" size="0.0047 0.01 0.015" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.15 0" rgba=".97 .95 .88 1" />
+        <geom name="hammer82_shank" type="capsule" size="0.002" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0 0 0 0 0.15 0" />
+        <site name="hammer82_crown" pos="0 0.15 0.015" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="strike82" pos="-0.07648928571 0.515 0.832" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="plate82" type="box" size="0.0055 0.06224345679 0.0025" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="-0.07648928571 0.515 0.8345" mass="0" rgba=".68 .70 .74 1" />
+      <geom name="resonator82" type="box" size="0.005 0.06224345679 0.053" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.07648928571 0.515 0.898" />
+      <body name="key83" pos="-0.0708 0.284 0.728">
+        <inertial mass="0.105" pos="0 0.01129773694 0" diaginertia="0.006029533192 5.145e-06 0.006029533192" />
+        <joint name="key83" type="hinge" axis="1 0 0" range="0 0.04064646336" damping="0.095256" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <site name="key83_touch" pos="0 -0.252 0.012" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom name="key83" type="box" size="0.0113 0.0245 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.24 0" mass="0" rgba=".97 .95 .88 1" priority="1" />
+        <geom name="key83_tail" type="box" size="0.008175 0.05 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0.003125 -0.165 0" mass="0" rgba=".97 .95 .88 1" />
+        <geom name="key83_lever" type="box" size="0.0048 0.155 0.009" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.003125 0.035 0" />
+        <geom name="key83_pin" type="cylinder" size="0.0016 0.015" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.003125 0 0" />
+      </body>
+      <body name="hammer83" pos="-0.06258214286 0.3780474535 0.769">
+        <inertial pos="0 0.15 0" mass="0.009" diaginertia="7.29e-07 5.76e-07 7.29e-07" />
+        <joint name="hammer83" type="hinge" axis="1 0 0" />
+        <geom name="hammer83" type="ellipsoid" size="0.0047 0.01 0.015" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.15 0" rgba=".97 .95 .88 1" />
+        <geom name="hammer83_shank" type="capsule" size="0.002" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0 0 0 0 0.15 0" />
+        <site name="hammer83_crown" pos="0 0.15 0.015" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="strike83" pos="-0.06258214286 0.515 0.832" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="plate83" type="box" size="0.0055 0.0604715064 0.0025" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="-0.06258214286 0.515 0.8345" mass="0" rgba=".68 .70 .74 1" />
+      <geom name="resonator83" type="box" size="0.005 0.0604715064 0.053" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.06258214286 0.515 0.898" />
+      <body name="key84" pos="-0.0472 0.284 0.728">
+        <inertial mass="0.105" pos="0 0.01129773694 0" diaginertia="0.006029533192 5.145e-06 0.006029533192" />
+        <joint name="key84" type="hinge" axis="1 0 0" range="0 0.04064646336" damping="0.095256" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <site name="key84_touch" pos="0 -0.252 0.012" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom name="key84" type="box" size="0.0113 0.0245 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.24 0" mass="0" rgba=".97 .95 .88 1" priority="1" />
+        <geom name="key84_tail" type="box" size="0.008175 0.05 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="-0.003125 -0.165 0" mass="0" rgba=".97 .95 .88 1" />
+        <geom name="key84_lever" type="box" size="0.0048 0.155 0.009" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.003125 0.035 0" />
+        <geom name="key84_pin" type="cylinder" size="0.0016 0.015" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.003125 0 0" />
+      </body>
+      <body name="hammer84" pos="-0.048675 0.3780474535 0.769">
+        <inertial pos="0 0.15 0" mass="0.009" diaginertia="7.29e-07 5.76e-07 7.29e-07" />
+        <joint name="hammer84" type="hinge" axis="1 0 0" />
+        <geom name="hammer84" type="ellipsoid" size="0.0047 0.01 0.015" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.15 0" rgba=".97 .95 .88 1" />
+        <geom name="hammer84_shank" type="capsule" size="0.002" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0 0 0 0 0.15 0" />
+        <site name="hammer84_crown" pos="0 0.15 0.015" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="strike84" pos="-0.048675 0.515 0.832" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="plate84" type="box" size="0.0055 0.05875 0.0025" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="-0.048675 0.515 0.8345" mass="0" rgba=".68 .70 .74 1" />
+      <geom name="resonator84" type="box" size="0.005 0.05875 0.053" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.048675 0.515 0.898" />
+      <body name="key85" pos="-0.0354 0.284 0.728">
+        <inertial mass="0.105" pos="0 0.009041953341 0" diaginertia="0.003841474769 5.145e-06 0.003841474769" />
+        <joint name="key85" type="hinge" axis="1 0 0" range="0 0.05061203878" damping="0.061206" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <site name="key85_touch" pos="0 -0.202 0.024" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom name="key85" type="box" size="0.00575 0.0475 0.018" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.1675 0.006" mass="0" rgba=".13 .115 .125 1" priority="1" />
+        <geom name="key85_lever" type="box" size="0.0048 0.155 0.009" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0.035 0" />
+        <geom name="key85_pin" type="cylinder" size="0.0016 0.015" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0 0" />
+      </body>
+      <body name="hammer85" pos="-0.03476785714 0.3780474535 0.769">
+        <inertial pos="0 0.15 0" mass="0.009" diaginertia="7.29e-07 5.76e-07 7.29e-07" />
+        <joint name="hammer85" type="hinge" axis="1 0 0" />
+        <geom name="hammer85" type="ellipsoid" size="0.0047 0.01 0.015" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.15 0" rgba=".97 .95 .88 1" />
+        <geom name="hammer85_shank" type="capsule" size="0.002" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0 0 0 0 0.15 0" />
+        <site name="hammer85_crown" pos="0 0.15 0.015" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="strike85" pos="-0.03476785714 0.515 0.832" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="plate85" type="box" size="0.0055 0.05707750154 0.0025" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="-0.03476785714 0.515 0.8345" mass="0" rgba=".68 .70 .74 1" />
+      <geom name="resonator85" type="box" size="0.005 0.05707750154 0.053" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.03476785714 0.515 0.898" />
+      <body name="key86" pos="-0.0236 0.284 0.728">
+        <inertial mass="0.105" pos="0 0.01129773694 0" diaginertia="0.006029533192 5.145e-06 0.006029533192" />
+        <joint name="key86" type="hinge" axis="1 0 0" range="0 0.04064646336" damping="0.095256" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <site name="key86_touch" pos="0 -0.252 0.012" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom name="key86" type="box" size="0.0113 0.0245 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.24 0" mass="0" rgba=".97 .95 .88 1" priority="1" />
+        <geom name="key86_tail" type="box" size="0.00505 0.05 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.165 0" mass="0" rgba=".97 .95 .88 1" />
+        <geom name="key86_lever" type="box" size="0.0048 0.155 0.009" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0.035 0" />
+        <geom name="key86_pin" type="cylinder" size="0.0016 0.015" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0 0" />
+      </body>
+      <body name="hammer86" pos="-0.02086071429 0.3780474535 0.769">
+        <inertial pos="0 0.15 0" mass="0.009" diaginertia="7.29e-07 5.76e-07 7.29e-07" />
+        <joint name="hammer86" type="hinge" axis="1 0 0" />
+        <geom name="hammer86" type="ellipsoid" size="0.0047 0.01 0.015" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.15 0" rgba=".97 .95 .88 1" />
+        <geom name="hammer86_shank" type="capsule" size="0.002" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0 0 0 0 0.15 0" />
+        <site name="hammer86_crown" pos="0 0.15 0.015" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="strike86" pos="-0.02086071429 0.515 0.832" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="plate86" type="box" size="0.0055 0.05545261587 0.0025" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="-0.02086071429 0.515 0.8345" mass="0" rgba=".68 .70 .74 1" />
+      <geom name="resonator86" type="box" size="0.005 0.05545261587 0.053" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.02086071429 0.515 0.898" />
+      <body name="key87" pos="-0.0118 0.284 0.728">
+        <inertial mass="0.105" pos="0 0.009041953341 0" diaginertia="0.003841474769 5.145e-06 0.003841474769" />
+        <joint name="key87" type="hinge" axis="1 0 0" range="0 0.05061203878" damping="0.061206" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <site name="key87_touch" pos="0 -0.202 0.024" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom name="key87" type="box" size="0.00575 0.0475 0.018" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.1675 0.006" mass="0" rgba=".13 .115 .125 1" priority="1" />
+        <geom name="key87_lever" type="box" size="0.0048 0.155 0.009" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0.035 0" />
+        <geom name="key87_pin" type="cylinder" size="0.0016 0.015" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0 0" />
+      </body>
+      <body name="hammer87" pos="-0.006953571429 0.3780474535 0.769">
+        <inertial pos="0 0.15 0" mass="0.009" diaginertia="7.29e-07 5.76e-07 7.29e-07" />
+        <joint name="hammer87" type="hinge" axis="1 0 0" />
+        <geom name="hammer87" type="ellipsoid" size="0.0047 0.01 0.015" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.15 0" rgba=".97 .95 .88 1" />
+        <geom name="hammer87_shank" type="capsule" size="0.002" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0 0 0 0 0.15 0" />
+        <site name="hammer87_crown" pos="0 0.15 0.015" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="strike87" pos="-0.006953571429 0.515 0.832" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="plate87" type="box" size="0.0055 0.05387398754 0.0025" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="-0.006953571429 0.515 0.8345" mass="0" rgba=".68 .70 .74 1" />
+      <geom name="resonator87" type="box" size="0.005 0.05387398754 0.053" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.006953571429 0.515 0.898" />
+      <body name="key88" pos="0 0.284 0.728">
+        <inertial mass="0.105" pos="0 0.01129773694 0" diaginertia="0.006029533192 5.145e-06 0.006029533192" />
+        <joint name="key88" type="hinge" axis="1 0 0" range="0 0.04064646336" damping="0.095256" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <site name="key88_touch" pos="0 -0.252 0.012" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom name="key88" type="box" size="0.0113 0.0245 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.24 0" mass="0" rgba=".97 .95 .88 1" priority="1" />
+        <geom name="key88_tail" type="box" size="0.008175 0.05 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0.003125 -0.165 0" mass="0" rgba=".97 .95 .88 1" />
+        <geom name="key88_lever" type="box" size="0.0048 0.155 0.009" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.003125 0.035 0" />
+        <geom name="key88_pin" type="cylinder" size="0.0016 0.015" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.003125 0 0" />
+      </body>
+      <body name="hammer88" pos="0.006953571429 0.3780474535 0.769">
+        <inertial pos="0 0.15 0" mass="0.009" diaginertia="7.29e-07 5.76e-07 7.29e-07" />
+        <joint name="hammer88" type="hinge" axis="1 0 0" />
+        <geom name="hammer88" type="ellipsoid" size="0.0047 0.01 0.015" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.15 0" rgba=".97 .95 .88 1" />
+        <geom name="hammer88_shank" type="capsule" size="0.002" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0 0 0 0 0.15 0" />
+        <site name="hammer88_crown" pos="0 0.15 0.015" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="strike88" pos="0.006953571429 0.515 0.832" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="plate88" type="box" size="0.0055 0.05234029969 0.0025" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0.006953571429 0.515 0.8345" mass="0" rgba=".68 .70 .74 1" />
+      <geom name="resonator88" type="box" size="0.005 0.05234029969 0.053" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.006953571429 0.515 0.898" />
+      <body name="key89" pos="0.0236 0.284 0.728">
+        <inertial mass="0.105" pos="0 0.01129773694 0" diaginertia="0.006029533192 5.145e-06 0.006029533192" />
+        <joint name="key89" type="hinge" axis="1 0 0" range="0 0.04064646336" damping="0.095256" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <site name="key89_touch" pos="0 -0.252 0.012" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom name="key89" type="box" size="0.0113 0.0245 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.24 0" mass="0" rgba=".97 .95 .88 1" priority="1" />
+        <geom name="key89_tail" type="box" size="0.008175 0.05 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="-0.003125 -0.165 0" mass="0" rgba=".97 .95 .88 1" />
+        <geom name="key89_lever" type="box" size="0.0048 0.155 0.009" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.003125 0.035 0" />
+        <geom name="key89_pin" type="cylinder" size="0.0016 0.015" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.003125 0 0" />
+      </body>
+      <body name="hammer89" pos="0.02086071429 0.3780474535 0.769">
+        <inertial pos="0 0.15 0" mass="0.009" diaginertia="7.29e-07 5.76e-07 7.29e-07" />
+        <joint name="hammer89" type="hinge" axis="1 0 0" />
+        <geom name="hammer89" type="ellipsoid" size="0.0047 0.01 0.015" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.15 0" rgba=".97 .95 .88 1" />
+        <geom name="hammer89_shank" type="capsule" size="0.002" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0 0 0 0 0.15 0" />
+        <site name="hammer89_crown" pos="0 0.15 0.015" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="strike89" pos="0.02086071429 0.515 0.832" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="plate89" type="box" size="0.0055 0.05085027296 0.0025" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0.02086071429 0.515 0.8345" mass="0" rgba=".68 .70 .74 1" />
+      <geom name="resonator89" type="box" size="0.005 0.05085027296 0.053" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.02086071429 0.515 0.898" />
+      <body name="key90" pos="0.0354 0.284 0.728">
+        <inertial mass="0.105" pos="0 0.009041953341 0" diaginertia="0.003841474769 5.145e-06 0.003841474769" />
+        <joint name="key90" type="hinge" axis="1 0 0" range="0 0.05061203878" damping="0.061206" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <site name="key90_touch" pos="0 -0.202 0.024" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom name="key90" type="box" size="0.00575 0.0475 0.018" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.1675 0.006" mass="0" rgba=".13 .115 .125 1" priority="1" />
+        <geom name="key90_lever" type="box" size="0.0048 0.155 0.009" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0.035 0" />
+        <geom name="key90_pin" type="cylinder" size="0.0016 0.015" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0 0" />
+      </body>
+      <body name="hammer90" pos="0.03476785714 0.3780474535 0.769">
+        <inertial pos="0 0.15 0" mass="0.009" diaginertia="7.29e-07 5.76e-07 7.29e-07" />
+        <joint name="hammer90" type="hinge" axis="1 0 0" />
+        <geom name="hammer90" type="ellipsoid" size="0.0047 0.01 0.015" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.15 0" rgba=".97 .95 .88 1" />
+        <geom name="hammer90_shank" type="capsule" size="0.002" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0 0 0 0 0.15 0" />
+        <site name="hammer90_crown" pos="0 0.15 0.015" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="strike90" pos="0.03476785714 0.515 0.832" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="plate90" type="box" size="0.0055 0.0494026644 0.0025" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0.03476785714 0.515 0.8345" mass="0" rgba=".68 .70 .74 1" />
+      <geom name="resonator90" type="box" size="0.005 0.0494026644 0.053" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.03476785714 0.515 0.898" />
+      <body name="key91" pos="0.0472 0.284 0.728">
+        <inertial mass="0.105" pos="0 0.01129773694 0" diaginertia="0.006029533192 5.145e-06 0.006029533192" />
+        <joint name="key91" type="hinge" axis="1 0 0" range="0 0.04064646336" damping="0.095256" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <site name="key91_touch" pos="0 -0.252 0.012" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom name="key91" type="box" size="0.0113 0.0245 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.24 0" mass="0" rgba=".97 .95 .88 1" priority="1" />
+        <geom name="key91_tail" type="box" size="0.00505 0.05 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.165 0" mass="0" rgba=".97 .95 .88 1" />
+        <geom name="key91_lever" type="box" size="0.0048 0.155 0.009" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0.035 0" />
+        <geom name="key91_pin" type="cylinder" size="0.0016 0.015" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0 0" />
+      </body>
+      <body name="hammer91" pos="0.048675 0.3780474535 0.769">
+        <inertial pos="0 0.15 0" mass="0.009" diaginertia="7.29e-07 5.76e-07 7.29e-07" />
+        <joint name="hammer91" type="hinge" axis="1 0 0" />
+        <geom name="hammer91" type="ellipsoid" size="0.0047 0.01 0.015" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.15 0" rgba=".97 .95 .88 1" />
+        <geom name="hammer91_shank" type="capsule" size="0.002" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0 0 0 0 0.15 0" />
+        <site name="hammer91_crown" pos="0 0.15 0.015" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="strike91" pos="0.048675 0.515 0.832" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="plate91" type="box" size="0.0055 0.04799626644 0.0025" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0.048675 0.515 0.8345" mass="0" rgba=".68 .70 .74 1" />
+      <geom name="resonator91" type="box" size="0.005 0.04799626644 0.053" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.048675 0.515 0.898" />
+      <body name="key92" pos="0.059 0.284 0.728">
+        <inertial mass="0.105" pos="0 0.009041953341 0" diaginertia="0.003841474769 5.145e-06 0.003841474769" />
+        <joint name="key92" type="hinge" axis="1 0 0" range="0 0.05061203878" damping="0.061206" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <site name="key92_touch" pos="0 -0.202 0.024" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom name="key92" type="box" size="0.00575 0.0475 0.018" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.1675 0.006" mass="0" rgba=".13 .115 .125 1" priority="1" />
+        <geom name="key92_lever" type="box" size="0.0048 0.155 0.009" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0.035 0" />
+        <geom name="key92_pin" type="cylinder" size="0.0016 0.015" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0 0" />
+      </body>
+      <body name="hammer92" pos="0.06258214286 0.3780474535 0.769">
+        <inertial pos="0 0.15 0" mass="0.009" diaginertia="7.29e-07 5.76e-07 7.29e-07" />
+        <joint name="hammer92" type="hinge" axis="1 0 0" />
+        <geom name="hammer92" type="ellipsoid" size="0.0047 0.01 0.015" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.15 0" rgba=".97 .95 .88 1" />
+        <geom name="hammer92_shank" type="capsule" size="0.002" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0 0 0 0 0.15 0" />
+        <site name="hammer92_crown" pos="0 0.15 0.015" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="strike92" pos="0.06258214286 0.515 0.832" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="plate92" type="box" size="0.0055 0.0466299059 0.0025" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0.06258214286 0.515 0.8345" mass="0" rgba=".68 .70 .74 1" />
+      <geom name="resonator92" type="box" size="0.005 0.0466299059 0.053" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.06258214286 0.515 0.898" />
+      <body name="key93" pos="0.0708 0.284 0.728">
+        <inertial mass="0.105" pos="0 0.01129773694 0" diaginertia="0.006029533192 5.145e-06 0.006029533192" />
+        <joint name="key93" type="hinge" axis="1 0 0" range="0 0.04064646336" damping="0.095256" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <site name="key93_touch" pos="0 -0.252 0.012" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom name="key93" type="box" size="0.0113 0.0245 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.24 0" mass="0" rgba=".97 .95 .88 1" priority="1" />
+        <geom name="key93_tail" type="box" size="0.00505 0.05 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.165 0" mass="0" rgba=".97 .95 .88 1" />
+        <geom name="key93_lever" type="box" size="0.0048 0.155 0.009" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0.035 0" />
+        <geom name="key93_pin" type="cylinder" size="0.0016 0.015" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0 0" />
+      </body>
+      <body name="hammer93" pos="0.07648928571 0.3780474535 0.769">
+        <inertial pos="0 0.15 0" mass="0.009" diaginertia="7.29e-07 5.76e-07 7.29e-07" />
+        <joint name="hammer93" type="hinge" axis="1 0 0" />
+        <geom name="hammer93" type="ellipsoid" size="0.0047 0.01 0.015" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.15 0" rgba=".97 .95 .88 1" />
+        <geom name="hammer93_shank" type="capsule" size="0.002" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0 0 0 0 0.15 0" />
+        <site name="hammer93_crown" pos="0 0.15 0.015" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="strike93" pos="0.07648928571 0.515 0.832" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="plate93" type="box" size="0.0055 0.045302443 0.0025" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0.07648928571 0.515 0.8345" mass="0" rgba=".68 .70 .74 1" />
+      <geom name="resonator93" type="box" size="0.005 0.045302443 0.053" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.07648928571 0.515 0.898" />
+      <body name="key94" pos="0.0826 0.284 0.728">
+        <inertial mass="0.105" pos="0 0.007113622078 0" diaginertia="0.003844745865 5.145e-06 0.003844745865" />
+        <joint name="key94" type="hinge" axis="1 0 0" range="0 0.05061203878" damping="0.061206" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <site name="key94_touch" pos="0 -0.202 0.024" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom name="key94" type="box" size="0.00575 0.0475 0.018" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.1675 0.006" mass="0" rgba=".13 .115 .125 1" priority="1" />
+        <geom name="key94_lever" type="box" size="0.0048 0.155 0.009" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0.035 0" />
+        <geom name="key94_pin" type="cylinder" size="0.0016 0.015" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0 0" />
+      </body>
+      <body name="hammer94" pos="0.09039642857 0.3780474535 0.769">
+        <inertial pos="0 0.15 0" mass="0.009" diaginertia="7.29e-07 5.76e-07 7.29e-07" />
+        <joint name="hammer94" type="hinge" axis="1 0 0" />
+        <geom name="hammer94" type="ellipsoid" size="0.0047 0.01 0.015" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.15 0" rgba=".97 .95 .88 1" />
+        <geom name="hammer94_shank" type="capsule" size="0.002" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0 0 0 0 0.15 0" />
+        <site name="hammer94_crown" pos="0 0.15 0.015" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="strike94" pos="0.09039642857 0.515 0.832" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="plate94" type="box" size="0.0055 0.04401277038 0.0025" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0.09039642857 0.515 0.8345" mass="0" rgba=".68 .70 .74 1" />
+      <geom name="resonator94" type="box" size="0.005 0.04401277038 0.053" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.09039642857 0.515 0.898" />
+      <body name="key95" pos="0.0944 0.284 0.728">
+        <inertial mass="0.105" pos="0 0.008895923334 0" diaginertia="0.00603462584 5.145e-06 0.00603462584" />
+        <joint name="key95" type="hinge" axis="1 0 0" range="0 0.04064646336" damping="0.095256" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <site name="key95_touch" pos="0 -0.252 0.012" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom name="key95" type="box" size="0.0113 0.0245 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.24 0" mass="0" rgba=".97 .95 .88 1" priority="1" />
+        <geom name="key95_tail" type="box" size="0.008175 0.05 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0.003125 -0.165 0" mass="0" rgba=".97 .95 .88 1" />
+        <geom name="key95_lever" type="box" size="0.0048 0.155 0.009" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.003125 0.035 0" />
+        <geom name="key95_pin" type="cylinder" size="0.0016 0.015" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.003125 0 0" />
+      </body>
+      <body name="hammer95" pos="0.1043035714 0.3780474535 0.769">
+        <inertial pos="0 0.15 0" mass="0.009" diaginertia="7.29e-07 5.76e-07 7.29e-07" />
+        <joint name="hammer95" type="hinge" axis="1 0 0" />
+        <geom name="hammer95" type="ellipsoid" size="0.0047 0.01 0.015" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.15 0" rgba=".97 .95 .88 1" />
+        <geom name="hammer95_shank" type="capsule" size="0.002" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0 0 0 0 0.15 0" />
+        <site name="hammer95_crown" pos="0 0.15 0.015" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="strike95" pos="0.1043035714 0.515 0.832" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="plate95" type="box" size="0.0055 0.04275981225 0.0025" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0.1043035714 0.515 0.8345" mass="0" rgba=".68 .70 .74 1" />
+      <geom name="resonator95" type="box" size="0.005 0.04275981225 0.053" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.1043035714 0.515 0.898" />
+      <body name="key96" pos="0.118 0.284 0.728">
+        <inertial mass="0.105" pos="0 0.008895923334 0" diaginertia="0.00603462584 5.145e-06 0.00603462584" />
+        <joint name="key96" type="hinge" axis="1 0 0" range="0 0.04064646336" damping="0.095256" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <site name="key96_touch" pos="0 -0.252 0.012" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom name="key96" type="box" size="0.0113 0.0245 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.24 0" mass="0" rgba=".97 .95 .88 1" priority="1" />
+        <geom name="key96_tail" type="box" size="0.008175 0.05 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="-0.003125 -0.165 0" mass="0" rgba=".97 .95 .88 1" />
+        <geom name="key96_lever" type="box" size="0.0048 0.155 0.009" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.003125 0.035 0" />
+        <geom name="key96_pin" type="cylinder" size="0.0016 0.015" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.003125 0 0" />
+      </body>
+      <body name="hammer96" pos="0.1182107143 0.3780474535 0.769">
+        <inertial pos="0 0.15 0" mass="0.009" diaginertia="7.29e-07 5.76e-07 7.29e-07" />
+        <joint name="hammer96" type="hinge" axis="1 0 0" />
+        <geom name="hammer96" type="ellipsoid" size="0.0047 0.01 0.015" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.15 0" rgba=".97 .95 .88 1" />
+        <geom name="hammer96_shank" type="capsule" size="0.002" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0 0 0 0 0.15 0" />
+        <site name="hammer96_crown" pos="0 0.15 0.015" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="strike96" pos="0.1182107143 0.515 0.832" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="plate96" type="box" size="0.0055 0.04154252339 0.0025" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0.1182107143 0.515 0.8345" mass="0" rgba=".68 .70 .74 1" />
+      <geom name="resonator96" type="box" size="0.005 0.04154252339 0.053" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.1182107143 0.515 0.898" />
+      <body name="key97" pos="0.1298 0.284 0.728">
+        <inertial mass="0.105" pos="0 0.007113622078 0" diaginertia="0.003844745865 5.145e-06 0.003844745865" />
+        <joint name="key97" type="hinge" axis="1 0 0" range="0 0.05061203878" damping="0.061206" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <site name="key97_touch" pos="0 -0.202 0.024" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom name="key97" type="box" size="0.00575 0.0475 0.018" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.1675 0.006" mass="0" rgba=".13 .115 .125 1" priority="1" />
+        <geom name="key97_lever" type="box" size="0.0048 0.155 0.009" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0.035 0" />
+        <geom name="key97_pin" type="cylinder" size="0.0016 0.015" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0 0" />
+      </body>
+      <body name="hammer97" pos="0.1321178571 0.3780474535 0.769">
+        <inertial pos="0 0.15 0" mass="0.009" diaginertia="7.29e-07 5.76e-07 7.29e-07" />
+        <joint name="hammer97" type="hinge" axis="1 0 0" />
+        <geom name="hammer97" type="ellipsoid" size="0.0047 0.01 0.015" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.15 0" rgba=".97 .95 .88 1" />
+        <geom name="hammer97_shank" type="capsule" size="0.002" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0 0 0 0 0.15 0" />
+        <site name="hammer97_crown" pos="0 0.15 0.015" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="strike97" pos="0.1321178571 0.515 0.832" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="plate97" type="box" size="0.0055 0.04035988839 0.0025" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0.1321178571 0.515 0.8345" mass="0" rgba=".68 .70 .74 1" />
+      <geom name="resonator97" type="box" size="0.005 0.04035988839 0.053" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.1321178571 0.515 0.898" />
+      <body name="key98" pos="0.1416 0.284 0.728">
+        <inertial mass="0.105" pos="0 0.008895923334 0" diaginertia="0.00603462584 5.145e-06 0.00603462584" />
+        <joint name="key98" type="hinge" axis="1 0 0" range="0 0.04064646336" damping="0.095256" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <site name="key98_touch" pos="0 -0.252 0.012" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom name="key98" type="box" size="0.0113 0.0245 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.24 0" mass="0" rgba=".97 .95 .88 1" priority="1" />
+        <geom name="key98_tail" type="box" size="0.00505 0.05 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.165 0" mass="0" rgba=".97 .95 .88 1" />
+        <geom name="key98_lever" type="box" size="0.0048 0.155 0.009" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0.035 0" />
+        <geom name="key98_pin" type="cylinder" size="0.0016 0.015" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0 0" />
+      </body>
+      <body name="hammer98" pos="0.146025 0.3780474535 0.769">
+        <inertial pos="0 0.15 0" mass="0.009" diaginertia="7.29e-07 5.76e-07 7.29e-07" />
+        <joint name="hammer98" type="hinge" axis="1 0 0" />
+        <geom name="hammer98" type="ellipsoid" size="0.0047 0.01 0.015" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.15 0" rgba=".97 .95 .88 1" />
+        <geom name="hammer98_shank" type="capsule" size="0.002" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0 0 0 0 0.15 0" />
+        <site name="hammer98_crown" pos="0 0.15 0.015" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="strike98" pos="0.146025 0.515 0.832" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="plate98" type="box" size="0.0055 0.03921092072 0.0025" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0.146025 0.515 0.8345" mass="0" rgba=".68 .70 .74 1" />
+      <geom name="resonator98" type="box" size="0.005 0.03921092072 0.053" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.146025 0.515 0.898" />
+      <body name="key99" pos="0.1534 0.284 0.728">
+        <inertial mass="0.105" pos="0 0.007113622078 0" diaginertia="0.003844745865 5.145e-06 0.003844745865" />
+        <joint name="key99" type="hinge" axis="1 0 0" range="0 0.05061203878" damping="0.061206" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <site name="key99_touch" pos="0 -0.202 0.024" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom name="key99" type="box" size="0.00575 0.0475 0.018" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.1675 0.006" mass="0" rgba=".13 .115 .125 1" priority="1" />
+        <geom name="key99_lever" type="box" size="0.0048 0.155 0.009" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0.035 0" />
+        <geom name="key99_pin" type="cylinder" size="0.0016 0.015" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0 0" />
+      </body>
+      <body name="hammer99" pos="0.1599321429 0.3780474535 0.769">
+        <inertial pos="0 0.15 0" mass="0.009" diaginertia="7.29e-07 5.76e-07 7.29e-07" />
+        <joint name="hammer99" type="hinge" axis="1 0 0" />
+        <geom name="hammer99" type="ellipsoid" size="0.0047 0.01 0.015" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.15 0" rgba=".97 .95 .88 1" />
+        <geom name="hammer99_shank" type="capsule" size="0.002" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0 0 0 0 0.15 0" />
+        <site name="hammer99_crown" pos="0 0.15 0.015" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="strike99" pos="0.1599321429 0.515 0.832" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="plate99" type="box" size="0.0055 0.03809466192 0.0025" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0.1599321429 0.515 0.8345" mass="0" rgba=".68 .70 .74 1" />
+      <geom name="resonator99" type="box" size="0.005 0.03809466192 0.053" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.1599321429 0.515 0.898" />
+      <body name="key100" pos="0.1652 0.284 0.728">
+        <inertial mass="0.105" pos="0 0.008895923334 0" diaginertia="0.00603462584 5.145e-06 0.00603462584" />
+        <joint name="key100" type="hinge" axis="1 0 0" range="0 0.04064646336" damping="0.095256" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <site name="key100_touch" pos="0 -0.252 0.012" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom name="key100" type="box" size="0.0113 0.0245 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.24 0" mass="0" rgba=".97 .95 .88 1" priority="1" />
+        <geom name="key100_tail" type="box" size="0.008175 0.05 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0.003125 -0.165 0" mass="0" rgba=".97 .95 .88 1" />
+        <geom name="key100_lever" type="box" size="0.0048 0.155 0.009" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.003125 0.035 0" />
+        <geom name="key100_pin" type="cylinder" size="0.0016 0.015" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.003125 0 0" />
+      </body>
+      <body name="hammer100" pos="0.1738392857 0.3780474535 0.769">
+        <inertial pos="0 0.15 0" mass="0.009" diaginertia="7.29e-07 5.76e-07 7.29e-07" />
+        <joint name="hammer100" type="hinge" axis="1 0 0" />
+        <geom name="hammer100" type="ellipsoid" size="0.0047 0.01 0.015" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.15 0" rgba=".97 .95 .88 1" />
+        <geom name="hammer100_shank" type="capsule" size="0.002" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0 0 0 0 0.15 0" />
+        <site name="hammer100_crown" pos="0 0.15 0.015" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="strike100" pos="0.1738392857 0.515 0.832" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="plate100" type="box" size="0.0055 0.03701018084 0.0025" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0.1738392857 0.515 0.8345" mass="0" rgba=".68 .70 .74 1" />
+      <geom name="resonator100" type="box" size="0.005 0.03701018084 0.053" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.1738392857 0.515 0.898" />
+      <body name="key101" pos="0.1888 0.284 0.728">
+        <inertial mass="0.105" pos="0 0.008895923334 0" diaginertia="0.00603462584 5.145e-06 0.00603462584" />
+        <joint name="key101" type="hinge" axis="1 0 0" range="0 0.04064646336" damping="0.095256" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <site name="key101_touch" pos="0 -0.252 0.012" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom name="key101" type="box" size="0.0113 0.0245 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.24 0" mass="0" rgba=".97 .95 .88 1" priority="1" />
+        <geom name="key101_tail" type="box" size="0.008175 0.05 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="-0.003125 -0.165 0" mass="0" rgba=".97 .95 .88 1" />
+        <geom name="key101_lever" type="box" size="0.0048 0.155 0.009" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.003125 0.035 0" />
+        <geom name="key101_pin" type="cylinder" size="0.0016 0.015" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.003125 0 0" />
+      </body>
+      <body name="hammer101" pos="0.1877464286 0.3780474535 0.769">
+        <inertial pos="0 0.15 0" mass="0.009" diaginertia="7.29e-07 5.76e-07 7.29e-07" />
+        <joint name="hammer101" type="hinge" axis="1 0 0" />
+        <geom name="hammer101" type="ellipsoid" size="0.0047 0.01 0.015" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.15 0" rgba=".97 .95 .88 1" />
+        <geom name="hammer101_shank" type="capsule" size="0.002" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0 0 0 0 0.15 0" />
+        <site name="hammer101_crown" pos="0 0.15 0.015" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="strike101" pos="0.1877464286 0.515 0.832" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="plate101" type="box" size="0.0055 0.03595657283 0.0025" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0.1877464286 0.515 0.8345" mass="0" rgba=".68 .70 .74 1" />
+      <geom name="resonator101" type="box" size="0.005 0.03595657283 0.053" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.1877464286 0.515 0.898" />
+      <body name="key102" pos="0.2006 0.284 0.728">
+        <inertial mass="0.105" pos="0 0.007113622078 0" diaginertia="0.003844745865 5.145e-06 0.003844745865" />
+        <joint name="key102" type="hinge" axis="1 0 0" range="0 0.05061203878" damping="0.061206" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <site name="key102_touch" pos="0 -0.202 0.024" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom name="key102" type="box" size="0.00575 0.0475 0.018" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.1675 0.006" mass="0" rgba=".13 .115 .125 1" priority="1" />
+        <geom name="key102_lever" type="box" size="0.0048 0.155 0.009" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0.035 0" />
+        <geom name="key102_pin" type="cylinder" size="0.0016 0.015" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0 0" />
+      </body>
+      <body name="hammer102" pos="0.2016535714 0.3780474535 0.769">
+        <inertial pos="0 0.15 0" mass="0.009" diaginertia="7.29e-07 5.76e-07 7.29e-07" />
+        <joint name="hammer102" type="hinge" axis="1 0 0" />
+        <geom name="hammer102" type="ellipsoid" size="0.0047 0.01 0.015" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.15 0" rgba=".97 .95 .88 1" />
+        <geom name="hammer102_shank" type="capsule" size="0.002" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0 0 0 0 0.15 0" />
+        <site name="hammer102_crown" pos="0 0.15 0.015" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="strike102" pos="0.2016535714 0.515 0.832" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="plate102" type="box" size="0.0055 0.034932959 0.0025" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0.2016535714 0.515 0.8345" mass="0" rgba=".68 .70 .74 1" />
+      <geom name="resonator102" type="box" size="0.005 0.034932959 0.053" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.2016535714 0.515 0.898" />
+      <body name="key103" pos="0.2124 0.284 0.728">
+        <inertial mass="0.105" pos="0 0.008895923334 0" diaginertia="0.00603462584 5.145e-06 0.00603462584" />
+        <joint name="key103" type="hinge" axis="1 0 0" range="0 0.04064646336" damping="0.095256" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <site name="key103_touch" pos="0 -0.252 0.012" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom name="key103" type="box" size="0.0113 0.0245 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.24 0" mass="0" rgba=".97 .95 .88 1" priority="1" />
+        <geom name="key103_tail" type="box" size="0.00505 0.05 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.165 0" mass="0" rgba=".97 .95 .88 1" />
+        <geom name="key103_lever" type="box" size="0.0048 0.155 0.009" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0.035 0" />
+        <geom name="key103_pin" type="cylinder" size="0.0016 0.015" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0 0" />
+      </body>
+      <body name="hammer103" pos="0.2155607143 0.3780474535 0.769">
+        <inertial pos="0 0.15 0" mass="0.009" diaginertia="7.29e-07 5.76e-07 7.29e-07" />
+        <joint name="hammer103" type="hinge" axis="1 0 0" />
+        <geom name="hammer103" type="ellipsoid" size="0.0047 0.01 0.015" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.15 0" rgba=".97 .95 .88 1" />
+        <geom name="hammer103_shank" type="capsule" size="0.002" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0 0 0 0 0.15 0" />
+        <site name="hammer103_crown" pos="0 0.15 0.015" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="strike103" pos="0.2155607143 0.515 0.832" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="plate103" type="box" size="0.0055 0.03393848547 0.0025" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0.2155607143 0.515 0.8345" mass="0" rgba=".68 .70 .74 1" />
+      <geom name="resonator103" type="box" size="0.005 0.03393848547 0.053" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.2155607143 0.515 0.898" />
+      <body name="key104" pos="0.2242 0.284 0.728">
+        <inertial mass="0.105" pos="0 0.007113622078 0" diaginertia="0.003844745865 5.145e-06 0.003844745865" />
+        <joint name="key104" type="hinge" axis="1 0 0" range="0 0.05061203878" damping="0.061206" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <site name="key104_touch" pos="0 -0.202 0.024" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom name="key104" type="box" size="0.00575 0.0475 0.018" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.1675 0.006" mass="0" rgba=".13 .115 .125 1" priority="1" />
+        <geom name="key104_lever" type="box" size="0.0048 0.155 0.009" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0.035 0" />
+        <geom name="key104_pin" type="cylinder" size="0.0016 0.015" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0 0" />
+      </body>
+      <body name="hammer104" pos="0.2294678571 0.3780474535 0.769">
+        <inertial pos="0 0.15 0" mass="0.009" diaginertia="7.29e-07 5.76e-07 7.29e-07" />
+        <joint name="hammer104" type="hinge" axis="1 0 0" />
+        <geom name="hammer104" type="ellipsoid" size="0.0047 0.01 0.015" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.15 0" rgba=".97 .95 .88 1" />
+        <geom name="hammer104_shank" type="capsule" size="0.002" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0 0 0 0 0.15 0" />
+        <site name="hammer104_crown" pos="0 0.15 0.015" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="strike104" pos="0.2294678571 0.515 0.832" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="plate104" type="box" size="0.0055 0.03297232267 0.0025" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0.2294678571 0.515 0.8345" mass="0" rgba=".68 .70 .74 1" />
+      <geom name="resonator104" type="box" size="0.005 0.03297232267 0.053" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.2294678571 0.515 0.898" />
+      <body name="key105" pos="0.236 0.284 0.728">
+        <inertial mass="0.105" pos="0 0.006494109732 0" diaginertia="0.006038507059 5.145e-06 0.006038507059" />
+        <joint name="key105" type="hinge" axis="1 0 0" range="0 0.04064646336" damping="0.095256" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <site name="key105_touch" pos="0 -0.252 0.012" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom name="key105" type="box" size="0.0113 0.0245 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.24 0" mass="0" rgba=".97 .95 .88 1" priority="1" />
+        <geom name="key105_tail" type="box" size="0.00505 0.05 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.165 0" mass="0" rgba=".97 .95 .88 1" />
+        <geom name="key105_lever" type="box" size="0.0048 0.155 0.009" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0.035 0" />
+        <geom name="key105_pin" type="cylinder" size="0.0016 0.015" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0 0" />
+      </body>
+      <body name="hammer105" pos="0.243375 0.3780474535 0.769">
+        <inertial pos="0 0.15 0" mass="0.009" diaginertia="7.29e-07 5.76e-07 7.29e-07" />
+        <joint name="hammer105" type="hinge" axis="1 0 0" />
+        <geom name="hammer105" type="ellipsoid" size="0.0047 0.01 0.015" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.15 0" rgba=".97 .95 .88 1" />
+        <geom name="hammer105_shank" type="capsule" size="0.002" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0 0 0 0 0.15 0" />
+        <site name="hammer105_crown" pos="0 0.15 0.015" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="strike105" pos="0.243375 0.515 0.832" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="plate105" type="box" size="0.0055 0.03203366465 0.0025" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0.243375 0.515 0.8345" mass="0" rgba=".68 .70 .74 1" />
+      <geom name="resonator105" type="box" size="0.005 0.03203366465 0.053" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.243375 0.515 0.898" />
+      <body name="key106" pos="0.2478 0.284 0.728">
+        <inertial mass="0.105" pos="0 0.005185290815 0" diaginertia="0.003847236085 5.145e-06 0.003847236085" />
+        <joint name="key106" type="hinge" axis="1 0 0" range="0 0.05061203878" damping="0.061206" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <site name="key106_touch" pos="0 -0.202 0.024" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom name="key106" type="box" size="0.00575 0.0475 0.018" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.1675 0.006" mass="0" rgba=".13 .115 .125 1" priority="1" />
+        <geom name="key106_lever" type="box" size="0.0048 0.155 0.009" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0.035 0" />
+        <geom name="key106_pin" type="cylinder" size="0.0016 0.015" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0 0" />
+      </body>
+      <body name="hammer106" pos="0.2572821429 0.3780474535 0.769">
+        <inertial pos="0 0.15 0" mass="0.009" diaginertia="7.29e-07 5.76e-07 7.29e-07" />
+        <joint name="hammer106" type="hinge" axis="1 0 0" />
+        <geom name="hammer106" type="ellipsoid" size="0.0047 0.01 0.015" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.15 0" rgba=".97 .95 .88 1" />
+        <geom name="hammer106_shank" type="capsule" size="0.002" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0 0 0 0 0.15 0" />
+        <site name="hammer106_crown" pos="0 0.15 0.015" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="strike106" pos="0.2572821429 0.515 0.832" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="plate106" type="box" size="0.0055 0.0311217284 0.0025" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0.2572821429 0.515 0.8345" mass="0" rgba=".68 .70 .74 1" />
+      <geom name="resonator106" type="box" size="0.005 0.0311217284 0.053" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.2572821429 0.515 0.898" />
+      <body name="key107" pos="0.2596 0.284 0.728">
+        <inertial mass="0.105" pos="0 0.006494109732 0" diaginertia="0.006038507059 5.145e-06 0.006038507059" />
+        <joint name="key107" type="hinge" axis="1 0 0" range="0 0.04064646336" damping="0.095256" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <site name="key107_touch" pos="0 -0.252 0.012" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom name="key107" type="box" size="0.0113 0.0245 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.24 0" mass="0" rgba=".97 .95 .88 1" priority="1" />
+        <geom name="key107_tail" type="box" size="0.008175 0.05 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0.003125 -0.165 0" mass="0" rgba=".97 .95 .88 1" />
+        <geom name="key107_lever" type="box" size="0.0048 0.155 0.009" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.003125 0.035 0" />
+        <geom name="key107_pin" type="cylinder" size="0.0016 0.015" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.003125 0 0" />
+      </body>
+      <body name="hammer107" pos="0.2711892857 0.3780474535 0.769">
+        <inertial pos="0 0.15 0" mass="0.009" diaginertia="7.29e-07 5.76e-07 7.29e-07" />
+        <joint name="hammer107" type="hinge" axis="1 0 0" />
+        <geom name="hammer107" type="ellipsoid" size="0.0047 0.01 0.015" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.15 0" rgba=".97 .95 .88 1" />
+        <geom name="hammer107_shank" type="capsule" size="0.002" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0 0 0 0 0.15 0" />
+        <site name="hammer107_crown" pos="0 0.15 0.015" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="strike107" pos="0.2711892857 0.515 0.832" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="plate107" type="box" size="0.0055 0.0302357532 0.0025" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0.2711892857 0.515 0.8345" mass="0" rgba=".68 .70 .74 1" />
+      <geom name="resonator107" type="box" size="0.005 0.0302357532 0.053" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.2711892857 0.515 0.898" />
+      <body name="key108" pos="0.2832 0.284 0.728">
+        <inertial mass="0.105" pos="0 0.006494109732 0" diaginertia="0.006038507059 5.145e-06 0.006038507059" />
+        <joint name="key108" type="hinge" axis="1 0 0" range="0 0.04064646336" damping="0.095256" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <site name="key108_touch" pos="0 -0.252 0.012" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom name="key108" type="box" size="0.0113 0.0245 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.24 0" mass="0" rgba=".97 .95 .88 1" priority="1" />
+        <geom name="key108_tail" type="box" size="0.008175 0.05 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="-0.003125 -0.165 0" mass="0" rgba=".97 .95 .88 1" />
+        <geom name="key108_lever" type="box" size="0.0048 0.155 0.009" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.003125 0.035 0" />
+        <geom name="key108_pin" type="cylinder" size="0.0016 0.015" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.003125 0 0" />
+      </body>
+      <body name="hammer108" pos="0.2850964286 0.3780474535 0.769">
+        <inertial pos="0 0.15 0" mass="0.009" diaginertia="7.29e-07 5.76e-07 7.29e-07" />
+        <joint name="hammer108" type="hinge" axis="1 0 0" />
+        <geom name="hammer108" type="ellipsoid" size="0.0047 0.01 0.015" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.15 0" rgba=".97 .95 .88 1" />
+        <geom name="hammer108_shank" type="capsule" size="0.002" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0 0 0 0 0.15 0" />
+        <site name="hammer108_crown" pos="0 0.15 0.015" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="strike108" pos="0.2850964286 0.515 0.832" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="plate108" type="box" size="0.0055 0.029375 0.0025" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0.2850964286 0.515 0.8345" mass="0" rgba=".68 .70 .74 1" />
+      <geom name="resonator108" type="box" size="0.005 0.029375 0.053" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.2850964286 0.515 0.898" />
+      <body name="key109" pos="0.295 0.284 0.728">
+        <inertial mass="0.105" pos="0 0.005185290815 0" diaginertia="0.003847236085 5.145e-06 0.003847236085" />
+        <joint name="key109" type="hinge" axis="1 0 0" range="0 0.05061203878" damping="0.061206" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <site name="key109_touch" pos="0 -0.202 0.024" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom name="key109" type="box" size="0.00575 0.0475 0.018" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.1675 0.006" mass="0" rgba=".13 .115 .125 1" priority="1" />
+        <geom name="key109_lever" type="box" size="0.0048 0.155 0.009" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0.035 0" />
+        <geom name="key109_pin" type="cylinder" size="0.0016 0.015" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0 0" />
+      </body>
+      <body name="hammer109" pos="0.2990035714 0.3780474535 0.769">
+        <inertial pos="0 0.15 0" mass="0.009" diaginertia="7.29e-07 5.76e-07 7.29e-07" />
+        <joint name="hammer109" type="hinge" axis="1 0 0" />
+        <geom name="hammer109" type="ellipsoid" size="0.0047 0.01 0.015" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.15 0" rgba=".97 .95 .88 1" />
+        <geom name="hammer109_shank" type="capsule" size="0.002" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0 0 0 0 0.15 0" />
+        <site name="hammer109_crown" pos="0 0.15 0.015" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="strike109" pos="0.2990035714 0.515 0.832" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="plate109" type="box" size="0.0055 0.02853875077 0.0025" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0.2990035714 0.515 0.8345" mass="0" rgba=".68 .70 .74 1" />
+      <geom name="resonator109" type="box" size="0.005 0.02853875077 0.053" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.2990035714 0.515 0.898" />
+      <body name="key110" pos="0.3068 0.284 0.728">
+        <inertial mass="0.105" pos="0 0.006494109732 0" diaginertia="0.006038507059 5.145e-06 0.006038507059" />
+        <joint name="key110" type="hinge" axis="1 0 0" range="0 0.04064646336" damping="0.095256" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <site name="key110_touch" pos="0 -0.252 0.012" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom name="key110" type="box" size="0.0113 0.0245 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.24 0" mass="0" rgba=".97 .95 .88 1" priority="1" />
+        <geom name="key110_tail" type="box" size="0.00505 0.05 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.165 0" mass="0" rgba=".97 .95 .88 1" />
+        <geom name="key110_lever" type="box" size="0.0048 0.155 0.009" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0.035 0" />
+        <geom name="key110_pin" type="cylinder" size="0.0016 0.015" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0 0" />
+      </body>
+      <body name="hammer110" pos="0.3129107143 0.3780474535 0.769">
+        <inertial pos="0 0.15 0" mass="0.009" diaginertia="7.29e-07 5.76e-07 7.29e-07" />
+        <joint name="hammer110" type="hinge" axis="1 0 0" />
+        <geom name="hammer110" type="ellipsoid" size="0.0047 0.01 0.015" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.15 0" rgba=".97 .95 .88 1" />
+        <geom name="hammer110_shank" type="capsule" size="0.002" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0 0 0 0 0.15 0" />
+        <site name="hammer110_crown" pos="0 0.15 0.015" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="strike110" pos="0.3129107143 0.515 0.832" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="plate110" type="box" size="0.0055 0.02772630794 0.0025" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0.3129107143 0.515 0.8345" mass="0" rgba=".68 .70 .74 1" />
+      <geom name="resonator110" type="box" size="0.005 0.02772630794 0.053" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.3129107143 0.515 0.898" />
+      <body name="key111" pos="0.3186 0.284 0.728">
+        <inertial mass="0.105" pos="0 0.005185290815 0" diaginertia="0.003847236085 5.145e-06 0.003847236085" />
+        <joint name="key111" type="hinge" axis="1 0 0" range="0 0.05061203878" damping="0.061206" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <site name="key111_touch" pos="0 -0.202 0.024" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom name="key111" type="box" size="0.00575 0.0475 0.018" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.1675 0.006" mass="0" rgba=".13 .115 .125 1" priority="1" />
+        <geom name="key111_lever" type="box" size="0.0048 0.155 0.009" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0.035 0" />
+        <geom name="key111_pin" type="cylinder" size="0.0016 0.015" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0 0" />
+      </body>
+      <body name="hammer111" pos="0.3268178571 0.3780474535 0.769">
+        <inertial pos="0 0.15 0" mass="0.009" diaginertia="7.29e-07 5.76e-07 7.29e-07" />
+        <joint name="hammer111" type="hinge" axis="1 0 0" />
+        <geom name="hammer111" type="ellipsoid" size="0.0047 0.01 0.015" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.15 0" rgba=".97 .95 .88 1" />
+        <geom name="hammer111_shank" type="capsule" size="0.002" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0 0 0 0 0.15 0" />
+        <site name="hammer111_crown" pos="0 0.15 0.015" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="strike111" pos="0.3268178571 0.515 0.832" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="plate111" type="box" size="0.0055 0.02693699377 0.0025" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0.3268178571 0.515 0.8345" mass="0" rgba=".68 .70 .74 1" />
+      <geom name="resonator111" type="box" size="0.005 0.02693699377 0.053" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.3268178571 0.515 0.898" />
+      <body name="key112" pos="0.3304 0.284 0.728">
+        <inertial mass="0.105" pos="0 0.006494109732 0" diaginertia="0.006038507059 5.145e-06 0.006038507059" />
+        <joint name="key112" type="hinge" axis="1 0 0" range="0 0.04064646336" damping="0.095256" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <site name="key112_touch" pos="0 -0.252 0.012" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom name="key112" type="box" size="0.0113 0.0245 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.24 0" mass="0" rgba=".97 .95 .88 1" priority="1" />
+        <geom name="key112_tail" type="box" size="0.008175 0.05 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0.003125 -0.165 0" mass="0" rgba=".97 .95 .88 1" />
+        <geom name="key112_lever" type="box" size="0.0048 0.155 0.009" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.003125 0.035 0" />
+        <geom name="key112_pin" type="cylinder" size="0.0016 0.015" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.003125 0 0" />
+      </body>
+      <body name="hammer112" pos="0.340725 0.3780474535 0.769">
+        <inertial pos="0 0.15 0" mass="0.009" diaginertia="7.29e-07 5.76e-07 7.29e-07" />
+        <joint name="hammer112" type="hinge" axis="1 0 0" />
+        <geom name="hammer112" type="ellipsoid" size="0.0047 0.01 0.015" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.15 0" rgba=".97 .95 .88 1" />
+        <geom name="hammer112_shank" type="capsule" size="0.002" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0 0 0 0 0.15 0" />
+        <site name="hammer112_crown" pos="0 0.15 0.015" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="strike112" pos="0.340725 0.515 0.832" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="plate112" type="box" size="0.0055 0.02617014985 0.0025" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0.340725 0.515 0.8345" mass="0" rgba=".68 .70 .74 1" />
+      <geom name="resonator112" type="box" size="0.005 0.02617014985 0.053" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.340725 0.515 0.898" />
+      <body name="key113" pos="0.354 0.284 0.728">
+        <inertial mass="0.105" pos="0 0.006494109732 0" diaginertia="0.006038507059 5.145e-06 0.006038507059" />
+        <joint name="key113" type="hinge" axis="1 0 0" range="0 0.04064646336" damping="0.095256" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <site name="key113_touch" pos="0 -0.252 0.012" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom name="key113" type="box" size="0.0113 0.0245 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.24 0" mass="0" rgba=".97 .95 .88 1" priority="1" />
+        <geom name="key113_tail" type="box" size="0.008175 0.05 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="-0.003125 -0.165 0" mass="0" rgba=".97 .95 .88 1" />
+        <geom name="key113_lever" type="box" size="0.0048 0.155 0.009" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.003125 0.035 0" />
+        <geom name="key113_pin" type="cylinder" size="0.0016 0.015" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.003125 0 0" />
+      </body>
+      <body name="hammer113" pos="0.3546321429 0.3780474535 0.769">
+        <inertial pos="0 0.15 0" mass="0.009" diaginertia="7.29e-07 5.76e-07 7.29e-07" />
+        <joint name="hammer113" type="hinge" axis="1 0 0" />
+        <geom name="hammer113" type="ellipsoid" size="0.0047 0.01 0.015" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.15 0" rgba=".97 .95 .88 1" />
+        <geom name="hammer113_shank" type="capsule" size="0.002" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0 0 0 0 0.15 0" />
+        <site name="hammer113_crown" pos="0 0.15 0.015" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="strike113" pos="0.3546321429 0.515 0.832" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="plate113" type="box" size="0.0055 0.02542513648 0.0025" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0.3546321429 0.515 0.8345" mass="0" rgba=".68 .70 .74 1" />
+      <geom name="resonator113" type="box" size="0.005 0.02542513648 0.053" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.3546321429 0.515 0.898" />
+      <body name="key114" pos="0.3658 0.284 0.728">
+        <inertial mass="0.105" pos="0 0.005185290815 0" diaginertia="0.003847236085 5.145e-06 0.003847236085" />
+        <joint name="key114" type="hinge" axis="1 0 0" range="0 0.05061203878" damping="0.061206" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <site name="key114_touch" pos="0 -0.202 0.024" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom name="key114" type="box" size="0.00575 0.0475 0.018" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.1675 0.006" mass="0" rgba=".13 .115 .125 1" priority="1" />
+        <geom name="key114_lever" type="box" size="0.0048 0.155 0.009" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0.035 0" />
+        <geom name="key114_pin" type="cylinder" size="0.0016 0.015" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0 0" />
+      </body>
+      <body name="hammer114" pos="0.3685392857 0.3780474535 0.769">
+        <inertial pos="0 0.15 0" mass="0.009" diaginertia="7.29e-07 5.76e-07 7.29e-07" />
+        <joint name="hammer114" type="hinge" axis="1 0 0" />
+        <geom name="hammer114" type="ellipsoid" size="0.0047 0.01 0.015" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.15 0" rgba=".97 .95 .88 1" />
+        <geom name="hammer114_shank" type="capsule" size="0.002" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0 0 0 0 0.15 0" />
+        <site name="hammer114_crown" pos="0 0.15 0.015" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="strike114" pos="0.3685392857 0.515 0.832" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="plate114" type="box" size="0.0055 0.0247013322 0.0025" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0.3685392857 0.515 0.8345" mass="0" rgba=".68 .70 .74 1" />
+      <geom name="resonator114" type="box" size="0.005 0.0247013322 0.053" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.3685392857 0.515 0.898" />
+      <body name="key115" pos="0.3776 0.284 0.728">
+        <inertial mass="0.105" pos="0 0.006494109732 0" diaginertia="0.006038507059 5.145e-06 0.006038507059" />
+        <joint name="key115" type="hinge" axis="1 0 0" range="0 0.04064646336" damping="0.095256" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <site name="key115_touch" pos="0 -0.252 0.012" size="0.002" group="4" rgba="0 .8 .9 0" />
+        <geom name="key115" type="box" size="0.0113 0.0245 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.24 0" mass="0" rgba=".97 .95 .88 1" priority="1" />
+        <geom name="key115_tail" type="box" size="0.008175 0.05 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0.003125 -0.165 0" mass="0" rgba=".97 .95 .88 1" />
+        <geom name="key115_lever" type="box" size="0.0048 0.155 0.009" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.003125 0.035 0" />
+        <geom name="key115_pin" type="cylinder" size="0.0016 0.015" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.003125 0 0" />
+      </body>
+      <body name="hammer115" pos="0.3824464286 0.3780474535 0.769">
+        <inertial pos="0 0.15 0" mass="0.009" diaginertia="7.29e-07 5.76e-07 7.29e-07" />
+        <joint name="hammer115" type="hinge" axis="1 0 0" />
+        <geom name="hammer115" type="ellipsoid" size="0.0047 0.01 0.015" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.15 0" rgba=".97 .95 .88 1" />
+        <geom name="hammer115_shank" type="capsule" size="0.002" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" fromto="0 0 0 0 0.15 0" />
+        <site name="hammer115_crown" pos="0 0.15 0.015" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <site name="strike115" pos="0.3824464286 0.515 0.832" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <geom name="plate115" type="box" size="0.0055 0.02399813322 0.0025" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0.3824464286 0.515 0.8345" mass="0" rgba=".68 .70 .74 1" />
+      <geom name="resonator115" type="box" size="0.005 0.02399813322 0.053" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.3824464286 0.515 0.898" />
+      <geom name="keybed" type="box" size="0.525 0.294 0.054" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.294 0.635" mass="0" rgba=".33 .095 .055 1" />
+      <geom name="keyslip" type="box" size="0.525 0.008 0.035" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.008 0.695" mass="0" rgba=".33 .095 .055 1" />
+      <geom name="fallboard" type="box" size="0.525 0.018 0.045" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.192 0.802" mass="0" rgba=".33 .095 .055 1" />
+      <geom name="cheek0" type="box" size="0.0663 0.125 0.0405" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="-0.4587 0.125 0.71" mass="0" rgba=".33 .095 .055 1" />
+      <geom name="cheek1" type="box" size="0.0663 0.125 0.0405" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0.4587 0.125 0.71" mass="0" rgba=".33 .095 .055 1" />
+      <geom name="rail_felt" type="box" size="0.3894 0.004 0.0025" rgba=".70 .055 .045 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0.17 0.751" />
+      <geom name="inlay" type="box" size="0.4094 0.001 0.0015" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0.173 0.775" />
+      <geom name="lip" type="box" size="0.525 0.001 0.0017" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0 0.63" />
+      <geom name="badge0" type="box" size="0.002 0.0009 0.0065" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.022 0.173 0.808" />
+      <geom name="badge1" type="box" size="0.002 0.0009 0.00925" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.011 0.173 0.808" />
+      <geom name="badge2" type="box" size="0.002 0.0009 0.012" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0.173 0.808" />
+      <geom name="badge3" type="box" size="0.002 0.0009 0.00925" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.011 0.173 0.808" />
+      <geom name="badge4" type="box" size="0.002 0.0009 0.0065" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.022 0.173 0.808" />
+      <geom name="back" type="box" size="0.525 0.02 0.395" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.63 0.667" mass="0" rgba=".33 .095 .055 1" />
+      <geom name="roof" type="box" size="0.525 0.233 0.017" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.417 1.063" mass="0" rgba=".33 .095 .055 1" />
+      <geom name="footbar" type="box" size="0.475 0.0335 0.0265" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.39 0.095" mass="0" rgba=".33 .095 .055 1" />
+      <geom name="lower_sill" type="box" size="0.525 0.19 0.0325" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.449 0.294" mass="0" rgba=".33 .095 .055 1" />
+      <geom name="side0" type="box" size="0.026 0.21 0.3825" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="-0.499 0.425 0.666" mass="0" rgba=".33 .095 .055 1" />
+      <geom name="side1" type="box" size="0.026 0.21 0.3825" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0.499 0.425 0.666" mass="0" rgba=".33 .095 .055 1" />
+      <geom name="grille0" type="box" size="0.009 0.009 0.133" rgba=".33 .095 .055 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.451 0.207 0.912" />
+      <geom name="louver0" type="box" size="0.008 0.009 0.132" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.451 0.276 0.458" />
+      <geom name="grille1" type="box" size="0.009 0.009 0.133" rgba=".33 .095 .055 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.41 0.207 0.912" />
+      <geom name="louver1" type="box" size="0.008 0.009 0.132" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.41 0.276 0.458" />
+      <geom name="grille2" type="box" size="0.009 0.009 0.133" rgba=".33 .095 .055 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.369 0.207 0.912" />
+      <geom name="louver2" type="box" size="0.008 0.009 0.132" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.369 0.276 0.458" />
+      <geom name="grille3" type="box" size="0.009 0.009 0.133" rgba=".33 .095 .055 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.328 0.207 0.912" />
+      <geom name="louver3" type="box" size="0.008 0.009 0.132" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.328 0.276 0.458" />
+      <geom name="grille4" type="box" size="0.009 0.009 0.133" rgba=".33 .095 .055 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.287 0.207 0.912" />
+      <geom name="louver4" type="box" size="0.008 0.009 0.132" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.287 0.276 0.458" />
+      <geom name="grille5" type="box" size="0.009 0.009 0.133" rgba=".33 .095 .055 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.246 0.207 0.912" />
+      <geom name="louver5" type="box" size="0.008 0.009 0.132" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.246 0.276 0.458" />
+      <geom name="grille6" type="box" size="0.009 0.009 0.133" rgba=".33 .095 .055 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.205 0.207 0.912" />
+      <geom name="louver6" type="box" size="0.008 0.009 0.132" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.205 0.276 0.458" />
+      <geom name="grille7" type="box" size="0.009 0.009 0.133" rgba=".33 .095 .055 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.164 0.207 0.912" />
+      <geom name="louver7" type="box" size="0.008 0.009 0.132" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.164 0.276 0.458" />
+      <geom name="grille8" type="box" size="0.009 0.009 0.133" rgba=".33 .095 .055 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.123 0.207 0.912" />
+      <geom name="louver8" type="box" size="0.008 0.009 0.132" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.123 0.276 0.458" />
+      <geom name="grille9" type="box" size="0.009 0.009 0.133" rgba=".33 .095 .055 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.082 0.207 0.912" />
+      <geom name="louver9" type="box" size="0.008 0.009 0.132" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.082 0.276 0.458" />
+      <geom name="grille10" type="box" size="0.009 0.009 0.133" rgba=".33 .095 .055 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.041 0.207 0.912" />
+      <geom name="louver10" type="box" size="0.008 0.009 0.132" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.041 0.276 0.458" />
+      <geom name="grille11" type="box" size="0.009 0.009 0.133" rgba=".33 .095 .055 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0.207 0.912" />
+      <geom name="louver11" type="box" size="0.008 0.009 0.132" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0.276 0.458" />
+      <geom name="grille12" type="box" size="0.009 0.009 0.133" rgba=".33 .095 .055 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.041 0.207 0.912" />
+      <geom name="louver12" type="box" size="0.008 0.009 0.132" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.041 0.276 0.458" />
+      <geom name="grille13" type="box" size="0.009 0.009 0.133" rgba=".33 .095 .055 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.082 0.207 0.912" />
+      <geom name="louver13" type="box" size="0.008 0.009 0.132" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.082 0.276 0.458" />
+      <geom name="grille14" type="box" size="0.009 0.009 0.133" rgba=".33 .095 .055 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.123 0.207 0.912" />
+      <geom name="louver14" type="box" size="0.008 0.009 0.132" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.123 0.276 0.458" />
+      <geom name="grille15" type="box" size="0.009 0.009 0.133" rgba=".33 .095 .055 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.164 0.207 0.912" />
+      <geom name="louver15" type="box" size="0.008 0.009 0.132" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.164 0.276 0.458" />
+      <geom name="grille16" type="box" size="0.009 0.009 0.133" rgba=".33 .095 .055 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.205 0.207 0.912" />
+      <geom name="louver16" type="box" size="0.008 0.009 0.132" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.205 0.276 0.458" />
+      <geom name="grille17" type="box" size="0.009 0.009 0.133" rgba=".33 .095 .055 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.246 0.207 0.912" />
+      <geom name="louver17" type="box" size="0.008 0.009 0.132" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.246 0.276 0.458" />
+      <geom name="grille18" type="box" size="0.009 0.009 0.133" rgba=".33 .095 .055 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.287 0.207 0.912" />
+      <geom name="louver18" type="box" size="0.008 0.009 0.132" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.287 0.276 0.458" />
+      <geom name="grille19" type="box" size="0.009 0.009 0.133" rgba=".33 .095 .055 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.328 0.207 0.912" />
+      <geom name="louver19" type="box" size="0.008 0.009 0.132" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.328 0.276 0.458" />
+      <geom name="grille20" type="box" size="0.009 0.009 0.133" rgba=".33 .095 .055 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.369 0.207 0.912" />
+      <geom name="louver20" type="box" size="0.008 0.009 0.132" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.369 0.276 0.458" />
+      <geom name="grille21" type="box" size="0.009 0.009 0.133" rgba=".33 .095 .055 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.41 0.207 0.912" />
+      <geom name="louver21" type="box" size="0.008 0.009 0.132" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.41 0.276 0.458" />
+      <geom name="grille22" type="box" size="0.009 0.009 0.133" rgba=".33 .095 .055 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.451 0.207 0.912" />
+      <geom name="louver22" type="box" size="0.008 0.009 0.132" rgba=".84 .56 .29 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.451 0.276 0.458" />
+      <geom name="bead0" type="box" size="0.482 0.008 0.003" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0.195 0.838" />
+      <geom name="bead1" type="box" size="0.482 0.008 0.003" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0.195 1.031" />
+      <geom name="bead2" type="box" size="0.482 0.008 0.003" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0.267 0.33" />
+      <geom name="bead3" type="box" size="0.482 0.008 0.003" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0 0.267 0.586" />
+      <body name="pedal_soft" pos="0 0.359 0.066">
+        <inertial pos="0 -0.06 0" mass="0.085" diaginertia="0.000160395 8.73375e-06 0.00016708875" />
+        <joint name="pedal_soft" type="hinge" axis="1 0 0" range="0 0.18" stiffness="6" springref="-0.04" damping="0.075" limited="true" solreflimit=".002 1.25" solimplimit=".99 .999 .001" />
+        <geom name="pedal_soft" type="box" size="0.0165 0.075 0.006" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.06 0" mass="0" rgba=".85 .52 .15 1" />
+        <site name="pedal_soft_touch" pos="0 -0.12 0.006" size="0.002" group="4" rgba="0 .8 .9 0" />
+      </body>
+      <geom name="castor0" type="cylinder" size="0.039" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" fromto="-0.486 0.168 0.039 -0.448 0.168 0.039" rgba=".85 .52 .15 1" />
+      <geom name="leg0" type="box" size="0.0535 0.0535 0.2685" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="-0.467 0.168 0.328" mass="0" rgba=".33 .095 .055 1" />
+      <geom name="shoe0" type="box" size="0.056 0.056 0.018" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.467 0.168 0.093" />
+      <geom name="castor1" type="cylinder" size="0.039" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" fromto="-0.486 0.587 0.039 -0.448 0.587 0.039" rgba=".85 .52 .15 1" />
+      <geom name="leg1" type="box" size="0.0535 0.0535 0.2685" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="-0.467 0.587 0.328" mass="0" rgba=".33 .095 .055 1" />
+      <geom name="shoe1" type="box" size="0.056 0.056 0.018" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="-0.467 0.587 0.093" />
+      <geom name="castor2" type="cylinder" size="0.039" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" fromto="0.448 0.168 0.039 0.486 0.168 0.039" rgba=".85 .52 .15 1" />
+      <geom name="leg2" type="box" size="0.0535 0.0535 0.2685" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0.467 0.168 0.328" mass="0" rgba=".33 .095 .055 1" />
+      <geom name="shoe2" type="box" size="0.056 0.056 0.018" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.467 0.168 0.093" />
+      <geom name="castor3" type="cylinder" size="0.039" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" fromto="0.448 0.587 0.039 0.486 0.587 0.039" rgba=".85 .52 .15 1" />
+      <geom name="leg3" type="box" size="0.0535 0.0535 0.2685" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0.467 0.587 0.328" mass="0" rgba=".33 .095 .055 1" />
+      <geom name="shoe3" type="box" size="0.056 0.056 0.018" rgba=".85 .52 .15 1" mass="0" group="2" contype="0" conaffinity="0" pos="0.467 0.587 0.093" />
+      <inertial pos="0 0.352 0.69" mass="65.531" diaginertia="4.273167292 7.986590625 8.327897917" />
+    </body>
+  </worldbody>
+  <asset />
+  <equality>
+    <joint joint1="hammer60" joint2="key60" polycoef="0 8.155226334 0 0 0" solref=".002 1" solimp=".999 .9999 .00001" />
+    <joint joint1="hammer61" joint2="key61" polycoef="0 6.549451798 0 0 0" solref=".002 1" solimp=".999 .9999 .00001" />
+    <joint joint1="hammer62" joint2="key62" polycoef="0 8.155226334 0 0 0" solref=".002 1" solimp=".999 .9999 .00001" />
+    <joint joint1="hammer63" joint2="key63" polycoef="0 6.549451798 0 0 0" solref=".002 1" solimp=".999 .9999 .00001" />
+    <joint joint1="hammer64" joint2="key64" polycoef="0 8.155226334 0 0 0" solref=".002 1" solimp=".999 .9999 .00001" />
+    <joint joint1="hammer65" joint2="key65" polycoef="0 8.155226334 0 0 0" solref=".002 1" solimp=".999 .9999 .00001" />
+    <joint joint1="hammer66" joint2="key66" polycoef="0 6.549451798 0 0 0" solref=".002 1" solimp=".999 .9999 .00001" />
+    <joint joint1="hammer67" joint2="key67" polycoef="0 8.155226334 0 0 0" solref=".002 1" solimp=".999 .9999 .00001" />
+    <joint joint1="hammer68" joint2="key68" polycoef="0 6.549451798 0 0 0" solref=".002 1" solimp=".999 .9999 .00001" />
+    <joint joint1="hammer69" joint2="key69" polycoef="0 8.155226334 0 0 0" solref=".002 1" solimp=".999 .9999 .00001" />
+    <joint joint1="hammer70" joint2="key70" polycoef="0 6.549451798 0 0 0" solref=".002 1" solimp=".999 .9999 .00001" />
+    <joint joint1="hammer71" joint2="key71" polycoef="0 8.155226334 0 0 0" solref=".002 1" solimp=".999 .9999 .00001" />
+    <joint joint1="hammer72" joint2="key72" polycoef="0 8.155226334 0 0 0" solref=".002 1" solimp=".999 .9999 .00001" />
+    <joint joint1="hammer73" joint2="key73" polycoef="0 6.549451798 0 0 0" solref=".002 1" solimp=".999 .9999 .00001" />
+    <joint joint1="hammer74" joint2="key74" polycoef="0 8.155226334 0 0 0" solref=".002 1" solimp=".999 .9999 .00001" />
+    <joint joint1="hammer75" joint2="key75" polycoef="0 6.549451798 0 0 0" solref=".002 1" solimp=".999 .9999 .00001" />
+    <joint joint1="hammer76" joint2="key76" polycoef="0 8.155226334 0 0 0" solref=".002 1" solimp=".999 .9999 .00001" />
+    <joint joint1="hammer77" joint2="key77" polycoef="0 8.155226334 0 0 0" solref=".002 1" solimp=".999 .9999 .00001" />
+    <joint joint1="hammer78" joint2="key78" polycoef="0 6.549451798 0 0 0" solref=".002 1" solimp=".999 .9999 .00001" />
+    <joint joint1="hammer79" joint2="key79" polycoef="0 8.155226334 0 0 0" solref=".002 1" solimp=".999 .9999 .00001" />
+    <joint joint1="hammer80" joint2="key80" polycoef="0 6.549451798 0 0 0" solref=".002 1" solimp=".999 .9999 .00001" />
+    <joint joint1="hammer81" joint2="key81" polycoef="0 8.155226334 0 0 0" solref=".002 1" solimp=".999 .9999 .00001" />
+    <joint joint1="hammer82" joint2="key82" polycoef="0 6.549451798 0 0 0" solref=".002 1" solimp=".999 .9999 .00001" />
+    <joint joint1="hammer83" joint2="key83" polycoef="0 8.155226334 0 0 0" solref=".002 1" solimp=".999 .9999 .00001" />
+    <joint joint1="hammer84" joint2="key84" polycoef="0 8.155226334 0 0 0" solref=".002 1" solimp=".999 .9999 .00001" />
+    <joint joint1="hammer85" joint2="key85" polycoef="0 6.549451798 0 0 0" solref=".002 1" solimp=".999 .9999 .00001" />
+    <joint joint1="hammer86" joint2="key86" polycoef="0 8.155226334 0 0 0" solref=".002 1" solimp=".999 .9999 .00001" />
+    <joint joint1="hammer87" joint2="key87" polycoef="0 6.549451798 0 0 0" solref=".002 1" solimp=".999 .9999 .00001" />
+    <joint joint1="hammer88" joint2="key88" polycoef="0 8.155226334 0 0 0" solref=".002 1" solimp=".999 .9999 .00001" />
+    <joint joint1="hammer89" joint2="key89" polycoef="0 8.155226334 0 0 0" solref=".002 1" solimp=".999 .9999 .00001" />
+    <joint joint1="hammer90" joint2="key90" polycoef="0 6.549451798 0 0 0" solref=".002 1" solimp=".999 .9999 .00001" />
+    <joint joint1="hammer91" joint2="key91" polycoef="0 8.155226334 0 0 0" solref=".002 1" solimp=".999 .9999 .00001" />
+    <joint joint1="hammer92" joint2="key92" polycoef="0 6.549451798 0 0 0" solref=".002 1" solimp=".999 .9999 .00001" />
+    <joint joint1="hammer93" joint2="key93" polycoef="0 8.155226334 0 0 0" solref=".002 1" solimp=".999 .9999 .00001" />
+    <joint joint1="hammer94" joint2="key94" polycoef="0 6.549451798 0 0 0" solref=".002 1" solimp=".999 .9999 .00001" />
+    <joint joint1="hammer95" joint2="key95" polycoef="0 8.155226334 0 0 0" solref=".002 1" solimp=".999 .9999 .00001" />
+    <joint joint1="hammer96" joint2="key96" polycoef="0 8.155226334 0 0 0" solref=".002 1" solimp=".999 .9999 .00001" />
+    <joint joint1="hammer97" joint2="key97" polycoef="0 6.549451798 0 0 0" solref=".002 1" solimp=".999 .9999 .00001" />
+    <joint joint1="hammer98" joint2="key98" polycoef="0 8.155226334 0 0 0" solref=".002 1" solimp=".999 .9999 .00001" />
+    <joint joint1="hammer99" joint2="key99" polycoef="0 6.549451798 0 0 0" solref=".002 1" solimp=".999 .9999 .00001" />
+    <joint joint1="hammer100" joint2="key100" polycoef="0 8.155226334 0 0 0" solref=".002 1" solimp=".999 .9999 .00001" />
+    <joint joint1="hammer101" joint2="key101" polycoef="0 8.155226334 0 0 0" solref=".002 1" solimp=".999 .9999 .00001" />
+    <joint joint1="hammer102" joint2="key102" polycoef="0 6.549451798 0 0 0" solref=".002 1" solimp=".999 .9999 .00001" />
+    <joint joint1="hammer103" joint2="key103" polycoef="0 8.155226334 0 0 0" solref=".002 1" solimp=".999 .9999 .00001" />
+    <joint joint1="hammer104" joint2="key104" polycoef="0 6.549451798 0 0 0" solref=".002 1" solimp=".999 .9999 .00001" />
+    <joint joint1="hammer105" joint2="key105" polycoef="0 8.155226334 0 0 0" solref=".002 1" solimp=".999 .9999 .00001" />
+    <joint joint1="hammer106" joint2="key106" polycoef="0 6.549451798 0 0 0" solref=".002 1" solimp=".999 .9999 .00001" />
+    <joint joint1="hammer107" joint2="key107" polycoef="0 8.155226334 0 0 0" solref=".002 1" solimp=".999 .9999 .00001" />
+    <joint joint1="hammer108" joint2="key108" polycoef="0 8.155226334 0 0 0" solref=".002 1" solimp=".999 .9999 .00001" />
+    <joint joint1="hammer109" joint2="key109" polycoef="0 6.549451798 0 0 0" solref=".002 1" solimp=".999 .9999 .00001" />
+    <joint joint1="hammer110" joint2="key110" polycoef="0 8.155226334 0 0 0" solref=".002 1" solimp=".999 .9999 .00001" />
+    <joint joint1="hammer111" joint2="key111" polycoef="0 6.549451798 0 0 0" solref=".002 1" solimp=".999 .9999 .00001" />
+    <joint joint1="hammer112" joint2="key112" polycoef="0 8.155226334 0 0 0" solref=".002 1" solimp=".999 .9999 .00001" />
+    <joint joint1="hammer113" joint2="key113" polycoef="0 8.155226334 0 0 0" solref=".002 1" solimp=".999 .9999 .00001" />
+    <joint joint1="hammer114" joint2="key114" polycoef="0 6.549451798 0 0 0" solref=".002 1" solimp=".999 .9999 .00001" />
+    <joint joint1="hammer115" joint2="key115" polycoef="0 8.155226334 0 0 0" solref=".002 1" solimp=".999 .9999 .00001" />
+  </equality>
+</mujoco>

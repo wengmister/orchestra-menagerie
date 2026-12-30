@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+build/
+dist/
+variants/
+
+# Compiled by python -m orchestra_menagerie.build
+/orchestra_menagerie/audio/_solver.*
+/orchestra_menagerie/mechanics/_step.*
+
+MUJOCO_LOG.TXT
+
+.agent-history/
+.claude/

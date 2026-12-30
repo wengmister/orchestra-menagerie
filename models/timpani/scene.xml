@@ -1,0 +1,16 @@
+<mujoco model="timpani preview">
+  <include file="timpani.xml"/>
+  <option gravity="0 0 0"/>
+  <statistic center="0.03 -0.0565 -0.4437" extent="1.099"/>
+  <visual>
+    <global azimuth="116" elevation="-28"/>
+    <headlight ambient=".39 .39 .39" diffuse=".47 .47 .47" specular=".24 .24 .24"/>
+  </visual>
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1=".11 .15 .18" rgb2=".19 .25 .28"
+             width="256" height="1536"/>
+  </asset>
+  <worldbody>
+    <light type="directional" dir="-.6 .5 -1" diffuse=".37 .35 .32" specular=".32 .3 .26"/>
+  </worldbody>
+</mujoco>

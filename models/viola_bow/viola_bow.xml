@@ -1,0 +1,24 @@
+<mujoco model="viola_bow">
+  <compiler angle="radian" />
+  <option timestep="6.25e-06" integrator="Euler" cone="elliptic" impratio="10" ccd_tolerance="1e-10" ccd_iterations="150" />
+  <worldbody>
+    <body name="viola_bow">
+      <freejoint name="root" />
+      <site name="origin" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <inertial pos="0 -0.219 0" mass="0.07" diaginertia="0.00306453 2.52e-06 0.00306453" />
+      <geom name="frog" type="box" size="0.0075 0.024 0.012" rgba=".15 .12 .10 1" priority="3" friction="1.25 .005 .001" condim="6" mass="0" solref=".004 1" solimp=".97 .997 .0008" />
+      <geom name="ferrule" type="box" size="0.0065 0.004 0.003" pos="0 -0.02 -0.0115" rgba=".76 .76 .74 1" priority="3" friction="1.25 .005 .001" condim="6" mass="0" solref=".004 1" solimp=".97 .997 .0008" />
+      <geom name="stick" type="capsule" size="0.004" fromto="0 -0.68705 0.008 0 0.036 0.008" rgba=".5 .21 .08 1" priority="3" friction="1.25 .005 .001" condim="6" mass="0" solref=".004 1" solimp=".97 .997 .0008" />
+      <geom name="tip" type="mesh" mesh="tip" rgba=".5 .21 .08 1" priority="3" friction="1.25 .005 .001" condim="6" mass="0" solref=".004 1" solimp=".97 .997 .0008" />
+      <geom name="hair" type="box" size="0.0055 0.325 0.0004" pos="0 -0.349 -0.014" mass="0" priority="2" friction=".09 .0001 .0001" solref=".012 1" solimp=".8 .99 .001" rgba=".93 .88 .74 1" />
+      <site name="grip" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <site name="hair_start" pos="0 -0.024 -0.014" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <site name="hair_end" pos="0 -0.674 -0.014" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <site name="stick_origin" pos="0 0.04 0.008" size="0.002" group="4" rgba="0 .8 .9 0" />
+      <site name="balance" pos="0 -0.219 0" size="0.002" group="4" rgba="0 .8 .9 0" />
+    </body>
+  </worldbody>
+  <asset>
+    <mesh name="tip" vertex="-0.0055 -0.674 -0.014 0.0055 -0.674 -0.014 -0.0055 -0.705 -0.014 0.0055 -0.705 -0.014 -0.0024 -0.69105 0.008 0.0024 -0.69105 0.008 -0.0024 -0.68175 0.008 0.0024 -0.68175 0.008" />
+  </asset>
+</mujoco>

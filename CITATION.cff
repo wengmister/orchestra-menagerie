@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: If you use these models, please cite this repository.
+title: Orchestra Menagerie
+type: software
+version: 0.0.1
+license: Apache-2.0
+repository-code: https://github.com/wengmister/orchestra-menagerie
+authors:
+  - given-names: Zhengyang Kris
+    family-names: Weng

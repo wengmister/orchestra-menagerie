@@ -1,0 +1,56 @@
+name: Menagerie CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ matrix.os }} / Python ${{ matrix.python }} / MuJoCo ${{ matrix.mujoco }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python: '3.13'
+            mujoco: '4.2.0'
+          - os: windows-latest
+            python: '3.12'
+            mujoco: '4.0.1'
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Build the distribution from source
+        run: |
+          gcc --version
+          python -m pip install build
+          python -m build
+      - name: Exercise the installed wheel outside the checkout
+        shell: bash
+        run: |
+          python -m pip install "mujoco==${{ matrix.mujoco }}" scipy dist/*.whl
+          python -I -m orchestra_menagerie.build
+          python -I tests/check_wheel.py
+      - name: Test the source, generated models, native solvers and sound
+        run: |
+          python -m pip install -e ".[dev]" "mujoco==${{ matrix.mujoco }}"
+          python -m orchestra_menagerie.build
+          python -m pytest -n 2 -q
+          python examples/compose_scene.py
+          python examples/play_trumpet.py trumpet.wav

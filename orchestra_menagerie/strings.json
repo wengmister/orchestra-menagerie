@@ -1,0 +1,42 @@
+{
+  "reference": "Charlotte G. M. Desvages, Physical Modelling of the Bowed String and Applications to Sound Synthesis, PhD thesis, University of Edinburgh, 2018, pp. xxix–xxx.",
+  "url": "https://era.ed.ac.uk/server/api/core/bitstreams/339a88bd-99b0-4a6d-b0f4-3dff86a836b2/content#page=30",
+  "instruments": {
+    "violin": {
+      "source_scale_mm": 320,
+      "courses": [
+        {"midi": 55, "density_g_m": 2.79, "radius_mm": 0.425, "source_tension_N": 43.9, "young_GPa": 4.79, "core_fraction": 0.5},
+        {"midi": 62, "density_g_m": 1.61, "radius_mm": 0.44, "source_tension_N": 56.88, "young_GPa": 4.56, "core_fraction": 0.5},
+        {"midi": 69, "density_g_m": 0.72, "radius_mm": 0.3, "source_tension_N": 57.1, "young_GPa": 19.5, "core_fraction": 0.5},
+        {"midi": 76, "density_g_m": 0.41, "radius_mm": 0.165, "source_tension_N": 73, "young_GPa": 62.5, "core_fraction": 1}
+      ]
+    },
+    "viola": {
+      "source_scale_mm": 380,
+      "courses": [
+        {"midi": 48, "density_g_m": 4.87, "radius_mm": 0.36, "source_tension_N": 48.13, "young_GPa": 18.1, "core_fraction": 0.5},
+        {"midi": 55, "density_g_m": 2.17, "radius_mm": 0.335, "source_tension_N": 48.15, "young_GPa": 8.01, "core_fraction": 0.5},
+        {"midi": 62, "density_g_m": 1.26, "radius_mm": 0.22, "source_tension_N": 62.78, "young_GPa": 55.3, "core_fraction": 0.5},
+        {"midi": 69, "density_g_m": 0.82, "radius_mm": 0.18, "source_tension_N": 91.7, "young_GPa": 81.3, "core_fraction": 0.5}
+      ]
+    },
+    "cello": {
+      "source_scale_mm": 690,
+      "courses": [
+        {"midi": 36, "density_g_m": 21.2, "radius_mm": 0.72, "source_tension_N": 172.74, "young_GPa": 22.4, "core_fraction": 0.5},
+        {"midi": 43, "density_g_m": 6.16, "radius_mm": 0.605, "source_tension_N": 112.67, "young_GPa": 8.6, "core_fraction": 0.5},
+        {"midi": 50, "density_g_m": 2.5, "radius_mm": 0.44, "source_tension_N": 102.6, "young_GPa": 25, "core_fraction": 0.5},
+        {"midi": 57, "density_g_m": 1.66, "radius_mm": 0.375, "source_tension_N": 153, "young_GPa": 25, "core_fraction": 0.5}
+      ]
+    },
+    "double_bass": {
+      "source_scale_mm": 1060,
+      "courses": [
+        {"midi": 28, "density_g_m": 40.72, "radius_mm": 1.286, "source_tension_N": 310.65, "young_GPa": 200, "core_fraction": 0.5},
+        {"midi": 33, "density_g_m": 22.16, "radius_mm": 0.95, "source_tension_N": 301.35, "young_GPa": 200, "core_fraction": 0.5},
+        {"midi": 38, "density_g_m": 12.04, "radius_mm": 0.699, "source_tension_N": 291.54, "young_GPa": 200, "core_fraction": 0.5},
+        {"midi": 43, "density_g_m": 6.62, "radius_mm": 0.518, "source_tension_N": 285.53, "young_GPa": 200, "core_fraction": 0.5}
+      ]
+    }
+  }
+}

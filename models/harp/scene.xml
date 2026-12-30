@@ -1,0 +1,16 @@
+<mujoco model="harp preview">
+  <include file="harp.xml"/>
+  <option gravity="0 0 0"/>
+  <statistic center="0.463 -0.0079 0.9081" extent="2.0549"/>
+  <visual>
+    <global azimuth="66" elevation="-12"/>
+    <headlight ambient=".39 .39 .39" diffuse=".47 .47 .47" specular=".24 .24 .24"/>
+  </visual>
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1=".11 .15 .18" rgb2=".19 .25 .28"
+             width="256" height="1536"/>
+  </asset>
+  <worldbody>
+    <light type="directional" dir="-.6 .5 -1" diffuse=".37 .35 .32" specular=".32 .3 .26"/>
+  </worldbody>
+</mujoco>
