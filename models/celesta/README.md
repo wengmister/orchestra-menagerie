@@ -32,8 +32,7 @@ No touch measurements of a celesta were found, so the action is a copy of the
 piano action. The bars do not move, and the pedal acts on nothing in the
 model.
 
-Dimensions, masses and stiffnesses are traced to their sources in
-[docs/keyboards.md](../../docs/keyboards.md).
+See [how the model was built](../../docs/modeling/keyboards.md) for dimensions, forces and sources.
 
 ## License
 

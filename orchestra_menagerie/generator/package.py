@@ -42,10 +42,11 @@ VIEWS = {
     "contrabassoon": (0.4101, 0.1824, -0.051, 0.9471, 109, -58),
     "saxophone": (0.2789, 0.0452, 0.0612, 0.4058, 109, -22),
 }
-DOCS = {
-    "bowed": "bowed.md", "bow": "bowed.md", "piston": "valves.md",
-    "slide": "slides.md", "rotary": "rotary.md", "percussion": "percussion.md",
-    "keyboard": "keyboards.md", "harp": "keyboards.md", "woodwind": "woodwinds.md",
+# Key into the same source list used to check each model's parameters.
+MODEL_GUIDES = {
+    "bowed": "setup", "bow": "setup", "piston": "brass", "slide": "slide",
+    "rotary": "rotary", "percussion": "percussion-data", "keyboard": "keys",
+    "harp": "keys", "woodwind": "ww",
 }
 
 
@@ -117,6 +118,7 @@ def handles(name):
 def readme(name):
     """Facts come from the compiled model, sources and limits from the record."""
     asset, record = get(name), RECORD["models"][name]
+    guide = RECORD["sources"][MODEL_GUIDES[asset.family]]
     m = asset.model()
     mass = m.body_mass.sum()
     weight = f"{mass:.3g} kg" if mass >= 1 else f"{1000*mass:.3g} g"
@@ -151,8 +153,7 @@ python -m mujoco.viewer --mjcf scene.xml
 
 {paragraph(record["limits"])}
 
-Dimensions, masses and stiffnesses are traced to their sources in
-[docs/{DOCS[asset.family]}](../../docs/{DOCS[asset.family]}).
+See [how the model was built](../../{guide}) for dimensions, forces and sources.
 
 ## License
 

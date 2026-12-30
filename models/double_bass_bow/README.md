@@ -33,8 +33,7 @@ so the swing weight is scaled from the violin bow and could be off by about
 15%. Bass bows vary more than the others, and German-style bows have a
 different frog and grip.
 
-Dimensions, masses and stiffnesses are traced to their sources in
-[docs/bowed.md](../../docs/bowed.md).
+See [how the model was built](../../docs/modeling/bowed_strings.md) for dimensions, forces and sources.
 
 ## License
 

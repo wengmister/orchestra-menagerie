@@ -32,8 +32,7 @@ The stick and hair do not bend. Rotation about the long axis is an estimate.
 The stick and hair lengths come from a different bow than the mass and
 balance.
 
-Dimensions, masses and stiffnesses are traced to their sources in
-[docs/bowed.md](../../docs/bowed.md).
+See [how the model was built](../../docs/modeling/bowed_strings.md) for dimensions, forces and sources.
 
 ## License
 

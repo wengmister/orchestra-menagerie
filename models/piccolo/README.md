@@ -32,8 +32,7 @@ Pad openings follow a Yamaha service manual. The key forces are those of a
 flute. Trill keys and linkages are left out. Seven keys cannot play every
 chromatic fingering.
 
-Dimensions, masses and stiffnesses are traced to their sources in
-[docs/woodwinds.md](../../docs/woodwinds.md).
+See [how the model was built](../../docs/modeling/woodwinds.md) for dimensions, forces and sources.
 
 ## License
 

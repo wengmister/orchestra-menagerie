@@ -37,7 +37,7 @@ CHART = {name: tuple(note+shift for note in notes) for name, notes, shift in (
 
 
 class WindStream(FrameStream):
-    """Use key0 through key6 angles in radians, ordered as in docs/woodwinds.md.
+    """Use key0 through key6 angles in radians, ordered as in docs/modeling/woodwinds.md.
 
     key_limits gives full travel. last_length is the current block's effective
     tube length (m), last_pressure the normalized pressure in the resonator.

@@ -13,7 +13,7 @@ def fields(name, record=RECORD):
     result = {}
     for kind, source, keys in record["families"][entry["family"]] + entry["extra"]:
         if kind not in KINDS or source not in record["sources"]:
-            raise ValueError(f"Invalid evidence for {name} / {keys}")
+            raise ValueError(f"Invalid parameter source or label for {name} / {keys}")
         for key in keys.split():
             if key in result:
                 raise ValueError(f"{name} has multiple claims for {key}")

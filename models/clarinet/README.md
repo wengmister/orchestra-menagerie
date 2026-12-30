@@ -32,8 +32,7 @@ Solid pads stand in for the ring keys, and the thumb has a register key but no
 tone hole. Some openings come from nearby keys in the same service manual.
 Seven keys cannot play every chromatic fingering.
 
-Dimensions, masses and stiffnesses are traced to their sources in
-[docs/woodwinds.md](../../docs/woodwinds.md).
+See [how the model was built](../../docs/modeling/woodwinds.md) for dimensions, forces and sources.
 
 ## License
 

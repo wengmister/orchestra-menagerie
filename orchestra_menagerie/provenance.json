@@ -1,13 +1,13 @@
 {
   "sources": {
-    "setup": "docs/bowed.md",
+    "setup": "docs/modeling/bowed_strings.md",
     "strings": "orchestra_menagerie/strings.json",
-    "brass": "docs/valves.md",
-    "rotary": "docs/rotary.md",
-    "slide": "docs/slides.md",
-    "percussion-data": "docs/percussion.md",
-    "keys": "docs/keyboards.md",
-    "ww": "docs/woodwinds.md"
+    "brass": "docs/modeling/piston_valves.md",
+    "rotary": "docs/modeling/rotary_valves.md",
+    "slide": "docs/modeling/trombones.md",
+    "percussion-data": "docs/modeling/percussion.md",
+    "keys": "docs/modeling/keyboards.md",
+    "ww": "docs/modeling/woodwinds.md"
   },
   "families": {
     "bowed": [

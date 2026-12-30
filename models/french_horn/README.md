@@ -33,8 +33,7 @@ The levers are too light: published measurements on another horn need about
 three times the force at rest and at full travel. Thumb lever layout, inertia
 and damping are estimates.
 
-Dimensions, masses and stiffnesses are traced to their sources in
-[docs/rotary.md](../../docs/rotary.md).
+See [how the model was built](../../docs/modeling/rotary_valves.md) for dimensions, forces and sources.
 
 ## License
 

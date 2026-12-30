@@ -1,4 +1,4 @@
-"""Passive normal impact coordinates for orchestral percussion. See PERCUSSION.md."""
+"""Passive normal impact coordinates for orchestral percussion. See docs/modeling/percussion.md."""
 import math
 
 from .mjcf import add, inertia, marker, solid

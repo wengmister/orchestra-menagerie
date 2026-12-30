@@ -31,8 +31,7 @@ generic replacement parts. The bottom force of 1.6 N is 43% below one informal
 force-gauge reading on a student trumpet. The 43 g piston is an estimate from
 forum reports, and a patent gives 45 to 60 g for typical trumpet pistons.
 
-Dimensions, masses and stiffnesses are traced to their sources in
-[docs/valves.md](../../docs/valves.md).
+See [how the model was built](../../docs/modeling/piston_valves.md) for dimensions, forces and sources.
 
 ## License
 

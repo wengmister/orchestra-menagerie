@@ -1,11 +1,10 @@
 # Trumpet and tuba
 
-These are two composite mechanisms. No one instrument supplied all the parts. The
-strongest motion evidence is a measured trumpet displacement range. Installed
-spring preload, damping and tuba travel on a modern four-valve horn remain open
-measurement questions.
+The pistons move straight down and springs return them. The trumpet has 16 mm of measured
+travel. The tuba uses an estimated 25.8 mm. Both models combine parts from several sources.
+For tasks that depend on finger force, try the [light and heavy springs](#spring-scenarios).
 
-## Stroke and envelope
+## Valve travel and instrument size
 
 - **Trumpet.** [Lionel Velut, Aix-Marseille, 2016, pp. 48–51](https://theses.fr/2016AIXM4764.pdf#page=48)
   identifies the Yamaha YTR-1335, illustrates its three piston sensors and gives
@@ -31,7 +30,7 @@ All coordinates below are in mm from the second button's resting top. In the
 reference images u is rightward and v downward in pixels. Read the centers
 by eye, round dimensions and use approximate orthographic projections.
 Bell width sets the horizontal scale. Ellipse aspect ratios suggest tilt.
-A single view leaves depth ambiguous. The [projection test](../tests/test_valves.py)
+A single view leaves depth ambiguous. The [projection test](../../tests/test_valves.py)
 checks landmark transcription within 10 pixels, including the signs of the
 axes. These same landmarks were used to build the models. The residuals
 cannot establish accuracy against a physical instrument.
@@ -159,7 +158,7 @@ sticking in this model.
 Light and heavy explore spring uncertainty at fixed moving mass, stroke,
 initial compression and damping. Use the midpoint in each input dimension
 between nominal and the corresponding soft or stiff corner of the
-[sensitivity ranges](../orchestra_menagerie/provenance.json). This deliberately avoids the most
+[sensitivity ranges](../../orchestra_menagerie/provenance.json). This deliberately avoids the most
 extreme combinations. For trumpet, vary active turns and effective outside
 diameter at fixed total turns. For tuba, vary active turns and wire diameter
 and keep two inactive turns. The nominal inputs and distributed XML stay
@@ -174,23 +173,21 @@ unchanged.
 | Tuba | Nominal | 8 | 0.800 | 109.1 | 1.96 | 49.1 |
 | Tuba | Heavy | 7.5 | 0.825 | 132.2 | 2.61 | 42.2 |
 
-The table uses a supported instrument with the press axis downward,
-static force from the spring equation and simulated release at 0.125 ms.
-Write a variant with
-`python -m orchestra_menagerie.generator --model trumpet --valve-action heavy --out variants`.
-All three scenarios undergo the same force, convergence and
-settling checks. They describe possible actions without establishing a
-manufacturer setting or measured distribution.
+The table assumes the instrument is supported and the press axis points down. The spring equation
+gives the static force. The simulation uses a 0.125 ms time step for the return.
+To generate a heavier trumpet action, run this from the repository root.
 
-At the soft tuba corner (0.75 mm wire and 9 active turns) the opening
-force falls to 0.034 N. The piston still exceeded the settling criterion
-at 150 ms in the downward simulation. At the stiff corners (trumpet
-14.17 mm outer diameter with 6.25 active turns, tuba 0.85 mm wire with
-7 active turns), pressing upward gave peak free trajectory errors of
-0.056 and 0.060 mm respectively, above the 0.055 mm test limit.
-These endpoints remain sensitivity bounds only.
+```sh
+python -m orchestra_menagerie.generator --model trumpet --valve-action heavy --out variants
+```
 
-## What can be compared
+Light, nominal and heavy settings pass the same force and return tests. More extreme springs
+can fail them. A 0.75 mm tuba spring with nine active turns gave just 0.034 N of opening force
+and failed to settle within 150 ms. At the stiffest settings, upward presses produced errors of
+0.056 mm on trumpet and 0.060 mm on tuba, above the 0.055 mm limit. These extremes bound
+the sensitivity study. They are outside the three settings in the table.
+
+## Button force
 
 For a supported instrument, let q increase from the open stop toward the
 depressed stop. In the interior, m q″ + c q′ + k(q + preload) = F + m g_axis.
@@ -202,19 +199,16 @@ just inside the bottom are 0.43, 1.00, 1.57 N on trumpet and 0.56, 1.96,
 A [modified Courtois with reworked flugelhorn springs, post 17](https://trumpetboards.com/threads/valve-springs.1207/)
 reportedly took 100 gf (0.98 N) at halfway. Another [informal comparison](https://www.reddit.com/r/euphonium/comments/1b3sctx/how_much_weightforce_is_needed_to_press_a/)
 reports 280 gf (2.75 N) at full closure on an unspecified Yamaha student
-trumpet, substantially higher than this model. The YEP-321 in that discussion
-is a euphonium. Neither report gives a matched force sweep, stop criterion
-or passive return trace. [Widholm and Campidell, pp. 57 and 59](https://www.widholm.at/wp-content/uploads/2021/01/1996_Ventile.pdf#page=6)
+trumpet. Neither report includes a force curve or release time. [Widholm and Campidell, pp. 57 and 59](https://www.widholm.at/wp-content/uploads/2021/01/1996_Ventile.pdf#page=6)
 plot impedance over a displacement axis reaching 17 mm on an experimental
 trumpet. This does not measure release time. Treat predicted forces and
 timings as hypotheses until a specimen is measured.
 
-[Other published readings](evidence.md#published-measurements) that played no
-part in building the models are collected separately.
+See [force comparisons](../validation.md#valves-and-levers) for the limits of these estimates.
 
-## Passive release reference
+## How quickly the pistons return
 
-[The return test](../tests/valve_rig.py) fixes the instrument, sets q(0) to the full stroke S,
+[The return test](../../tests/valve_rig.py) fixes the instrument, sets q(0) to the full stroke S,
 sets velocity to zero and removes all external force. With a = c/(2m),
 w = √(k/m − a²) and b = mg_axis/k − preload, the free solution is
 

@@ -30,8 +30,7 @@ or stick.
 Each bar is one moving coordinate at its center. Bar lengths are computed from
 the pitch. Damping is an estimate.
 
-Dimensions, masses and stiffnesses are traced to their sources in
-[docs/percussion.md](../../docs/percussion.md).
+See [how the model was built](../../docs/modeling/percussion.md) for dimensions, forces and sources.
 
 ## License
 

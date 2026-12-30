@@ -1,11 +1,11 @@
 # French horn and rotary valves
 
-The double horn models the left hand controls of a Yamaha YHR-567GDB composite.
+The left hand operates three finger levers and a thumb lever. The layout follows a Yamaha YHR-567GDB.
 The [Yamaha specification](https://jp.yamaha.com/musical-instruments/brass-woodwinds/products/frenchhorns/yhr-567gdb/specs.html)
 gives four rod-linked rotors, F/B♭ full double, 12 mm bore and HR-32C4 mouthpiece.
 The horn defaults to F. Pressing the thumb lever selects B♭. The real change
 lever is [reversible](https://jp.yamaha.com/musical-instruments/brass-woodwinds/products/frenchhorns/yhr-567gdb/).
-The asset represents mechanical positions only.
+The [sound engine](../audio.md#brass) uses the four rotor angles to calculate the sounding tube length.
 
 ## Horn dimensions
 
@@ -72,7 +72,7 @@ The crank indicates rotation. No rods, backlash or variable gearing are resolved
   c = G² 2π η r³ L/h, or 0.00161 and 0.00077 N·m·s/rad. Ports,
   bearing and linkage drag, lubricant choice and wear can change this.
 
-[Mechanical tests](../tests/test_rotary.py) compare free release with the
+[Mechanical tests](../../tests/test_rotary.py) compare free release with the
 zero-gravity oscillator at two timesteps and check a guided 75 g probe,
 full travel and withdrawal on every control. They also check that a
 40 mm sphere enters the horn bell and meets its inner wall around the

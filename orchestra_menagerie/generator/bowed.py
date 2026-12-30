@@ -1,4 +1,4 @@
-"""Bowed strings and the violin bow. Dimensions and sources in docs/bowed.md."""
+"""Bowed strings and bows. Dimensions and sources in docs/modeling/bowed_strings.md."""
 import math
 
 from .mjcf import add, inertia, marker, shell, solid

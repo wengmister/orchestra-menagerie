@@ -32,8 +32,7 @@ The pad size comes from a bass clarinet and the key forces from a B-flat
 clarinet. The low extension keys are left out. The shapes of the neck and bell
 are read from a photograph. Seven keys cannot play every chromatic fingering.
 
-Dimensions, masses and stiffnesses are traced to their sources in
-[docs/woodwinds.md](../../docs/woodwinds.md).
+See [how the model was built](../../docs/modeling/woodwinds.md) for dimensions, forces and sources.
 
 ## License
 

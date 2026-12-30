@@ -1,4 +1,4 @@
-"""Passive paddles with separately inertial, geared rotors. See ROTARY.md."""
+"""Passive paddles with separately inertial, geared rotors. See docs/modeling/rotary_valves.md."""
 import math
 
 from .mjcf import add, marker, solid

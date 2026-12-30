@@ -1,4 +1,4 @@
-"""Trumpet and tuba. Dimensions and sources in docs/valves.md."""
+"""Trumpet and tuba. Dimensions and sources in docs/modeling/piston_valves.md."""
 import math
 
 from . import visuals

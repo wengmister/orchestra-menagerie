@@ -1,15 +1,21 @@
 # Sound
 
-`orchestra_menagerie.audio` turns the state of an instrument into sound while a simulation runs. It
-takes contacts, joint positions and breath, and returns samples. It has no input for a note or a
-pitch: a half-pressed valve sounds between two notes and a missed key stays silent.
+`orchestra_menagerie.audio` generates sound from contacts, joint positions and breath.
+A half-pressed valve can shift the pitch, and a missed key stays silent.
 
-Build the solvers once, and again after an update. This needs GCC or a compatible compiler.
+## Play the trumpet
+
+From the [cloned repository](../README.md#get-started), install the audio dependencies
+and build the solvers with GCC or a compatible compiler. Rebuild after updating the package.
 
 ```sh
-pip install "orchestra-menagerie[audio] @ git+https://github.com/wengmister/orchestra-menagerie@v0.0.1"
+pip install -e ".[audio]"
 python -m orchestra_menagerie.build
+python examples/play_trumpet.py trumpet.wav
 ```
+
+To drive the trumpet from Python, send the piston positions, air pressure and lip frequency
+at each simulation step.
 
 ```python
 from orchestra_menagerie.audio import AcousticInstrument
@@ -33,7 +39,7 @@ recording of every instrument.
   every block.
 - Keep calling `step` after the player stops, to hear the sound decay.
 - `radiation="native"` is the raw simulation. `radiation="listening"` adds a fixed response fitted to
-  recordings, and sounds better. Neither normalizes the level.
+  recordings. Neither setting normalizes the level.
 - The sample rate is 48 kHz. Bowed strings also run at 32 to 96 kHz.
 - Invalid input raises `ValueError` and leaves the instrument unchanged.
 - `reset()` returns to silence.
@@ -71,8 +77,8 @@ harmonic. Valves and slide keep their last position when left out.
 `keys` out opens them all. `key_limits` on the instrument gives the closed positions. Flute and piccolo
 also accept `jet_time`, the travel time of the air jet in seconds.
 
-Tone holes are placed so that the plain fingerings are in tune: none to six front keys closed from the
-top, with the thumb key held on flutes. They cannot sit under the pads of the mechanical model,
+The tone holes are tuned for plain fingerings. Close zero to six front keys from the
+top and hold the thumb key on flutes. They cannot sit under the pads of the mechanical model,
 because the linkages of a real instrument move the pads far from the fingers. Leaking pads and forked
 fingerings follow from the air column and are not tuned. Seven keys cannot play every chromatic note.
 
@@ -123,11 +129,11 @@ the ensemble and the audio device. See [performance](performance.md).
 - **Harp, keyboards and percussion** add up decaying modes, excited by the pluck, hammer or blow.
   Strings do not excite each other.
 
-How close this comes to real instruments is described under [evidence](evidence.md#sound).
+See [sound validation](validation.md#sound) for the limits of the pitch and tone checks.
 
 ## Recordings behind the listening response
 
-Playback uses no recordings. The response curves were fitted to these collections:
+Playback uses no recorded samples. The response curves use measurements from these collections.
 
 - [TinySOL 4.0](https://zenodo.org/records/3659365) by Carmine-Emanuele Cella, Daniele Ghisi, Vincent
   Lostanlen, Fabien Lévy, Joshua Fineberg and Yan Maresz,

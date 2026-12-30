@@ -30,8 +30,7 @@ The outline and mass follow a Yamaha YBB-321. The springs are parts for other
 tubas, the travel comes from an old Conn, and the 110 g pistons are an
 estimate.
 
-Dimensions, masses and stiffnesses are traced to their sources in
-[docs/valves.md](../../docs/valves.md).
+See [how the model was built](../../docs/modeling/piston_valves.md) for dimensions, forces and sources.
 
 ## License
 

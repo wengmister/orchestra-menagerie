@@ -33,8 +33,7 @@ The hammer stays linked to its key: there is no escapement, repetition or
 rebound, and the strings do not move. Every key has the same inertia, taken
 from one measured key. The pedals act on nothing in the model.
 
-Dimensions, masses and stiffnesses are traced to their sources in
-[docs/keyboards.md](../../docs/keyboards.md).
+See [how the model was built](../../docs/modeling/keyboards.md) for dimensions, forces and sources.
 
 ## License
 

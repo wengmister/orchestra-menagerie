@@ -10,5 +10,5 @@ First release of Orchestra Menagerie.
 - An optional CPU solver for independent instrument simulations.
 - Parameter sources, documented assumptions and tests for the mechanisms, audio and packaging.
 
-See [the evidence](docs/evidence.md) for validation limits and [performance](docs/performance.md)
+See [model validation and limitations](docs/validation.md) and [performance](docs/performance.md)
 for measured costs and differences between MuJoCo versions.

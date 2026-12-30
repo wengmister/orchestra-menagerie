@@ -1,10 +1,8 @@
 # Orchestral percussion
 
-These five models cover normal impact and small free vibrations
-at the named strike stations. The large surfaces move as rigid shapes with
-one effective displacement per head, cymbal or bar. A different strike point
-therefore gives the same displacement law. The models omit distributed waves,
-radiation, player control, drumsticks and mallets.
+Each drumhead, cymbal or bar moves in one direction when struck. Moving the strike point
+on the same surface leaves that motion unchanged. The [sound engine](../audio.md#percussion)
+uses the impact and damping inputs to generate sound. Supply your own stick or mallet.
 
 ## Playing surfaces
 
@@ -96,7 +94,7 @@ different uncoupled head tunings, vent and shell vibrations remain unresolved.
 ## Suspended cymbal
 
 The [18 inch Zildjian suspended cymbal listing](https://cymbal.wiki/wiki/A_Zildjian_18%22_Classic_Orchestral_Suspended)
-lists four examples of 1430, 1460, 1578 and 1590 g (December 2026). The model
+lists four examples of 1430, 1460, 1578 and 1590 g. The model
 uses the 1460 g example. This community record does not say how they were weighed.
 The flexural input comes from Perrin, Swallowe, Zietlow and Moore, *The normal modes
 of cymbals*, Proceedings of the Institute of Acoustics,
@@ -137,7 +135,7 @@ length. The model omits undercutting, pin compliance and cross-bar coupling.
 
 ## Checks
 
-[The tests](../tests/test_percussion.py) check mass, contact alignment and
+[The tests](../../tests/test_percussion.py) check mass, contact alignment and
 clearances, measure each frequency from the free motion, and drop a 25 g ball
 at 1 m/s on every strike site. The lower drumheads must respond and the snare
 wires must make contact. The published frequencies define the stiffness, so

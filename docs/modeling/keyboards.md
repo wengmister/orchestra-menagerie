@@ -1,4 +1,4 @@
-# Concert harp, grand piano and celesta
+# Harp, piano and celesta
 
 All names below use **sounding MIDI numbers**, including the celesta.
 
@@ -122,7 +122,7 @@ Shell contours, interior clearances and trim are approximations. Internal
 collisions are disabled. A category-1 external probe can actuate the
 mechanisms. Test under gravity with a fixed root or supply supports.
 
-[The tests](../tests/test_keyboards.py) check the harp references,
+[The tests](../../tests/test_keyboards.py) check the harp references,
 47 loaded contacts and free fundamentals, keyboard geometry, reduced inertia
 and moments, alternating heavy and light fingertip loads on every note,
 pedal stops and passive return. These are internal checks, because the

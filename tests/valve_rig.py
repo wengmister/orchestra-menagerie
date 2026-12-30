@@ -1,4 +1,4 @@
-"""Compare passive valve returns with the free linear oscillator in docs/valves.md."""
+"""Compare passive valve returns with the free linear oscillator in docs/modeling/piston_valves.md."""
 from dataclasses import dataclass
 
 import mujoco as mj

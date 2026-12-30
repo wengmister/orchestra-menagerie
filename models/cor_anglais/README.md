@@ -32,8 +32,7 @@ Pad openings are those of an oboe and key forces those of a clarinet. The bore
 comes from a historical instrument. Seven keys cannot play every chromatic
 fingering.
 
-Dimensions, masses and stiffnesses are traced to their sources in
-[docs/woodwinds.md](../../docs/woodwinds.md).
+See [how the model was built](../../docs/modeling/woodwinds.md) for dimensions, forces and sources.
 
 ## License
 

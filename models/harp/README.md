@@ -32,8 +32,7 @@ Each string is one moving coordinate at the usual plucking point, in one
 direction. String dimensions combine two makers. The pedals do not change the
 pitch.
 
-Dimensions, masses and stiffnesses are traced to their sources in
-[docs/keyboards.md](../../docs/keyboards.md).
+See [how the model was built](../../docs/modeling/keyboards.md) for dimensions, forces and sources.
 
 ## License
 

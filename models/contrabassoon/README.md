@@ -32,8 +32,7 @@ Pad openings are those of a bassoon and key forces those of a clarinet. The
 bore is extrapolated from the bassoon. Seven keys cannot play every chromatic
 fingering.
 
-Dimensions, masses and stiffnesses are traced to their sources in
-[docs/woodwinds.md](../../docs/woodwinds.md).
+See [how the model was built](../../docs/modeling/woodwinds.md) for dimensions, forces and sources.
 
 ## License
 

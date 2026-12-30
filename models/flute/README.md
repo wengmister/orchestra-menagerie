@@ -32,8 +32,7 @@ Pad openings and forces follow a Yamaha service manual. Real flutes link the G
 and B keys to their neighbors. Seven keys cannot play every chromatic
 fingering.
 
-Dimensions, masses and stiffnesses are traced to their sources in
-[docs/woodwinds.md](../../docs/woodwinds.md).
+See [how the model was built](../../docs/modeling/woodwinds.md) for dimensions, forces and sources.
 
 ## License
 

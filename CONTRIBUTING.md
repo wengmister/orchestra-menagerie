@@ -28,12 +28,12 @@ Write variants somewhere else with `--out`, together with `--fixed`, `--rigid-st
 ## Add a model
 
 1. Add its parameters to `catalog.json`, and a source and class for each of them to
-   [`provenance.json`](orchestra_menagerie/provenance.json). The [evidence page](docs/evidence.md) explains the
-   classes. Say plainly what is estimated or borrowed.
+   [`provenance.json`](orchestra_menagerie/provenance.json). The [parameter guide](docs/validation.md#where-the-parameters-come-from)
+   explains the labels. Say plainly what is estimated or borrowed.
 2. Generate it from the module of its family, or from a new one.
 3. Give it a free joint named `root`, named contact geoms, and sites where a hand should touch. Leave out
    motors, players and stands.
-4. Test the mechanism: travel, force, return and contact.
+4. Test the travel, force, return and contact of each moving part.
 5. Add a camera view to [`package.py`](orchestra_menagerie/generator/package.py), then run the command
    above.
 

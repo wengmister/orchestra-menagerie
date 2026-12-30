@@ -1,6 +1,12 @@
-# Bowed instrument setup
+# Bowed strings and bows
 
-These are composite setups in millimetres. A row describes a nominal instrument for repeatable simulations. No single specimen supplied all of its dimensions. The inputs are in [catalog.json](../orchestra_menagerie/catalog.json) and [strings.json](../orchestra_menagerie/strings.json). [String physics](string_physics.md) derives the tension and stiffness.
+The violin, viola, cello and double bass combine dimensions from several instruments.
+The table gives the main distances in millimetres. Use the [catalog](../../orchestra_menagerie/catalog.json)
+for the full geometry and the [string data](../../orchestra_menagerie/strings.json) for each string.
+
+[Setup](#setup) · [Bows](#bows) · [String tension and bending](#string-tension-and-bending)
+
+## Setup
 
 | Model | Speaking length | Body | Nut span | Bridge span | Board length | Board widths | Low to high action |
 | --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
@@ -9,7 +15,7 @@ These are composite setups in millimetres. A row describes a nominal instrument 
 | Cello | 690 | 755 | 22 | 47 | 580 | 32 → 62 | 6.5 → 5.75 |
 | Double bass | 1060 | 1110 | 30 | 80 | 850 | 42 → 94 | 8 → 5 |
 
-## Provenance
+### Sources
 
 - [Pirastro](https://www.pirastro.com/public_pirastro/pages/en/Vibrating-String-Length/) supplies the speaking lengths. Each actual three-dimensional string path has this length at rest. Splay and crown move the bridge contact points slightly along X.
 - [William Harris Lee sizing charts](https://whlee.com/news/string-teacher-tips/) supply body and board lengths, first-to-fourth string spacing, board projection, tailpiece length and bridge foot width. The rows used are 4/4 violin, medium viola, 4/4 cello and 3/4 bass. The viola feet span the middle of the 48–50 range. This chart uses 330, 375, 695 and 1060 for speaking length. We adopted the string manufacturer's lengths to keep the tuning model consistent.
@@ -17,13 +23,16 @@ These are composite setups in millimetres. A row describes a nominal instrument 
 - Action means vertical clearance **from the underside of the string** to the upper surface at the bridge end of the board. Low and high values use the midpoints of [these workshop ranges](https://adbowsllc.com/2019/11/12/checking-over-a-setup-on-a-violin-viola-and-cello/) for violin through cello. [Medium-low bass setup](https://www.theluthier.us/neck-geometry-and-playability) gives 8, 7, 6, 5. Other inner values are linear interpolations.
 - The violin nut clearance of 0.25 uses the low end described in the workshop article. Viola, cello and bass nut clearances are estimates. Violin and viola relief of 0.5 follows the Richelieu specifications. Cello and bass relief are estimates. Crown radii are design choices. No measured bridge template has been digitized.
 
-## Construction and checks
+### Construction and checks
 
 The spans are interpreted as transverse centre-to-centre distances with equal projected steps, not arc lengths. A circular crown places the four anchors at each end. The underside depends on the radius of each string. The board spans six longitudinal sections. Each convex mesh connects the four desired contact heights and the two edges at adjacent stations. For position u along the board the sampled gap is (1−u)·nut + u·action + 4u(1−u)·relief. The projection is from the extended centre chord to the body crown at the bridge.
 
-The [setup tests](../tests/test_setup.py) ray-cast against compiled collision surfaces near each end and at the midpoint for all 16 strings. A guided 650 g test mass deliberately pushes the second string onto the board at one-quarter scale. Its removal must leave the string free. This is a stress test. The chosen load does not estimate playing force. Preserve the supplied `ccd_tolerance=1e-10` and `ccd_iterations=150` when attaching models. A looser tolerance produced spurious opposing normals and trapped a pressed string after unloading.
+The [setup tests](../../tests/test_setup.py) ray-cast against compiled collision surfaces near each end and at the midpoint for all 16 strings. A guided 650 g test mass deliberately pushes the second string onto the board at one-quarter scale. Its removal must leave the string free. This is a stress test. The chosen load does not estimate playing force. Preserve the supplied `ccd_tolerance=1e-10` and `ccd_iterations=150` when attaching models. A looser tolerance produced spurious opposing normals and trapped a pressed string after unloading.
 
-The body outline follows the nominal length between its end stations. Widths, arching, rib depth, neck, pegbox, bridge cut, feet, rests, endpin extension and collision envelopes are simplified. The heel connects the neck to the upper body. The tailpiece length includes its rounded ends. Tailpiece, peg strings and afterlengths are decorative. The inertial model is an equivalent box with an assumed centre of mass. A real setup also needs inspection of string heights between stations, bridge and neck angles, clearances for string crossings, actual mass properties and support contacts. These are outstanding measurement tasks.
+The body follows the nominal length. The arching, neck, bridge and contact surfaces are simplified.
+The tailpiece and string segments beyond the playing length are decorative. An equivalent box
+approximates the body's inertia. Its center of mass is estimated. For tasks involving a chin rest,
+endpin or string crossing, check the clearances and support points on the intended instrument.
 
 ## Bows
 
@@ -92,13 +101,13 @@ The center of mass lies at mid-height of the violin frog. The transverse moments
 long axis is assumed to be a third of the distance between hair and stick. Ribbon thickness and hair elevation are
 approximations. The violin bow has no separate head, so its stick ends with the hair.
 
-[The tests](../tests/test_bow.py) hang each bow from a hinge to recover its mass, balance and swing weight, rest it on a rod
+[The tests](../../tests/test_bow.py) hang each bow from a hinge to recover its mass, balance and swing weight, rest it on a rod
 and compare the force with the lever rule, and check that it reaches every string of its instrument.
 
 ### Moving added masses on the violin bow
 
 The [2025 journal paper on the same bow, Table 1 and §3.2](https://acta-acustica.edpsciences.org/articles/aacus/pdf/2025/01/aacus240059.pdf#page=8)
-measures four more arrangements of the added masses. [A test](../tests/bow_loads.py) moves the point
+measures four more arrangements of the added masses. [A test](../../tests/bow_loads.py) moves the point
 masses in the model from arrangement A to B, C, D and E and compares the result with the
 measurements, which played no part in choosing the model.
 
@@ -111,3 +120,57 @@ measurements, which played no part in choosing the model.
 
 This shows that the rigid-body bookkeeping is right. It says nothing about how the stick or
 hair bend, because every arrangement uses the same bow and the masses are known.
+
+## String tension and bending
+
+These calculations describe the forces a hand or bow feels in MuJoCo.
+The [sound engine](../audio.md#bowed-strings) computes the audible vibration separately.
+
+### String measurements
+
+[Charlotte G. M. Desvages, *Physical Modelling of the Bowed String and Applications to Sound Synthesis*, PhD thesis, University of Edinburgh, 2018, pp. xxix–xxx](https://era.ed.ac.uk/server/api/core/bitstreams/339a88bd-99b0-4a6d-b0f4-3dff86a836b2/content#page=30) compiles estimates and measurements from Pickering, Percival and Guettler. The bass source is an unpublished report. [The data file](../../orchestra_menagerie/strings.json) records the speaking length, linear density, radius and reference tension. These are representative courses from the literature. No commercial string set or individual instrument is claimed.
+
+The source uses 320, 380, 690 and 1060 mm. The catalog uses [Pirastro's 325, 370, 690 and 1060 mm](https://www.pirastro.com/public_pirastro/pages/en/Vibrating-String-Length/). Retuning a given string to the same fundamental at a different length requires changing the tension. The model preserves linear density and radius and computes tension at the catalog length. Its frequency convention is equal temperament and A4 = 440 Hz.
+
+### Equations and units
+
+The model includes linear bending. It follows the pinned stiff-string equation in Desvages, §2.1, with both the displacement and bending moment zero at each end. The instrument body is rigid. Frequency, force and stiffness are separate observables.
+
+- For speaking length L in metres, linear density μ in kg/m and open frequency f in Hz, total string mass is μL. The ideal tension-only estimate is T₀ = μ(2Lf)² in newtons.
+- Young's modulus E is in pascals. For a circular core of radius r, flexural rigidity EI = Eπr⁴/4 in N·m². The [data file](../../orchestra_menagerie/strings.json) uses the thesis moduli and its **assumption** that a wound core has half the overall radius. We model the violin E as plain and every other course as wound. Bass E = 200 GPa is an assumed steel value. The construction of these particular courses has not been measured. Changing a core fraction from 0.5 to 1 multiplies EI by 16.
+- For a mode n, let q = nπ/L. Then (2πfₙ)² = (Tq² + EI q⁴)/μ. To tune the first mode, set T = T₀ − EI(π/L)². The correction is small but significant to the parameter definition.
+- Under a small transverse point load at x, the tension-only stiffness is TL/[x(L−x)] in N/m. This follows by summing the transverse restoring forces from the two straight sections. See [Zollner, §1.5.1](https://www.gitec-forum-eng.de/wp-content/uploads/2020/08/poteg-1-5-1-deconvolution-dispersion.pdf#page=1). This limiting expression gives 4T/L at midspan and 2.78 times that at 10% of scale.
+- With bending, solve EI y'''' − T y'' = P δ(x−a) with pinned ends. At the load point a, define λ = √(EI/T). The static compliance y(a)/P equals [a(L−a)/L − λ sinh(a/λ) sinh((L−a)/λ) / sinh(L/λ)] / T. [The implementation](../../orchestra_menagerie/generator/strings.py) uses decaying exponentials to avoid overflow. Stiffness is the inverse compliance. The result is valid before board contact.
+- Axial extension stiffness EA/L, rosin friction, frictional hysteresis and the change in tension at large deflections are outside this model. Solver impedance is a numerical parameter.
+
+Derived values run from low to high. The numbers are continuum predictions. No physical force curve has been measured in this project.
+
+| Instrument | Tension (N) | Flexural rigidity (µN·m²) | Midpoint stiffness (N/m) |
+| --- | --- | --- | --- |
+| Violin | 45.28, 58.66, 58.89, 75.28 | 7.67, 8.39, 7.75, 36.38 | 559, 724, 726, 931 |
+| Viola | 45.63, 45.65, 59.50, 86.93 | 14.92, 4.95, 6.36, 4.19 | 495, 494, 644, 941 |
+| Cello | 172.71, 112.66, 102.65, 153.01 | 295.49, 56.56, 46.00, 24.27 | 1005, 654, 596, 888 |
+| Double bass | 310.47, 301.21, 291.64, 285.73 | 26851, 7996, 2344, 707 | 1193, 1148, 1106, 1081 |
+
+### How MuJoCo represents a string
+
+For each of 28 spans with length h, the energy increment is T‖u₂−u₁‖²/(2h). Two unactuated fixed tendons implement the two transverse components with coefficient T/h. Each span contributes half its mass to each endpoint. 1D flex edges carry collision geometry. No numerical armature changes the string mass. The model is linearized around a taut reference. It does not transmit static longitudinal preload to a moving bridge.
+
+For each interior point, two further fixed tendons penalize the difference in adjacent slopes, one per direction. With neighbouring lengths h₁, h₂ and slope difference Δ, the bending energy is EI‖Δ‖²/(h₁+h₂). A localized displacement checks the passive restoring work of both mechanisms for every course and axis. Endpoints have no slope constraint.
+
+The nodal spacing limits off-node accuracy. For a load at fraction a between two nodes, the linear interpolant underestimates tension-only compliance by h·a(1−a)/T. This error grows relative to the correct value close to an anchor. Bending introduces a further challenge because a grid coarser than λ cannot resolve the neighborhood of a concentrated load. Numerical dispersion can outweigh the physical shift of high partials. A stopped note with a short residual length has fewer effective spans, so the open-string frequency test cannot certify high positions.
+
+The mesh uses approximately equal increments of log(u/(1−u)) between 5% and 95%, where u = x/L. The mesh concentrates nodes near the ends. This bounds the estimated relative interpolation error for a tension-only point load in that region to 5.77%. Loads in the first or last 5% can still have much larger errors.
+
+The 0.02 N·s/m difference damping, edge damping, solver impedance, friction and 6.25 µs integration step are numerical or engineering choices. They do not describe measured decay or rosin friction. Keep the Euler integrator: with `implicitfast` this damping detunes the violin E string by about a semitone.
+
+Upper partials are flat because the mesh has only 28 spans. On the violin the fundamental is within
+0.3 cents, the fifth harmonic is 43 cents flat and the tenth 144 cents flat. The [audio model](../audio.md)
+solves the strings separately and does not inherit this error.
+
+### Checks
+
+[The string tests](../../tests/test_strings.py) press each string with a 60 g ball at 10%, 25%, 50%
+and 87.5% of its length. They compare the deflection with stiff-string theory and measure
+the pitch of each freely vibrating string. Model and theory share the same inputs.
+See [validation](../validation.md#strings-and-bows) for the size and scope of the pitch errors.

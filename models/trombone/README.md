@@ -32,8 +32,7 @@ Dimensions and masses follow a historical Bach 42B catalog. Slide friction is
 an estimate, and a stop keeps the slide from coming off. The trigger mechanism
 is borrowed from the horn model.
 
-Dimensions, masses and stiffnesses are traced to their sources in
-[docs/slides.md](../../docs/slides.md).
+See [how the model was built](../../docs/modeling/trombones.md) for dimensions, forces and sources.
 
 ## License
 

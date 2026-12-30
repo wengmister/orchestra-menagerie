@@ -1,5 +1,8 @@
 # Trombones
 
+Hold the fixed brace at `support` and move the outer slide at `grip`. The tenor model has one
+trigger and the bass model has two. The slide moves along the X axis.
+
 ## B♭/F/G♭ bass
 
 The [Bach 50B3](https://connselmer.eu/products/bach-50b3-bass-trombone/)
@@ -65,7 +68,7 @@ works, but its parameters are borrowed from the horn.
    upper limit keeps the slide assembled at the modeled seventh position.
    A real unlocked slide can come off.
 
-[Handslide inertia](../orchestra_menagerie/generator/handslide.py) uses two straight tubes and a semicircle
+[Handslide inertia](../../orchestra_menagerie/generator/handslide.py) uses two straight tubes and a semicircle
 of radius half the pitch. Linear density is π × wall × (outer diameter −
 wall) × [8530 kg/m³](https://alloys.copper.org/alloy/C26000). Allocate 75%
 of the remaining mass to a uniform crossbar at the grip and 25% to the
@@ -88,7 +91,7 @@ and orientation. Actual wetting, side loads, misalignment, air pressure,
 rotational play, friction transitions and viscous forces need measurement.
 
 With speed v > 0 on a level support and no external force, m v′ = −cv − μmg.
-The [coasting test](../tests/test_slide.py) checks both directions and two timesteps
+The [coasting test](../../tests/test_slide.py) checks both directions and two timesteps
 against the integrated solution. Other tests push the handle, reach each
 limit and check the resulting center of mass and grip location. These
 are consistency checks for the selected assumptions.
@@ -96,7 +99,7 @@ are consistency checks for the selected assumptions.
 The F trigger uses [Hisey's measured 14.32° input range](https://utexas.atlassian.net/wiki/spaces/RMD/pages/51054173/2.+Kinematics+Analysis)
 on an unspecified trombone. Use the conventional 90° rotor, an assumed
 27 × 25 mm plug and a 45 mm thumb arm, giving 11.13 mm transverse
-motion. The [rotary model](rotary.md#operating-model) supplies provisional
+motion. The [rotary model](rotary_valves.md#operating-model) supplies provisional
 spring, mass fraction, paddle dimensions and oil shear parameters. The
 angular reading is an input. The published mechanism's calculated output
 angle does not provide an independent rotor measurement.

@@ -15,7 +15,7 @@ BASSOONS = {"bassoon", "contrabassoon"}
 BASSES = {"bass_clarinet", "contrabass_clarinet"}
 # Neck and bell of the instruments that fold front to back. Straight runs in mm
 # and (radius, degrees) bends, both leading away from the stock. The last run is
-# the beak or the flare. Shapes follow the photographs cited in docs/woodwinds.md.
+# the beak or the flare. Shapes follow the photographs cited in docs/modeling/woodwinds.md.
 NECKS = {
     "saxophone": (14, (65,82), 30, 82),
     "bass_clarinet": (8, (28,150), 33, (27,-110), 92),

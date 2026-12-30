@@ -32,8 +32,7 @@ The key forces are those of a B-flat clarinet. Pad sizes and openings come
 from two different Yamaha models. The shapes of the neck and bell are read
 from a photograph. Seven keys cannot play every chromatic fingering.
 
-Dimensions, masses and stiffnesses are traced to their sources in
-[docs/woodwinds.md](../../docs/woodwinds.md).
+See [how the model was built](../../docs/modeling/woodwinds.md) for dimensions, forces and sources.
 
 ## License
 

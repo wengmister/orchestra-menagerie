@@ -32,8 +32,7 @@ on its side of a contact.
 Body shape, support surfaces and inertia are estimates. The string cores are
 assumed to take half the diameter, except on the E string.
 
-Dimensions, masses and stiffnesses are traced to their sources in
-[docs/bowed.md](../../docs/bowed.md).
+See [how the model was built](../../docs/modeling/bowed_strings.md) for dimensions, forces and sources.
 
 ## License
 

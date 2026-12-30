@@ -72,7 +72,7 @@ class Pistons(unittest.TestCase):
                 xml(name,valve_action=action)
 
     def test_springs(self):
-        # Recalculate from reference dimensions in mm and N/mm² (docs/valves.md).
+        # Recalculate from reference dimensions in mm and N/mm² (docs/modeling/piston_valves.md).
         reference = {
             "trumpet": (median([1070,1075,1080]), (33+39)/2+2+5, 16,
                         68500*.65**4/(8*15.10**3*6.25)),
@@ -166,7 +166,7 @@ class Pistons(unittest.TestCase):
                 self.assertIn({"ball",label}, touches(m,d))
 
     def test_projection(self):
-        # Reproject the compiled sites into the two source images (docs/valves.md).
+        # Reproject the compiled sites into the two source images (docs/modeling/piston_valves.md).
         # Tolerances check transcription and signs, not photographic accuracy.
         for name in family("piston"):
             m = mj.MjModel.from_xml_string(xml(name,fixed=True))

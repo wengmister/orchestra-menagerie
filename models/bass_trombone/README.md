@@ -32,8 +32,7 @@ Bore and bell follow a Bach 50B3. Total mass is the middle of a published
 range, the slide reach comes from the tenor, and both paddle mechanisms are
 borrowed from the horn model.
 
-Dimensions, masses and stiffnesses are traced to their sources in
-[docs/slides.md](../../docs/slides.md).
+See [how the model was built](../../docs/modeling/trombones.md) for dimensions, forces and sources.
 
 ## License
 

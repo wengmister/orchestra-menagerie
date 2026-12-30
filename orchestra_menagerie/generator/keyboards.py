@@ -1,4 +1,4 @@
-"""Passive harp pluck modes and coupled keyboard actions. See KEYBOARDS.md."""
+"""Passive harp pluck modes and coupled keyboard actions. See docs/modeling/keyboards.md."""
 from dataclasses import dataclass
 import math
 

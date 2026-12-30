@@ -31,8 +31,7 @@ The stick and hair do not bend. No measurement of this kind of bow was found,
 so the swing weight is scaled from the violin bow and could be off by about
 15%. The balance point is a recommended value, not a measurement of one bow.
 
-Dimensions, masses and stiffnesses are traced to their sources in
-[docs/bowed.md](../../docs/bowed.md).
+See [how the model was built](../../docs/modeling/bowed_strings.md) for dimensions, forces and sources.
 
 ## License
 

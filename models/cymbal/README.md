@@ -30,8 +30,7 @@ kg. The plate is one moving coordinate at 64 Hz, measured on a different 18
 inch cymbal. It does not swing on its stand. The profile and thickness are
 estimates.
 
-Dimensions, masses and stiffnesses are traced to their sources in
-[docs/percussion.md](../../docs/percussion.md).
+See [how the model was built](../../docs/modeling/percussion.md) for dimensions, forces and sources.
 
 ## License
 

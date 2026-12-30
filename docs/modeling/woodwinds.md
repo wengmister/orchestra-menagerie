@@ -1,11 +1,10 @@
 # Woodwinds
 
-The eleven models cover the [Philharmonia woodwind list](https://philharmonia.co.uk/resources/instruments/).
-The scope is seven passive touches on a free instrument with a supported
-tube contour, articulated key masses and prescribed pad limits. The service
-specifications below constrain the selected mechanisms. Several instruments
-borrow a complete action from a related size. The results are experimental
-and do not establish the response of any particular specimen.
+The eleven [models](../../README.md#woodwinds) cover the [Philharmonia woodwind list](https://philharmonia.co.uk/resources/instruments/).
+Each instrument has six finger keys and a thumb key.
+The tables give contact locations, key travel and estimated forces. Several instruments
+share the action of a related size. These seven keys cover the
+[plain fingerings](../audio.md#woodwinds) and omit some chromatic fingerings.
 
 ## Playing surfaces
 
@@ -34,7 +33,7 @@ extra cups and bridges are fixed decoration. A solid touch with an inlay
 stands in for a ring or uncovered hole. The physical aperture of a finger
 seal, paired pads, split G, low extensions, compound octave and whisper
 mechanisms, and elastic pad compression are omitted. The reed or lip plate
-provides a rigid placement reference. [The audio model](audio.md#woodwinds)
+provides a rigid placement reference. [The audio model](../audio.md#woodwinds)
 places its own tone holes, because real keywork moves pads far from the
 fingers. The mesh does not solve airflow.
 
@@ -166,7 +165,7 @@ Proximal tube contacts are cylindrical approximations. Bends, bore contour
 between stations, stock walls, key mounts, reed dimensions, rear offsets
 and guard clearances remain estimates.
 
-[The tests](../tests/test_woodwinds.py) check path length, mass, open distal wall, actual
+[The tests](../../tests/test_woodwinds.py) check path length, mass, open distal wall, actual
 pad-plane gaps, closure, virtual-work forces, passive return and simultaneous
 contact on all seven buttons. The stop test uses guided 12 g spherical
 probes with three times the nominal midpoint force in zero gravity. A

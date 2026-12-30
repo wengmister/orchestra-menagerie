@@ -30,8 +30,7 @@ The model has no mallet or stick.
 Each head is one moving coordinate at its center. The frequencies come from
 other drums. Wire tension and clearance are assumed.
 
-Dimensions, masses and stiffnesses are traced to their sources in
-[docs/percussion.md](../../docs/percussion.md).
+See [how the model was built](../../docs/modeling/percussion.md) for dimensions, forces and sources.
 
 ## License
 
