@@ -23,12 +23,52 @@ root to step the scene and print the first contacts. To add a robot hand, attach
 with a distinct prefix and keep the instrument free if the robot needs to hold it.
 
 - **Time step.** MuJoCo uses the parent scene's settings. Start with the model that needs the
-  smallest step. Flexible bowed strings need 6.25 µs, brass and woodwinds 125 µs, and keyboards
-  500 µs. Each model's README lists its time step.
-- **Contact.** Instruments use `contype=2` and `conaffinity=1`. They touch hands, bows and
-  floors with MuJoCo's default settings. Two instruments with the same masks ignore one another.
+  smallest step. Catalog bowed strings need 1–6.25 µs, brass and woodwinds 125 µs, and keyboards
+  500 µs. Each model's README lists its time step. The [intermediate strings](#choosing-bowed-strings)
+  keep stretch at 200 µs. The [training strings](training_strings.md) run at 1 ms.
+  Recheck stability after attaching hands or other bodies to the scene.
+- **Contact.** Check [which parts stop a fingertip](contact.md) before reusing a grip.
+  Instrument parts with `contype=2` and `conaffinity=1` touch hands, bows and floors with
+  MuJoCo's default settings. Two parts with the same masks ignore one another.
+- **Trumpet.** The [third valve slide](modeling/piston_valves.md#third-valve-slide) follows
+  the three valves. Read the `slide` joint separately and pass its position in metres to the sound engine.
 - **Strings.** Read `contact.flex` on the flexible string's side of a contact. Keep the violin's
   [collision settings](modeling/bowed_strings.md#construction-and-checks) when composing a scene.
+
+## Press and pull a string
+
+A rigid robot tip can push the string down, move it sideways or drag it along its
+length. The string stretches even if the tip has no soft pad. Any deformation of
+the pad must come from the hand model. The [vibrato experiment](vibrato.md) adds
+its own fingertip only for that experiment.
+
+Use the instrument's timestep for the whole scene. Violin uses 1 µs, viola 2.5 µs,
+cello 6.25 µs and double bass 5 µs. When adding a hand to an older scene, look up
+joints by name. The extra axis changes the positions of later joints in the state
+array. For example, `string2_9_along` on the full violin and `string2_5_along` on the
+intermediate violin measure bridgeward displacement at a quarter of the third string's
+length. Strings are numbered from zero, low to high. The sensor finds that point on either grid.
+
+```python
+import mujoco as mj
+import orchestra_menagerie as om
+from orchestra_menagerie.mechanics import StringSensor
+
+model = om.load("violin")
+data = mj.MjData(model)
+sensor = StringSensor(model, 2)  # A string
+mj.mj_forward(model, data)
+reading = sensor.read(data)
+print(reading.axial_m, reading.bridge_tension_N)
+```
+
+In a combined scene pass the instrument's attachment prefix, for example
+`StringSensor(model, 2, prefix="left/")`. Read geometry and contacts at the same
+instant. For a stopped string pass the measured contact distance from the nut as
+`sensor.read(data, stop_m)`. Use the resulting `sound_stop_m` and the measured
+normal force in an [audio finger contact](audio.md#bowed-strings). Omit that
+contact when the string is free. The sensor estimates the change in wave travel
+time due to stretch. It supplies no force and requires no particular hand.
 
 ## Faster stepping
 
@@ -49,7 +89,7 @@ from orchestra_menagerie.mechanics import Instrument, Orchestra
 violin = Instrument("violin", preview=True)               # preview=True turns gravity off
 string = violin.data.joint("string1_14_side")
 string.qfrc_applied[0] = .03                              # N at the middle of the D string
-violin.step(160)                                          # 1 ms
+violin.step(1000)                                         # 1 ms
 print(string.qpos, violin.last_fast_steps)
 
 with Orchestra(preview=True, dt=.010, workers=8) as orchestra:   # all 28, in parallel
@@ -60,30 +100,68 @@ with Orchestra(preview=True, dt=.010, workers=8) as orchestra:   # all 28, in pa
 `model` and `data` are ordinary MuJoCo objects. Gravity is the only model parameter you can
 change after creating an `Instrument`.
 
+### Choosing bowed strings
+
+The violin, viola, cello and double bass use the full reference model by default.
+The intermediate grid keeps the longitudinal slides with fewer moving points per string.
+Use `python -m orchestra_menagerie.generator --intermediate-strings --out variants`
+to generate all four MJCFs, or add `--model cello` to select one.
+
+```python
+from orchestra_menagerie.mechanics import Instrument, Orchestra
+
+violin = Instrument("violin", preview=True, intermediate_strings=True)
+violin.data.joint("string1_8_side").qfrc_applied[0] = .03  # midpoint of the D string
+violin.step(round(.010 / violin.model.opt.timestep))     # 50 ticks
+
+with Orchestra(preview=True, intermediate_strings=True) as orchestra:
+    orchestra.step()  # all players advance 10 ms
+```
+
+In a group this changes every bowed instrument, including repeated parts such as
+`{"first": "violin", "second": "violin"}`. Other players keep their catalog models.
+Each intermediate instrument uses 132 string coordinates and 50 ordinary MuJoCo
+steps per 10 ms. Its `last_fast_steps` is zero. The full violin uses 324 string
+coordinates and 10,000 steps per 10 ms, usually with 9,999 native solver steps in free motion.
+The calibrated [violin fingertip](violin_transfer.md) is specific to the violin.
+The reduced grid and added inertia change rapid transients and free vibration.
+Recompute load indices and the number of rows for `replay` when switching models.
+
+### Upgrading bowed strings
+
+Version 0.1.0 used 216 string coordinates and 6.25 µs steps for all four
+bowed instruments. The extra `along` slides change the state layout. Rebuild both
+native libraries, recreate any saved states, and use joint names and
+`model.opt.timestep` to construct loads. For a transverse-only comparison,
+`xml("violin", longitudinal=False)` still generates the older grid for ordinary
+MuJoCo. For exact replay of a 0.1.0 experiment, keep its original package and models.
+
 ## How it works
 
 Violin, viola, cello, double bass, harp, timpani, drums, cymbal and glockenspiel have their own solver.
 It eliminates the internal accelerations, solves the six coordinates of the free body, and recovers the
-rest, with the masses, stiffnesses, integrator and time step of the MuJoCo model. The other 18
-instruments are already fast and use MuJoCo.
+rest, with the masses, stiffnesses, integrator and time step of the MuJoCo model. It also solves the
+contact between the snare wires and the lower head. The other 18 instruments are already fast and use MuJoCo.
 
-A string held against the fingerboard at one point is also accelerated: each step runs MuJoCo's
+On MuJoCo 4.0 and 4.1 a single stop can also be accelerated. Each step runs MuJoCo's
 collision detection on the two spans that touch, then solves for the contact. Anything harder returns
 to MuJoCo automatically, including several stopped strings, a string that hits the board at several
 points, forces in `xfrc_applied` and custom callbacks. The last step of every call always uses MuJoCo.
 `last_fast_steps` tells how many steps were accelerated.
 
 **With MuJoCo 4.2 the solver falls back to MuJoCo for pressed strings.** This version reports
-a single contact where the faster solver expects two. See [pressed string timings](performance.md#pressed-strings-are-not-always-real-time).
+one contact at a shared vertex. When a possible impact is detected the block restarts
+in MuJoCo so that roundoff in the approach cannot change the selected edge. See [pressed string timings](performance.md#pressed-strings-are-not-always-real-time).
 
 ## Agreement with MuJoCo
 
-| Motion | Largest difference in position | in velocity |
-| --- | ---: | ---: |
-| All 28 instruments, small kicks | 2.5e-12 | 4.9e-10 |
-| Random loads on every coordinate, no contact | 1.0e-15 | 1.5e-12 |
-| Random loads with one string pressed at 3 to 9 N | 4.4e-09 | 1.4e-05 |
+The [solver tests](../tests/test_mechanics.py) compare free motion, the first impact,
+sustained and moving loads, release, and simultaneous stops against plain MuJoCo.
+They check positions, velocities, contact identities and constraint forces. Use
+MuJoCo for reference trajectories. Small differences can grow through repeated
+impacts and through the nonlinear bow friction model.
 
-Measured with MuJoCo 4.0.1. Contact counts matched at every check. Differences can grow when a string bounces while the whole
-instrument moves. In 4 of 16 such stress cases the velocity drifted by more than 1e-05. Use plain
-MuJoCo for reference trajectories.
+The sound comparison checks unrounded bow and finger controls, sound level
+and the frequency of the strongest spectral peak. For the waveform check
+it reads both runs at 1 µm position and 1 µm/s speed resolution. This rounding is confined to the test. It makes no claim of identical
+waveforms from slightly different unrounded inputs.

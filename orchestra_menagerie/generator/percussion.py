@@ -27,13 +27,18 @@ def ring(body, name, radius, z, thickness, color, count=40):
         solid(body, name+str(i), "capsule", thickness, rgba=color, fromto=a+b)
 
 
-def mode(body, name, pos, mass, frequency, quality, size):
-    """One central or antinodal displacement. Positive q points down."""
+def mode(body, name, pos, mass, frequency, quality, size, load=0.):
+    """One central or antinodal displacement. Positive q points down.
+
+    The spring balances a steady `load` in N against the axis when q is zero.
+    """
     omega = math.tau*frequency
     child = add(body, "body", name=name, pos=pos)
     inertia(child, mass, (0, 0, 0), size)
-    add(child, "joint", type="slide", name=name, axis=(0, 0, -1),
-        stiffness=mass*omega**2, damping=mass*omega/quality)
+    joint = add(child, "joint", type="slide", name=name, axis=(0, 0, -1),
+                stiffness=mass*omega**2, damping=mass*omega/quality)
+    if load:
+        joint.set("springref", f"{load/(mass*omega**2):.10g}")
     return child
 
 
@@ -63,9 +68,8 @@ def kettle(root, body, p, r, decoration):
         solid(body, f"brace{i}", "capsule", .014, fromto=start+elbow, rgba=IRON)
         solid(body, f"spoke{i}", "capsule", .014,
               fromto=elbow+(0, 0, -depth-.10), rgba=IRON)
-        if decoration:
-            trim(body, "capsule", .004, STEEL,
-                 fromto=polar(r+.021, a, -.053)+polar(.74*r, a, -depth))
+        solid(body, f"tension{i}", "capsule", .004, rgba=STEEL,
+              fromto=polar(r+.021, a, -.053)+polar(.74*r, a, -depth))
     for i, a in enumerate((-math.pi/2, math.pi/6, 5*math.pi/6)):
         distance = .43 if i == 0 else .35
         axle = polar(distance, a, -height+.035)
@@ -87,12 +91,15 @@ def kettle(root, body, p, r, decoration):
     return height
 
 
-def snares(root, body, p, r, depth, decoration):
-    """One unilateral contact models the wire bundle against the lower skin."""
+def snares(root, body, p, r, depth, decoration, load):
+    """One unilateral contact models the wire bundle against the lower skin.
+
+    The strainer pulls the wires up with `load` in N. Without it they hang clear of the skin.
+    """
     mass = p["wire_g"]*.001
-    axis = -depth-p["wire_gap_mm"]*.001-.001
+    axis = -depth-(0 if load else p["wire_gap_mm"]*.001)-.001
     bundle = mode(body, "wires", (0, 0, axis), mass, p["wire_hz"], 12,
-                  (2*r, .042, .002))
+                  (2*r, .042, .002), load=-load)
     solid(bundle, "wires", "box", (r-.009, .021, .001),
           pos=(0, 0, 0), mass=0, rgba=".37 .38 .41 1")
     # One contact at the midpoint instead of many redundant coplanar contacts.
@@ -115,10 +122,11 @@ def snares(root, body, p, r, depth, decoration):
     return mass
 
 
-def drum(root, body, p, decoration):
+def drum(root, body, p, decoration, strainer):
     r = p["span_mm"]*.0005
     kettle_drum = "strike_inset_mm" in p
     snare = "wire_g" in p
+    load = p["wire_load_N"] if snare and strainer == "on" else 0.
     if kettle_drum:
         depth = kettle(root, body, p, r, decoration)
         strike = (0, p["strike_inset_mm"]*.001-r, 0)
@@ -140,7 +148,9 @@ def drum(root, body, p, decoration):
         name = "resonant" if side else "head"
         z = -depth if side else 0
         sign = -1 if side else 1
-        panel = mode(body, name, (0, 0, z), m, p["pitch_hz"], p["q"], (2*r, 2*r, .003))
+        # At rest the lower skin holds the wires, so its own spring carries them.
+        panel = mode(body, name, (0, 0, z), m, p["pitch_hz"], p["q"], (2*r, 2*r, .003),
+                     load=load if side else 0.)
         surface(panel, p, name, "cylinder", (r, .0015), SKIN if not side else ".83 .79 .71 1",
                 pos=(0, 0, -sign*.0015))
         marker(panel, "bottom" if side else "strike", strike)
@@ -157,9 +167,8 @@ def drum(root, body, p, decoration):
             if not kettle_drum:
                 solid(body, f"{name}_lug{i}", "capsule", .013,
                       fromto=polar(r+.009, a, z-sign*.5*depth)+end, rgba=STEEL)
-            if decoration:
-                trim(body, "cylinder", (.0065, .007), IRON,
-                     pos=polar(r+.022, a, z+sign*.01))
+            solid(body, f"{name}_screw{i}", "cylinder", (.0065, .007), rgba=IRON,
+                  pos=polar(r+.022, a, z+sign*.01))
     if not kettle_drum:
         # Both axes point down. Only differential motion compresses the enclosed air.
         reduced = skin*p["film_mm"]*p["lower_mm"]/(p["film_mm"]+p["lower_mm"])
@@ -169,7 +178,7 @@ def drum(root, body, p, decoration):
         add(tendon, "joint", joint="head", coef=1)
         add(tendon, "joint", joint="resonant", coef=-1)
     if snare:
-        moving += snares(root, body, p, r, depth, decoration)
+        moving += snares(root, body, p, r, depth, decoration, load)
     inertia(body, .001*p["mass_g"]-moving, (0, 0, -.5*depth), (2*r, 2*r, depth))
 
 
@@ -228,18 +237,16 @@ def glockenspiel(body, p, decoration):
               pos=(0, sign*(depth/2-.0015), -.012), rgba=IRON)
         solid(body, f"end{i}", "box", (.003, .5*depth, .012),
               pos=(sign*(width/2-.003), 0, -.012), rgba=IRON)
+        solid(body, f"latch{i}", "box", (.026, .002, .018), rgba=STEEL, mass=0,
+              pos=(sign*.231, -.5*depth, -.044))
+        solid(body, f"handle_mount{i}", "capsule", .006, rgba=STEEL, mass=0,
+              fromto=(sign*.072, -.5*depth, -.056, sign*.072, -.5*depth-.028, -.056))
         if decoration:
-            trim(body, "box", (.026, .002, .018), STEEL,
-                 pos=(sign*.231, -.5*depth, -.044))
             for j in (-1, 1):
                 trim(body, "box", (.015, .015, .012), STEEL,
                      pos=(sign*(width/2-.014), j*(depth/2-.014), -.097))
-    if decoration:
-        for sign in (-1, 1):
-            trim(body, "capsule", .006, STEEL,
-                 fromto=(sign*.072, -.24, -.056, sign*.072, -.268, -.056))
-        trim(body, "capsule", .012, IRON,
-             fromto=(-.072, -.268, -.056, .072, -.268, -.056))
+    solid(body, "handle", "capsule", .012, rgba=IRON, mass=0,
+          fromto=(-.072, -.5*depth-.028, -.056, .072, -.5*depth-.028, -.056))
     black = {1, 3, 6, 8, 10}
     pitches = range(p["midi_min"], p["midi_max"]+1)
     naturals = sum(midi % 12 not in black for midi in pitches)
@@ -278,10 +285,10 @@ def glockenspiel(body, p, decoration):
     inertia(body, .001*p["mass_g"]-moving, (0, 0, -.55*height), (width, depth, height))
 
 
-def generate(root, body, p, decoration):
+def generate(root, body, p, decoration, strainer="on"):
     if "bar_mm" in p:
         glockenspiel(body, p, decoration)
     elif "seat_mm" in p:
         cymbal(root, body, p, decoration)
     else:
-        drum(root, body, p, decoration)
+        drum(root, body, p, decoration, strainer)

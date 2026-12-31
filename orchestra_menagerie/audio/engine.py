@@ -40,6 +40,8 @@ def solver():
         "bell_run": (None, c_void_p, c_int, Array, Array, Array, c_double),
         "wind_bytes": (c_size_t,),
         "wind_run": (None, c_void_p, c_int, Array, Array, c_int, c_double, c_double, c_double),
+        "keywork_bytes": (c_size_t,),
+        "keywork_run": (None, c_void_p, c_int, Array, Array, c_int, *(c_double,)*6),
         "modes_run": (None, c_int, c_int, Array, Array),
         "sections_run": (None, c_int, c_int, Array, Array, Array, c_double, c_int),
         "friction_run": (None, c_int, Array, Array),

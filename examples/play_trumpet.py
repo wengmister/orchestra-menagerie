@@ -23,6 +23,8 @@ spec = om.get("trumpet").spec()
 spec.delete(spec.joint("root"))
 model = spec.compile()
 data = mujoco.MjData(model)
+valves = [data.joint(f"valve{i}") for i in range(3)]
+slide = data.joint("slide")
 trumpet = AcousticInstrument("trumpet", radiation="listening")
 ticks = 16
 dt = ticks*model.opt.timestep
@@ -30,10 +32,11 @@ dt = ticks*model.opt.timestep
 sound = []
 for seconds, pressed, lips in NOTES:
     for _ in range(round(seconds/dt)):
-        data.qfrc_applied[:] = [FORCE*(valve in pressed) for valve in range(3)]
+        for i, valve in enumerate(valves):
+            valve.qfrc_applied[0] = FORCE*(i in pressed)
         mujoco.mj_step(model, data, nstep=ticks)
-        travel = [data.joint(f"valve{valve}").qpos[0] for valve in range(3)]
-        sound.append(trumpet.step(dt=dt, pressure=3700., lip_hz=lips, pistons=travel))
+        travel = [valve.qpos[0] for valve in valves]
+        sound.append(trumpet.step(dt=dt, pressure=3700., lip_hz=lips, pistons=travel, slide=slide.qpos[0]))
 sound.append(trumpet.step(dt=.4))  # Stop blowing and let the tube ring out.
 
 sound = np.concatenate(sound)

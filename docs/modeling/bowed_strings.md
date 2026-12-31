@@ -30,7 +30,8 @@ The spans are interpreted as transverse centre-to-centre distances with equal pr
 The [setup tests](../../tests/test_setup.py) ray-cast against compiled collision surfaces near each end and at the midpoint for all 16 strings. A guided 650 g test mass deliberately pushes the second string onto the board at one-quarter scale. Its removal must leave the string free. This is a stress test. The chosen load does not estimate playing force. Preserve the supplied `ccd_tolerance=1e-10` and `ccd_iterations=150` when attaching models. A looser tolerance produced spurious opposing normals and trapped a pressed string after unloading.
 
 The body follows the nominal length. The arching, neck, bridge and contact surfaces are simplified.
-The tailpiece and string segments beyond the playing length are decorative. An equivalent box
+Convex sections follow the body outline. The scroll, pegs and tailpiece have their own
+[contact surfaces](../contact.md). String ends outside the playing length are decorative. An equivalent box
 approximates the body's inertia. Its center of mass is estimated. For tasks involving a chin rest,
 endpin or string crossing, check the clearances and support points on the intended instrument.
 
@@ -104,6 +105,32 @@ approximations. The violin bow has no separate head, so its stick ends with the 
 [The tests](../../tests/test_bow.py) hang each bow from a hinge to recover its mass, balance and swing weight, rest it on a rod
 and compare the force with the lever rule, and check that it reaches every string of its instrument.
 
+**The hair has round edges.** A tilted bow plays on one edge of its ribbon. MuJoCo pushes a string that has sunk into
+a sharp box out through the nearest side. Once a thin string sinks in deeper than its own radius, 0.165 mm on the
+violin's E string, that can be the narrow side, and the bow gets a knock along the string. The hair is therefore a
+box that is 0.3 mm smaller on every side, with a contact `margin` of 0.3 mm. Its outside keeps the published
+width and length and 0.8 mm of thickness. Read the outside as `geom_size + geom_margin`. The viewer
+draws the smaller box.
+
+The [guided bow](../../tests/bow_tilt.py) leans 15° and strokes a string at 0.4 m/s. The table compares a sharp ribbon
+of the same outside with the round one on MuJoCo 4.0.1.
+
+| String and stroke | Peak along the string | Mean across it | Time in contact |
+| --- | ---: | ---: | ---: |
+| Violin E, 1 N after a 3 mm drop | 328 → 0.4 N | 0.92 → 0.91 N | 98.4 → 98.4% |
+| Violin E, 2.5 N | 787 → 0.9 N | 2.32 → 2.34 N | 98.6 → 98.8% |
+| Viola A, 3 N after a 3 mm drop | 644 → 4.4 N | 2.79 → 2.77 N | 98.7 → 98.8% |
+| Intermediate violin E, 5 N after a 5 mm drop | 34 → 4.3 N | 4.75 → 4.75 N | 84.8 → 85.0% |
+
+On MuJoCo 4.2.0 the sharp ribbon also stayed below 6 N in all four cases.
+For example, the first stroke peaked at 0.46 N with sharp edges and 0.42 N with round edges.
+The test checks the force limit, mean load and contact time on both engines.
+
+The first three use strings without stretch at 6.25 µs steps. The distributed violin at 1 µs steps lets the E string
+sink in by 0.12 mm at most, even with 8 N after a 5 mm drop, and gave no knocks with either ribbon. Cello and
+double bass strings are thicker and gave none either. Run `python tests/bow_tilt.py` with the repository root
+and its `tests` folder on `PYTHONPATH` to repeat the comparison.
+
 ### Moving added masses on the violin bow
 
 The [2025 journal paper on the same bow, Table 1 and §3.2](https://acta-acustica.edpsciences.org/articles/aacus/pdf/2025/01/aacus240059.pdf#page=8)
@@ -141,7 +168,7 @@ The model includes linear bending. It follows the pinned stiff-string equation i
 - For a mode n, let q = nπ/L. Then (2πfₙ)² = (Tq² + EI q⁴)/μ. To tune the first mode, set T = T₀ − EI(π/L)². The correction is small but significant to the parameter definition.
 - Under a small transverse point load at x, the tension-only stiffness is TL/[x(L−x)] in N/m. This follows by summing the transverse restoring forces from the two straight sections. See [Zollner, §1.5.1](https://www.gitec-forum-eng.de/wp-content/uploads/2020/08/poteg-1-5-1-deconvolution-dispersion.pdf#page=1). This limiting expression gives 4T/L at midspan and 2.78 times that at 10% of scale.
 - With bending, solve EI y'''' − T y'' = P δ(x−a) with pinned ends. At the load point a, define λ = √(EI/T). The static compliance y(a)/P equals [a(L−a)/L − λ sinh(a/λ) sinh((L−a)/λ) / sinh(L/λ)] / T. [The implementation](../../orchestra_menagerie/generator/strings.py) uses decaying exponentials to avoid overflow. Stiffness is the inverse compliance. The result is valid before board contact.
-- Axial extension stiffness EA/L, rosin friction, frictional hysteresis and the change in tension at large deflections are outside this model. Solver impedance is a numerical parameter.
+- A small pull along a straight string at distance x from the nut gives displacement per unit force x(L−x)/(EA L). The two lengths of string act as springs in parallel. This approximation assumes fixed ends and no slip.
 
 Derived values run from low to high. The numbers are continuum predictions. No physical force curve has been measured in this project.
 
@@ -152,17 +179,56 @@ Derived values run from low to high. The numbers are continuum predictions. No p
 | Cello | 172.71, 112.66, 102.65, 153.01 | 295.49, 56.56, 46.00, 24.27 | 1005, 654, 596, 888 |
 | Double bass | 310.47, 301.21, 291.64, 285.73 | 26851, 7996, 2344, 707 | 1193, 1148, 1106, 1081 |
 
+### Stretch along the string
+
+Axial rigidity EA relates a change in tension to a fractional change in length.
+A larger value means less stretch for the same pull.
+
+| Instrument | EA from lowest to highest string (N) | Physics step (µs) |
+| --- | --- | ---: |
+| Violin | 2175, 2099, 2450, 6986 | 1 |
+| Viola | 1842, 706, 2102, 2069 | 2.5 |
+| Cello | 9120, 2472, 3801, 2761 | 6.25 |
+| Double bass | 259778, 141764, 76749, 42148 | 5 |
+
+[Pickering, Table 1](https://knutsacoustics.com/files/pickering-elasticity-of-violin-strings.pdf#page=2)
+gives example violin spring rates of 6630, 6400, 7470 and 21300 N/m (medium
+Dominant G, D and A and a thin Supersensitive E). Multiply by the assumed 328 mm
+test length to estimate EA. Another 110 mm of string lay outside the speaking
+length. The [vibrato sensitivity case](../vibrato.md#longitudinal-string-compliance)
+checks what happens if that length also stretched. These are representative
+strings, with no measurements on the particular set used for the other parameters.
+
+For viola, cello and bass we estimate EA = Eπr² with the same assumed core radius
+and modulus used for bending. Doubling the core radius quadruples this estimate.
+Winding and core construction are especially uncertain on bass. The resulting
+forces have yet to be checked against measurements on these twelve strings.
+
 ### How MuJoCo represents a string
 
-For each of 28 spans with length h, the energy increment is T‖u₂−u₁‖²/(2h). Two unactuated fixed tendons implement the two transverse components with coefficient T/h. Each span contributes half its mass to each endpoint. 1D flex edges carry collision geometry. No numerical armature changes the string mass. The model is linearized around a taut reference. It does not transmit static longitudinal preload to a moving bridge.
+Each of the 27 interior points can move down, sideways and along the string.
+Each of the 28 spans contributes half its mass to each endpoint. One-dimensional
+flex edges carry collisions. The nut and bridge anchors stay fixed in the body frame.
 
-For each interior point, two further fixed tendons penalize the difference in adjacent slopes, one per direction. With neighbouring lengths h₁, h₂ and slope difference Δ, the bending energy is EI‖Δ‖²/(h₁+h₂). A localized displacement checks the passive restoring work of both mechanisms for every course and axis. Endpoints have no slope constraint.
+For initial span length h, a spatial tendon has stiffness EA/h and free length
+h(1−T/EA). At the tuned length it carries tension T. Force follows the instantaneous
+span direction. Lengthening the span by Δh adds EA Δh/h to tension. A slack span
+carries no elastic tension. The small transverse stiffness T/h already comes from
+the change of direction, so the transverse tendons contribute damping only.
+
+For each interior point, two further fixed tendons penalize the difference in adjacent slopes, one per direction. With neighbouring lengths h₁, h₂ and slope difference Δ, the bending energy is EI‖Δ‖²/(h₁+h₂). A localized displacement checks the passive restoring work of both mechanisms for every course and transverse axis. Endpoints have no slope constraint.
 
 The nodal spacing limits off-node accuracy. For a load at fraction a between two nodes, the linear interpolant underestimates tension-only compliance by h·a(1−a)/T. This error grows relative to the correct value close to an anchor. Bending introduces a further challenge because a grid coarser than λ cannot resolve the neighborhood of a concentrated load. Numerical dispersion can outweigh the physical shift of high partials. A stopped note with a short residual length has fewer effective spans, so the open-string frequency test cannot certify high positions.
 
 The mesh uses approximately equal increments of log(u/(1−u)) between 5% and 95%, where u = x/L. The mesh concentrates nodes near the ends. This bounds the estimated relative interpolation error for a tension-only point load in that region to 5.77%. Loads in the first or last 5% can still have much larger errors.
 
-The 0.02 N·s/m difference damping, edge damping, solver impedance, friction and 6.25 µs integration step are numerical or engineering choices. They do not describe measured decay or rosin friction. Keep the Euler integrator: with `implicitfast` this damping detunes the violin E string by about a semitone.
+We use 0.02 N·s/m transverse difference damping, 0.01 N·s/m edge damping and
+0.025 N·s/m spatial tendon damping. A 10⁻¹² m lower spring bound preserves
+damping in slack spans across the [MuJoCo cable change](https://mujoco.readthedocs.io/en/stable/changelog.html).
+These values, friction and solver impedance are engineering choices. They do not
+describe measured decay or rosin friction. Use Euler at the steps above to resolve
+the fast longitudinal motion. The [stability check](../../tests/test_longitudinal.py)
+covers small oscillations around a taut string.
 
 Upper partials are flat because the mesh has only 28 spans. On the violin the fundamental is within
 0.3 cents, the fifth harmonic is 43 cents flat and the tenth 144 cents flat. The [audio model](../audio.md)
@@ -174,3 +240,4 @@ solves the strings separately and does not inherit this error.
 and 87.5% of its length. They compare the deflection with stiff-string theory and measure
 the pitch of each freely vibrating string. Model and theory share the same inputs.
 See [validation](../validation.md#strings-and-bows) for the size and scope of the pitch errors.
+The [training strings](../training_strings.md) are a simpler version derived from the same data.

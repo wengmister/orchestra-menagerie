@@ -45,7 +45,7 @@ def run(name, miss=False):
     pressure, lip, targets = TRIALS[name]
     voice = AcousticInstrument(name, radiation="native")
     drive = data.joint("press").qfrc_applied
-    valves = [data.joint(f"valve{i}").qpos for i in range(model.nq - 1)]
+    valves = [data.joint(i).qpos for i in range(model.njnt) if model.joint(i).name.startswith("valve")]
     touch = data.sensor("touch").data
     previous = targets[0]
     trace, sound = [], []

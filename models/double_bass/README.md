@@ -11,7 +11,7 @@ tuned to E1 A1 D2 G2.
 
 | Mass | Moving coordinates | Time step |
 | --- | --- | --- |
-| 9.09 kg | 216 plus a free root | 6.25 µs |
+| 9.09 kg | 324 plus a free root | 5 µs |
 
 ## Use
 
@@ -24,8 +24,10 @@ python -m mujoco.viewer --mjcf scene.xml
 
 Strings 0 to 3 run from low to high over a 1060 mm scale. Sites `string0_nut`
 and `string0_bridge`, and their counterparts on the other strings, mark the
-ends. Each string is a flex, so read `contact.flex` rather than `contact.geom`
-on its side of a contact.
+ends. Each string bends and stretches under contact. Read `string0_14_along`
+for midpoint motion toward the bridge and `string0_span_27` for the last
+span's length. Each string is a flex, so read `contact.flex` rather than
+`contact.geom` on its side of a contact.
 
 ## Sources and limits
 

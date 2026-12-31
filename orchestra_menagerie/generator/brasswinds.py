@@ -2,10 +2,10 @@
 import math
 import xml.etree.ElementTree as ET
 
-from .mjcf import add, inertia, marker, solid
+from .mjcf import add, inertia, marker, plug, solid, wall
 from .handslide import Handslide
 from .rotary import mechanism
-from .visuals import GOLD, RIM, surface
+from .visuals import GOLD, RIM, straddle, surface
 
 SILVER = ".82 .80 .73"
 
@@ -41,7 +41,7 @@ def lip(body,name,row,radius,color):
         solid(body,key,"capsule",radius*.001,fromto=metres(a+b),mass=0,rgba=color+" 1")
 
 
-def mouth(body,p,center,axis):
+def mouth(body,assets,p,center,axis):
     # Center of playing face. Axis points into the cup.
     marker(body,"mouthpiece",metres(center))
     outer,inner = p["mouth_outer_mm"]/2,p["mouth_inner_mm"]/2
@@ -51,6 +51,8 @@ def mouth(body,p,center,axis):
     rows = [ring(center,axis,s,a,32) for s,a in
             ((outer-r,r),(.7*outer,.86*outer),(1.9*outer,.4*outer))]
     lip(body,"mouthpiece",rows[0],outer-r,SILVER)
+    # The cup is filled behind the space that the lips need.
+    plug(assets,body,"cup_contact",[[metres(pt) for pt in row] for row in rows[1:]])
     return [("cup",rows,SILVER)]
 
 
@@ -72,6 +74,16 @@ def bell(body,assets,p,center,axis,profile,hand=False):
                 add(assets,"mesh",name=label,vertex=points)
                 add(body,"geom",name=label,type="mesh",mesh=label,contype=2,conaffinity=1,
                     group=3,rgba="0 0 0 0",mass=0)
+    else:
+        # The hand on the slide passes the bell, which is filled up to where a finger fits in.
+        scale = straddle(12)
+        for j,ends in enumerate(zip(sections,sections[1:])):
+            inner,outer = [[[metres(pt) for pt in ring(center,axis,s,scale*r-t,12)] for s,r in ends]
+                           for t in (2,0)]
+            if ends[1][1] < 16:
+                plug(assets,body,f"bell{j}",outer)
+            else:
+                wall(assets,body,f"bell{j}",inner,outer)
     return [("flare",rows,GOLD),("inside",rows[::-1],".58 .33 .08")]
 
 
@@ -112,7 +124,7 @@ def horn(body,assets,equality,p):
          arc(78,-34,29,75,-190,22)+[(36,5,0),(19,41,0),(-70,21,0)],6.6)
     pipe(body,"finger_hook",[(-65,129,5)]+arc(-46,140,12,210,-18,14,18),3.1,SILVER)
     marker(body,"hook",metres((-46,140,18)))
-    shells = mouth(body,p,(-250,-31,-22),(.8,.6,0))
+    shells = mouth(body,assets,p,(-250,-31,-22),(.8,.6,0))
     # The bell tilts away from the valve face.
     axis = (0,-math.sqrt(1-.21**2),-.21)
     shells += bell(body,assets,p,(158,-266,-56),axis,
@@ -135,7 +147,7 @@ def trombone(body,assets,equality,p):
     inertia(body,p["mass_g"]*.001-s.mass-moving,(.035,.064,-.084),(.62,.16,.14))
     cup = add(body,"body",name="mouthpiece_body")
     inertia(cup,p["mouth_mass_g"]*.001,(.022,0,0),(.06,.033,.033))
-    shells = mouth(cup,p,(0,0,0),(1,0,0))
+    shells = mouth(cup,assets,p,(0,0,0),(1,0,0))
     x = p["grip_mm"]-1000*s.handle
     length = p["tube_mm"]
     r = p["pitch_mm"]/2

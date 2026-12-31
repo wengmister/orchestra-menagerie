@@ -57,33 +57,33 @@
       <geom name="flare5_9" type="mesh" mesh="flare5_9" mass="0" contype="2" conaffinity="1" group="3" rgba="0 0 0 0" />
       <geom name="flare5_10" type="mesh" mesh="flare5_10" mass="0" contype="2" conaffinity="1" group="3" rgba="0 0 0 0" />
       <geom name="flare5_11" type="mesh" mesh="flare5_11" mass="0" contype="2" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom name="bell_ring0" type="capsule" size="0.00126" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" fromto="0.262 0.009 0 0.262 0.008693332437 0.002329371406" />
+      <geom name="bell_ring1" type="capsule" size="0.00126" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" fromto="0.262 0.008693332437 0.002329371406 0.262 0.007794228634 0.0045" />
+      <geom name="bell_ring2" type="capsule" size="0.00126" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" fromto="0.262 0.007794228634 0.0045 0.262 0.006363961031 0.006363961031" />
+      <geom name="bell_ring3" type="capsule" size="0.00126" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" fromto="0.262 0.006363961031 0.006363961031 0.262 0.0045 0.007794228634" />
+      <geom name="bell_ring4" type="capsule" size="0.00126" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" fromto="0.262 0.0045 0.007794228634 0.262 0.002329371406 0.008693332437" />
+      <geom name="bell_ring5" type="capsule" size="0.00126" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" fromto="0.262 0.002329371406 0.008693332437 0.262 5.510910596e-19 0.009" />
+      <geom name="bell_ring6" type="capsule" size="0.00126" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" fromto="0.262 5.510910596e-19 0.009 0.262 -0.002329371406 0.008693332437" />
+      <geom name="bell_ring7" type="capsule" size="0.00126" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" fromto="0.262 -0.002329371406 0.008693332437 0.262 -0.0045 0.007794228634" />
+      <geom name="bell_ring8" type="capsule" size="0.00126" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" fromto="0.262 -0.0045 0.007794228634 0.262 -0.006363961031 0.006363961031" />
+      <geom name="bell_ring9" type="capsule" size="0.00126" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" fromto="0.262 -0.006363961031 0.006363961031 0.262 -0.007794228634 0.0045" />
+      <geom name="bell_ring10" type="capsule" size="0.00126" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" fromto="0.262 -0.007794228634 0.0045 0.262 -0.008693332437 0.002329371406" />
+      <geom name="bell_ring11" type="capsule" size="0.00126" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" fromto="0.262 -0.008693332437 0.002329371406 0.262 -0.009 1.102182119e-18" />
+      <geom name="bell_ring12" type="capsule" size="0.00126" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" fromto="0.262 -0.009 1.102182119e-18 0.262 -0.008693332437 -0.002329371406" />
+      <geom name="bell_ring13" type="capsule" size="0.00126" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" fromto="0.262 -0.008693332437 -0.002329371406 0.262 -0.007794228634 -0.0045" />
+      <geom name="bell_ring14" type="capsule" size="0.00126" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" fromto="0.262 -0.007794228634 -0.0045 0.262 -0.006363961031 -0.006363961031" />
+      <geom name="bell_ring15" type="capsule" size="0.00126" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" fromto="0.262 -0.006363961031 -0.006363961031 0.262 -0.0045 -0.007794228634" />
+      <geom name="bell_ring16" type="capsule" size="0.00126" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" fromto="0.262 -0.0045 -0.007794228634 0.262 -0.002329371406 -0.008693332437" />
+      <geom name="bell_ring17" type="capsule" size="0.00126" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" fromto="0.262 -0.002329371406 -0.008693332437 0.262 -1.653273179e-18 -0.009" />
+      <geom name="bell_ring18" type="capsule" size="0.00126" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" fromto="0.262 -1.653273179e-18 -0.009 0.262 0.002329371406 -0.008693332437" />
+      <geom name="bell_ring19" type="capsule" size="0.00126" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" fromto="0.262 0.002329371406 -0.008693332437 0.262 0.0045 -0.007794228634" />
+      <geom name="bell_ring20" type="capsule" size="0.00126" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" fromto="0.262 0.0045 -0.007794228634 0.262 0.006363961031 -0.006363961031" />
+      <geom name="bell_ring21" type="capsule" size="0.00126" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" fromto="0.262 0.006363961031 -0.006363961031 0.262 0.007794228634 -0.0045" />
+      <geom name="bell_ring22" type="capsule" size="0.00126" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" fromto="0.262 0.007794228634 -0.0045 0.262 0.008693332437 -0.002329371406" />
+      <geom name="bell_ring23" type="capsule" size="0.00126" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" fromto="0.262 0.008693332437 -0.002329371406 0.262 0.009 0" />
       <geom type="mesh" mesh="tube5" rgba=".09 .073 .069 1" contype="0" conaffinity="0" mass="0" group="2" />
       <geom type="mesh" mesh="inside" rgba=".17 .10 .058 1" contype="0" conaffinity="0" mass="0" group="2" />
       <geom type="mesh" mesh="rim" rgba=".78 .81 .82 1" contype="0" conaffinity="0" mass="0" group="2" />
-      <geom type="capsule" size="0.00126" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" fromto="0.262 0.009 0 0.262 0.008693332437 0.002329371406" />
-      <geom type="capsule" size="0.00126" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" fromto="0.262 0.008693332437 0.002329371406 0.262 0.007794228634 0.0045" />
-      <geom type="capsule" size="0.00126" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" fromto="0.262 0.007794228634 0.0045 0.262 0.006363961031 0.006363961031" />
-      <geom type="capsule" size="0.00126" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" fromto="0.262 0.006363961031 0.006363961031 0.262 0.0045 0.007794228634" />
-      <geom type="capsule" size="0.00126" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" fromto="0.262 0.0045 0.007794228634 0.262 0.002329371406 0.008693332437" />
-      <geom type="capsule" size="0.00126" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" fromto="0.262 0.002329371406 0.008693332437 0.262 5.510910596e-19 0.009" />
-      <geom type="capsule" size="0.00126" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" fromto="0.262 5.510910596e-19 0.009 0.262 -0.002329371406 0.008693332437" />
-      <geom type="capsule" size="0.00126" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" fromto="0.262 -0.002329371406 0.008693332437 0.262 -0.0045 0.007794228634" />
-      <geom type="capsule" size="0.00126" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" fromto="0.262 -0.0045 0.007794228634 0.262 -0.006363961031 0.006363961031" />
-      <geom type="capsule" size="0.00126" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" fromto="0.262 -0.006363961031 0.006363961031 0.262 -0.007794228634 0.0045" />
-      <geom type="capsule" size="0.00126" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" fromto="0.262 -0.007794228634 0.0045 0.262 -0.008693332437 0.002329371406" />
-      <geom type="capsule" size="0.00126" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" fromto="0.262 -0.008693332437 0.002329371406 0.262 -0.009 1.102182119e-18" />
-      <geom type="capsule" size="0.00126" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" fromto="0.262 -0.009 1.102182119e-18 0.262 -0.008693332437 -0.002329371406" />
-      <geom type="capsule" size="0.00126" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" fromto="0.262 -0.008693332437 -0.002329371406 0.262 -0.007794228634 -0.0045" />
-      <geom type="capsule" size="0.00126" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" fromto="0.262 -0.007794228634 -0.0045 0.262 -0.006363961031 -0.006363961031" />
-      <geom type="capsule" size="0.00126" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" fromto="0.262 -0.006363961031 -0.006363961031 0.262 -0.0045 -0.007794228634" />
-      <geom type="capsule" size="0.00126" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" fromto="0.262 -0.0045 -0.007794228634 0.262 -0.002329371406 -0.008693332437" />
-      <geom type="capsule" size="0.00126" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" fromto="0.262 -0.002329371406 -0.008693332437 0.262 -1.653273179e-18 -0.009" />
-      <geom type="capsule" size="0.00126" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" fromto="0.262 -1.653273179e-18 -0.009 0.262 0.002329371406 -0.008693332437" />
-      <geom type="capsule" size="0.00126" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" fromto="0.262 0.002329371406 -0.008693332437 0.262 0.0045 -0.007794228634" />
-      <geom type="capsule" size="0.00126" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" fromto="0.262 0.0045 -0.007794228634 0.262 0.006363961031 -0.006363961031" />
-      <geom type="capsule" size="0.00126" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" fromto="0.262 0.006363961031 -0.006363961031 0.262 0.007794228634 -0.0045" />
-      <geom type="capsule" size="0.00126" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" fromto="0.262 0.007794228634 -0.0045 0.262 0.008693332437 -0.002329371406" />
-      <geom type="capsule" size="0.00126" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" fromto="0.262 0.008693332437 -0.002329371406 0.262 0.009 0" />
       <geom name="head" type="cylinder" size="0.009" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" fromto="-0.044 0 0 0 0 0" rgba=".09 .073 .069 1" />
       <geom name="crown" type="cylinder" size="0.0104" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" fromto="-0.048 0 0 -0.044 0 0" rgba=".78 .81 .82 1" />
       <site name="mouthpiece" pos="0 0 0.0115" size="0.002" group="4" rgba="0 .8 .9 0" />
@@ -103,8 +103,8 @@
       <geom name="lip13" type="capsule" size="0.0012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" fromto="0.001760343789 -0.003510742224 0.0103 0.003252691193 -0.002687005769 0.0103" rgba=".78 .81 .82 1" />
       <geom name="lip14" type="capsule" size="0.0012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" fromto="0.003252691193 -0.002687005769 0.0103 0.00424984585 -0.001454197043 0.0103" rgba=".78 .81 .82 1" />
       <geom name="lip15" type="capsule" size="0.0012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" fromto="0.00424984585 -0.001454197043 0.0103 0.0046 -9.307315674e-19 0.0103" rgba=".78 .81 .82 1" />
-      <geom type="ellipsoid" size="0.0069 0.007 0.00165" contype="0" conaffinity="0" group="2" mass="0" rgba=".09 .073 .069 1" pos="-0.0092 0 0.00855" />
-      <geom type="ellipsoid" size="0.0069 0.007 0.00165" contype="0" conaffinity="0" group="2" mass="0" rgba=".09 .073 .069 1" pos="0.0092 0 0.00855" />
+      <geom name="lip_plate0" type="ellipsoid" size="0.0069 0.007 0.00165" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".09 .073 .069 1" pos="-0.0092 0 0.00855" />
+      <geom name="lip_plate1" type="ellipsoid" size="0.0069 0.007 0.00165" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".09 .073 .069 1" pos="0.0092 0 0.00855" />
       <geom type="ellipsoid" size="0.0046 0.0038 0.0006" contype="0" conaffinity="0" group="2" mass="0" rgba=".05 .04 .04 1" pos="0 0 0.009" />
       <body name="lever0" pos="0.112 0.0085 0.0111" euler="-0.1512996813 0 0">
         <geom name="pad0" type="cylinder" size="0.00435 0.00125" contype="2" conaffinity="1" solref=".001 1" solimp=".99 .999 .0001" pos="0 -0.0085 0.00125" mass="0.0003006224018" priority="1" rgba=".78 .81 .82 1" />
@@ -118,9 +118,9 @@
       <site name="hole0" pos="0.112 0 0.0111" size="0.002" group="4" rgba="0 .8 .9 0" />
       <geom name="chimney0" type="cylinder" size="0.003306 0.00145" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0.112 0 0.00965" rgba=".78 .81 .82 1" />
       <geom type="cylinder" size="0.00290928 3e-05" contype="0" conaffinity="0" group="2" mass="0" rgba=".09 .073 .069 1" pos="0.112 0 0.0111" />
-      <geom type="capsule" size="0.0012" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" fromto="0.10655 0.0085 0.0111 0.10655 0.00442 0.00585" />
-      <geom type="capsule" size="0.0012" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" fromto="0.11745 0.0085 0.0111 0.11745 0.00442 0.00585" />
-      <geom type="cylinder" size="0.0015" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" fromto="0.10615 0.0085 0.0111 0.11785 0.0085 0.0111" />
+      <geom name="post0_0" type="capsule" size="0.0012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" fromto="0.10655 0.0085 0.0111 0.10655 0.00442 0.00585" />
+      <geom name="post0_1" type="capsule" size="0.0012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" fromto="0.11745 0.0085 0.0111 0.11745 0.00442 0.00585" />
+      <geom name="pin0" type="cylinder" size="0.0015" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" fromto="0.10615 0.0085 0.0111 0.11785 0.0085 0.0111" />
       <body name="lever1" pos="0.141 0.0085 0.0111" euler="-0.1595669052 0 0">
         <geom name="pad1" type="cylinder" size="0.00435 0.00125" contype="2" conaffinity="1" solref=".001 1" solimp=".99 .999 .0001" pos="0 -0.0085 0.00125" mass="0.0003006224018" priority="1" rgba=".78 .81 .82 1" />
         <geom name="cap1" type="cylinder" size="0.0038715 0.0008" contype="2" conaffinity="1" solref=".001 1" solimp=".99 .999 .0001" pos="0 -0.0085 0.0033" mass="0.0002625615726" priority="1" rgba=".78 .81 .82 1" />
@@ -133,9 +133,9 @@
       <site name="hole1" pos="0.141 0 0.0111" size="0.002" group="4" rgba="0 .8 .9 0" />
       <geom name="chimney1" type="cylinder" size="0.003306 0.00145" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0.141 0 0.00965" rgba=".78 .81 .82 1" />
       <geom type="cylinder" size="0.00290928 3e-05" contype="0" conaffinity="0" group="2" mass="0" rgba=".09 .073 .069 1" pos="0.141 0 0.0111" />
-      <geom type="capsule" size="0.0012" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" fromto="0.13555 0.0085 0.0111 0.13555 0.00442 0.00585" />
-      <geom type="capsule" size="0.0012" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" fromto="0.14645 0.0085 0.0111 0.14645 0.00442 0.00585" />
-      <geom type="cylinder" size="0.0015" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" fromto="0.13515 0.0085 0.0111 0.14685 0.0085 0.0111" />
+      <geom name="post1_0" type="capsule" size="0.0012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" fromto="0.13555 0.0085 0.0111 0.13555 0.00442 0.00585" />
+      <geom name="post1_1" type="capsule" size="0.0012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" fromto="0.14645 0.0085 0.0111 0.14645 0.00442 0.00585" />
+      <geom name="pin1" type="cylinder" size="0.0015" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" fromto="0.13515 0.0085 0.0111 0.14685 0.0085 0.0111" />
       <body name="lever2" pos="0.162 0.0085 0.0111" euler="-0.1595669052 0 0">
         <geom name="pad2" type="cylinder" size="0.00435 0.00125" contype="2" conaffinity="1" solref=".001 1" solimp=".99 .999 .0001" pos="0 -0.0085 0.00125" mass="0.0003006224018" priority="1" rgba=".78 .81 .82 1" />
         <geom name="cap2" type="cylinder" size="0.0038715 0.0008" contype="2" conaffinity="1" solref=".001 1" solimp=".99 .999 .0001" pos="0 -0.0085 0.0033" mass="0.0002625615726" priority="1" rgba=".78 .81 .82 1" />
@@ -148,9 +148,9 @@
       <site name="hole2" pos="0.162 0 0.0111" size="0.002" group="4" rgba="0 .8 .9 0" />
       <geom name="chimney2" type="cylinder" size="0.003306 0.00145" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0.162 0 0.00965" rgba=".78 .81 .82 1" />
       <geom type="cylinder" size="0.00290928 3e-05" contype="0" conaffinity="0" group="2" mass="0" rgba=".09 .073 .069 1" pos="0.162 0 0.0111" />
-      <geom type="capsule" size="0.0012" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" fromto="0.15655 0.0085 0.0111 0.15655 0.00442 0.00585" />
-      <geom type="capsule" size="0.0012" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" fromto="0.16745 0.0085 0.0111 0.16745 0.00442 0.00585" />
-      <geom type="cylinder" size="0.0015" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" fromto="0.15615 0.0085 0.0111 0.16785 0.0085 0.0111" />
+      <geom name="post2_0" type="capsule" size="0.0012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" fromto="0.15655 0.0085 0.0111 0.15655 0.00442 0.00585" />
+      <geom name="post2_1" type="capsule" size="0.0012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" fromto="0.16745 0.0085 0.0111 0.16745 0.00442 0.00585" />
+      <geom name="pin2" type="cylinder" size="0.0015" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" fromto="0.15615 0.0085 0.0111 0.16785 0.0085 0.0111" />
       <body name="lever3" pos="0.186 0.0085 0.0111" euler="-0.1595669052 0 0">
         <geom name="pad3" type="cylinder" size="0.00435 0.00125" contype="2" conaffinity="1" solref=".001 1" solimp=".99 .999 .0001" pos="0 -0.0085 0.00125" mass="0.0003006224018" priority="1" rgba=".78 .81 .82 1" />
         <geom name="cap3" type="cylinder" size="0.0038715 0.0008" contype="2" conaffinity="1" solref=".001 1" solimp=".99 .999 .0001" pos="0 -0.0085 0.0033" mass="0.0002625615726" priority="1" rgba=".78 .81 .82 1" />
@@ -163,9 +163,9 @@
       <site name="hole3" pos="0.186 0 0.0111" size="0.002" group="4" rgba="0 .8 .9 0" />
       <geom name="chimney3" type="cylinder" size="0.003306 0.00145" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0.186 0 0.00965" rgba=".78 .81 .82 1" />
       <geom type="cylinder" size="0.00290928 3e-05" contype="0" conaffinity="0" group="2" mass="0" rgba=".09 .073 .069 1" pos="0.186 0 0.0111" />
-      <geom type="capsule" size="0.0012" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" fromto="0.18055 0.0085 0.0111 0.18055 0.00442 0.00585" />
-      <geom type="capsule" size="0.0012" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" fromto="0.19145 0.0085 0.0111 0.19145 0.00442 0.00585" />
-      <geom type="cylinder" size="0.0015" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" fromto="0.18015 0.0085 0.0111 0.19185 0.0085 0.0111" />
+      <geom name="post3_0" type="capsule" size="0.0012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" fromto="0.18055 0.0085 0.0111 0.18055 0.00442 0.00585" />
+      <geom name="post3_1" type="capsule" size="0.0012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" fromto="0.19145 0.0085 0.0111 0.19145 0.00442 0.00585" />
+      <geom name="pin3" type="cylinder" size="0.0015" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" fromto="0.18015 0.0085 0.0111 0.19185 0.0085 0.0111" />
       <body name="lever4" pos="0.207 0.0085 0.0111" euler="-0.1595669052 0 0">
         <geom name="pad4" type="cylinder" size="0.00435 0.00125" contype="2" conaffinity="1" solref=".001 1" solimp=".99 .999 .0001" pos="0 -0.0085 0.00125" mass="0.0003006224018" priority="1" rgba=".78 .81 .82 1" />
         <geom name="cap4" type="cylinder" size="0.0038715 0.0008" contype="2" conaffinity="1" solref=".001 1" solimp=".99 .999 .0001" pos="0 -0.0085 0.0033" mass="0.0002625615726" priority="1" rgba=".78 .81 .82 1" />
@@ -178,9 +178,9 @@
       <site name="hole4" pos="0.207 0 0.0111" size="0.002" group="4" rgba="0 .8 .9 0" />
       <geom name="chimney4" type="cylinder" size="0.003306 0.00145" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0.207 0 0.00965" rgba=".78 .81 .82 1" />
       <geom type="cylinder" size="0.00290928 3e-05" contype="0" conaffinity="0" group="2" mass="0" rgba=".09 .073 .069 1" pos="0.207 0 0.0111" />
-      <geom type="capsule" size="0.0012" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" fromto="0.20155 0.0085 0.0111 0.20155 0.00442 0.00585" />
-      <geom type="capsule" size="0.0012" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" fromto="0.21245 0.0085 0.0111 0.21245 0.00442 0.00585" />
-      <geom type="cylinder" size="0.0015" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" fromto="0.20115 0.0085 0.0111 0.21285 0.0085 0.0111" />
+      <geom name="post4_0" type="capsule" size="0.0012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" fromto="0.20155 0.0085 0.0111 0.20155 0.00442 0.00585" />
+      <geom name="post4_1" type="capsule" size="0.0012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" fromto="0.21245 0.0085 0.0111 0.21245 0.00442 0.00585" />
+      <geom name="pin4" type="cylinder" size="0.0015" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" fromto="0.20115 0.0085 0.0111 0.21285 0.0085 0.0111" />
       <body name="lever5" pos="0.222 0.0085 0.0111" euler="-0.1595669052 0 0">
         <geom name="pad5" type="cylinder" size="0.00435 0.00125" contype="2" conaffinity="1" solref=".001 1" solimp=".99 .999 .0001" pos="0 -0.0085 0.00125" mass="0.0003006224018" priority="1" rgba=".78 .81 .82 1" />
         <geom name="cap5" type="cylinder" size="0.0038715 0.0008" contype="2" conaffinity="1" solref=".001 1" solimp=".99 .999 .0001" pos="0 -0.0085 0.0033" mass="0.0002625615726" priority="1" rgba=".78 .81 .82 1" />
@@ -193,9 +193,9 @@
       <site name="hole5" pos="0.222 0 0.0111" size="0.002" group="4" rgba="0 .8 .9 0" />
       <geom name="chimney5" type="cylinder" size="0.003306 0.00145" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0.222 0 0.00965" rgba=".78 .81 .82 1" />
       <geom type="cylinder" size="0.00290928 3e-05" contype="0" conaffinity="0" group="2" mass="0" rgba=".09 .073 .069 1" pos="0.222 0 0.0111" />
-      <geom type="capsule" size="0.0012" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" fromto="0.21655 0.0085 0.0111 0.21655 0.00442 0.00585" />
-      <geom type="capsule" size="0.0012" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" fromto="0.22745 0.0085 0.0111 0.22745 0.00442 0.00585" />
-      <geom type="cylinder" size="0.0015" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" fromto="0.21615 0.0085 0.0111 0.22785 0.0085 0.0111" />
+      <geom name="post5_0" type="capsule" size="0.0012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" fromto="0.21655 0.0085 0.0111 0.21655 0.00442 0.00585" />
+      <geom name="post5_1" type="capsule" size="0.0012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" fromto="0.22745 0.0085 0.0111 0.22745 0.00442 0.00585" />
+      <geom name="pin5" type="cylinder" size="0.0015" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" fromto="0.21615 0.0085 0.0111 0.22785 0.0085 0.0111" />
       <body name="lever6" pos="0.103 -0.0085 -0.0111" euler="3.006889036 0 0">
         <geom name="pad6" type="cylinder" size="0.00435 0.00125" contype="2" conaffinity="1" solref=".001 1" solimp=".99 .999 .0001" pos="0 -0.0085 0.00125" mass="0.0003006224018" priority="1" rgba=".78 .81 .82 1" />
         <geom name="cap6" type="cylinder" size="0.0038715 0.0008" contype="2" conaffinity="1" solref=".001 1" solimp=".99 .999 .0001" pos="0 -0.0085 0.0033" mass="0.0002625615726" priority="1" rgba=".78 .81 .82 1" />
@@ -208,36 +208,36 @@
       <site name="hole6" pos="0.103 0 -0.0111" size="0.002" group="4" rgba="0 .8 .9 0" />
       <geom name="chimney6" type="cylinder" size="0.003306 0.00145" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0.103 0 -0.00965" rgba=".78 .81 .82 1" />
       <geom type="cylinder" size="0.00290928 3e-05" contype="0" conaffinity="0" group="2" mass="0" rgba=".09 .073 .069 1" pos="0.103 0 -0.0111" />
-      <geom type="capsule" size="0.0012" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" fromto="0.09755 -0.0085 -0.0111 0.09755 -0.00442 -0.00585" />
-      <geom type="capsule" size="0.0012" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" fromto="0.10845 -0.0085 -0.0111 0.10845 -0.00442 -0.00585" />
-      <geom type="cylinder" size="0.0015" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" fromto="0.09715 -0.0085 -0.0111 0.10885 -0.0085 -0.0111" />
+      <geom name="post6_0" type="capsule" size="0.0012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" fromto="0.09755 -0.0085 -0.0111 0.09755 -0.00442 -0.00585" />
+      <geom name="post6_1" type="capsule" size="0.0012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" fromto="0.10845 -0.0085 -0.0111 0.10845 -0.00442 -0.00585" />
+      <geom name="pin6" type="cylinder" size="0.0015" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" fromto="0.09715 -0.0085 -0.0111 0.10885 -0.0085 -0.0111" />
       <site name="grip" pos="0.207 0.009 0" size="0.002" group="4" rgba="0 .8 .9 0" />
       <site name="thumb" pos="0.207 0 -0.013" size="0.002" group="4" rgba="0 .8 .9 0" />
       <geom name="thumb_rest" type="box" size="0.005 0.0063 0.0019" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" rgba=".78 .81 .82 1" pos="0.207 0 -0.0111" />
-      <geom type="cylinder" size="0.01 0.0028" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" pos="0.006 0 0" euler="0 1.570796327 0" />
-      <geom type="cylinder" size="0.01 0.0028" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" pos="0.07056 0 0" euler="0 1.570796327 0" />
-      <geom type="cylinder" size="0.01 0.0028" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" pos="0.174 0 0" euler="0 1.570796327 0" />
-      <geom type="cylinder" size="0.01 0.0028" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" pos="0.236 0 0" euler="0 1.570796327 0" />
-      <geom type="capsule" size="0.00135" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" fromto="0.1048 -0.00792 0.00774 0.1048 -0.00549 0.00477" />
-      <geom type="capsule" size="0.00135" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" fromto="0.1692 -0.00792 0.00774 0.1692 -0.00549 0.00477" />
-      <geom type="cylinder" size="0.0013" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" fromto="0.1048 -0.00792 0.00774 0.1692 -0.00792 0.00774" />
-      <geom type="ellipsoid" size="0.00648 0.00252 0.00414" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" pos="0.1692 -0.011 0.002" />
-      <geom type="capsule" size="0.00135" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" fromto="0.1692 -0.009 0.001 0.1692 -0.00792 0.00774" />
-      <geom type="capsule" size="0.00135" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" fromto="0.1048 0.00792 0.00774 0.1048 0.00549 0.00477" />
-      <geom type="capsule" size="0.00135" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" fromto="0.1692 0.00792 0.00774 0.1692 0.00549 0.00477" />
-      <geom type="cylinder" size="0.0013" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" fromto="0.1048 0.00792 0.00774 0.1692 0.00792 0.00774" />
-      <geom type="ellipsoid" size="0.00648 0.00252 0.00414" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" pos="0.1285 0.011 0.002" />
-      <geom type="capsule" size="0.00135" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" fromto="0.1285 0.009 0.001 0.1285 0.00792 0.00774" />
-      <geom type="capsule" size="0.00135" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" fromto="0.1788 -0.00792 0.00774 0.1788 -0.00549 0.00477" />
-      <geom type="capsule" size="0.00135" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" fromto="0.2292 -0.00792 0.00774 0.2292 -0.00549 0.00477" />
-      <geom type="cylinder" size="0.0013" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" fromto="0.1788 -0.00792 0.00774 0.2292 -0.00792 0.00774" />
-      <geom type="ellipsoid" size="0.00648 0.00252 0.00414" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" pos="0.2292 -0.011 0.002" />
-      <geom type="capsule" size="0.00135" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" fromto="0.2292 -0.009 0.001 0.2292 -0.00792 0.00774" />
-      <geom type="capsule" size="0.00135" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" fromto="0.1788 0.00792 0.00774 0.1788 0.00549 0.00477" />
-      <geom type="capsule" size="0.00135" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" fromto="0.2292 0.00792 0.00774 0.2292 0.00549 0.00477" />
-      <geom type="cylinder" size="0.0013" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" fromto="0.1788 0.00792 0.00774 0.2292 0.00792 0.00774" />
-      <geom type="ellipsoid" size="0.00648 0.00252 0.00414" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" pos="0.19788 0.011 0.002" />
-      <geom type="capsule" size="0.00135" contype="0" conaffinity="0" group="2" mass="0" rgba=".78 .81 .82 1" fromto="0.19788 0.009 0.001 0.19788 0.00792 0.00774" />
+      <geom name="ferrule0" type="cylinder" size="0.01 0.0028" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" pos="0.006 0 0" euler="0 1.570796327 0" />
+      <geom name="ferrule1" type="cylinder" size="0.01 0.0028" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" pos="0.07056 0 0" euler="0 1.570796327 0" />
+      <geom name="ferrule2" type="cylinder" size="0.01 0.0028" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" pos="0.174 0 0" euler="0 1.570796327 0" />
+      <geom name="ferrule3" type="cylinder" size="0.01 0.0028" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" pos="0.236 0 0" euler="0 1.570796327 0" />
+      <geom name="rod_foot0_0_0" type="capsule" size="0.00135" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" fromto="0.1048 -0.00792 0.00774 0.1048 -0.00549 0.00477" />
+      <geom name="rod_foot0_0_1" type="capsule" size="0.00135" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" fromto="0.1692 -0.00792 0.00774 0.1692 -0.00549 0.00477" />
+      <geom name="rod0_0" type="cylinder" size="0.0013" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" fromto="0.1048 -0.00792 0.00774 0.1692 -0.00792 0.00774" />
+      <geom name="side_key0_0" type="ellipsoid" size="0.00648 0.00252 0.00414" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" pos="0.1692 -0.011 0.002" />
+      <geom name="side_arm0_0" type="capsule" size="0.00135" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" fromto="0.1692 -0.009 0.001 0.1692 -0.00792 0.00774" />
+      <geom name="rod_foot0_1_0" type="capsule" size="0.00135" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" fromto="0.1048 0.00792 0.00774 0.1048 0.00549 0.00477" />
+      <geom name="rod_foot0_1_1" type="capsule" size="0.00135" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" fromto="0.1692 0.00792 0.00774 0.1692 0.00549 0.00477" />
+      <geom name="rod0_1" type="cylinder" size="0.0013" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" fromto="0.1048 0.00792 0.00774 0.1692 0.00792 0.00774" />
+      <geom name="side_key0_1" type="ellipsoid" size="0.00648 0.00252 0.00414" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" pos="0.1285 0.011 0.002" />
+      <geom name="side_arm0_1" type="capsule" size="0.00135" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" fromto="0.1285 0.009 0.001 0.1285 0.00792 0.00774" />
+      <geom name="rod_foot1_0_0" type="capsule" size="0.00135" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" fromto="0.1788 -0.00792 0.00774 0.1788 -0.00549 0.00477" />
+      <geom name="rod_foot1_0_1" type="capsule" size="0.00135" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" fromto="0.2292 -0.00792 0.00774 0.2292 -0.00549 0.00477" />
+      <geom name="rod1_0" type="cylinder" size="0.0013" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" fromto="0.1788 -0.00792 0.00774 0.2292 -0.00792 0.00774" />
+      <geom name="side_key1_0" type="ellipsoid" size="0.00648 0.00252 0.00414" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" pos="0.2292 -0.011 0.002" />
+      <geom name="side_arm1_0" type="capsule" size="0.00135" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" fromto="0.2292 -0.009 0.001 0.2292 -0.00792 0.00774" />
+      <geom name="rod_foot1_1_0" type="capsule" size="0.00135" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" fromto="0.1788 0.00792 0.00774 0.1788 0.00549 0.00477" />
+      <geom name="rod_foot1_1_1" type="capsule" size="0.00135" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" fromto="0.2292 0.00792 0.00774 0.2292 0.00549 0.00477" />
+      <geom name="rod1_1" type="cylinder" size="0.0013" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" fromto="0.1788 0.00792 0.00774 0.2292 0.00792 0.00774" />
+      <geom name="side_key1_1" type="ellipsoid" size="0.00648 0.00252 0.00414" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" pos="0.19788 0.011 0.002" />
+      <geom name="side_arm1_1" type="capsule" size="0.00135" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" mass="0" rgba=".78 .81 .82 1" fromto="0.19788 0.009 0.001 0.19788 0.00792 0.00774" />
       <inertial pos="0.1145620942 0 0" mass="0.1586015522" fullinertia="7.915467416e-06 0.001174384259 0.001174384259 0 0 0" />
     </body>
   </worldbody>

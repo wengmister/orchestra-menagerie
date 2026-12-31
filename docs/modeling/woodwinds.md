@@ -5,6 +5,7 @@ Each instrument has six finger keys and a thumb key.
 The tables give contact locations, key travel and estimated forces. Several instruments
 share the action of a related size. These seven keys cover the
 [plain fingerings](../audio.md#woodwinds) and omit some chromatic fingerings.
+The [full-key variant](../full_keys.md) of five instruments adds the missing keys.
 
 ## Playing surfaces
 
@@ -29,7 +30,7 @@ XY plane, including the bocals of both bassoons.
 
 These are independent control surfaces. Six fingers plus a register switch
 cannot specify all chromatic, forked and alternate fingerings. Side levers,
-extra cups and bridges are fixed decoration. A solid touch with an inlay
+extra cups and bridges on the seven-key models are fixed. See the [contact guide](../contact.md) for solid hardware. A solid touch with an inlay
 stands in for a ring or uncovered hole. The physical aperture of a finger
 seal, paired pads, split G, low extensions, compound octave and whisper
 mechanisms, and elastic pad compression are omitted. The reed or lip plate

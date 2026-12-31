@@ -2,9 +2,9 @@
 enum { BOARD_STRIDE = 29*3 + 6*(2+4*28) };
 
 static inline int board_clear(const double *course, int j,
-                              double x0, double y0, double x1, double y1, int skip) {
+                              Vec left_node, Vec right_node, int skip) {
     const double *r=course+3*j;
-    Vec p={r[0]+x0,r[1]+y0,r[2]}, q={r[3]+x1,r[4]+y1,r[5]};
+    Vec p=add(vec(r),left_node), q=add(vec(r+3),right_node);
     const double *mesh=course+29*3;
     for (int g=0;g<6;g++,mesh+=2+4*28) {
         if (g==skip) continue;
@@ -60,10 +60,11 @@ static inline int vertex_clear(const double *planes, int index, const double *q,
     int k=index%27, start=index-k;
     const double *course=planes+BOARD_STRIDE*(index/27);
     for (int j=k;j<=k+1;j++) {
-        const double *x=q+7+2*(start+j);
+        const double *x=q+7+3*(start+j);
         int skip=(start+j==id || start+j==id+1) && id/27==index/27 ? geometry : -1;
-        if (!board_clear(course,j,j>0 ? x[-2] : 0.,j>0 ? x[-1] : 0.,
-                         j<27 ? x[0] : 0.,j<27 ? x[1] : 0.,skip)) return 0;
+        Vec left=j>0 ? vec(x-3) : (Vec){0};
+        Vec right=j<27 ? vec(x) : (Vec){0};
+        if (!board_clear(course,j,left,right,skip)) return 0;
     }
     return 1;
 }

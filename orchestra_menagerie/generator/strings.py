@@ -17,6 +17,7 @@ class Course:
     reference_tension: float
     young: float  # Pa
     core_fraction: float
+    rigidity: float    # N, axial stiffness times speaking length
 
     @property
     def hz(self):
@@ -65,11 +66,20 @@ class Course:
 
 def courses(name, profile):
     source = TABLE["instruments"][name]
-    strings = [Course(row["midi"], profile["scale_mm"]*.001,
-                      row["density_g_m"]*.001, row["radius_mm"]*.001,
-                      source["source_scale_mm"]*.001, row["source_tension_N"],
-                      row["young_GPa"]*1e9, row["core_fraction"])
-               for row in source["courses"]]
+    strings = []
+    for row in source["courses"]:
+        radius = row["radius_mm"]*.001
+        young = row["young_GPa"]*1e9
+        core = row["core_fraction"]
+        # Pickering, Table 1, uses a 328 mm violin test span. For other
+        # instruments estimate EA from the same core used for bending.
+        if "axial_N_m" in row:
+            rigidity = row["axial_N_m"] * .328
+        else:
+            rigidity = young * math.pi * (radius*core)**2
+        strings.append(Course(row["midi"], profile["scale_mm"]*.001,
+                              row["density_g_m"]*.001, radius, source["source_scale_mm"]*.001,
+                              row["source_tension_N"], young, core, rigidity))
     if [s.midi for s in strings] != profile["open_midi"]:
         raise ValueError(f"Unexpected tuning or course order for {name}")
     return strings

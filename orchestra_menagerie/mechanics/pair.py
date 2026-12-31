@@ -31,7 +31,7 @@ def local_pair(m, vertex, g, source):
     root.find("worldbody")[0] = body
     body[:] = [e for e in body if e.tag == "inertial" or e.get("name") in nodes+[board]]
     # End vertices are positioned explicitly from the parent state. Only
-    # the two central slides and the solver's cost coordinate are dynamic.
+    # the three central slides and the solver's cost coordinate are dynamic.
     for index, child in enumerate(body):
         if child.tag == "body":
             child = copy(child)
@@ -48,9 +48,11 @@ def local_pair(m, vertex, g, source):
     deform[0].set("body", " ".join(nodes))
     deform[0].set("element", "0 1 1 2")
     model = mj.MjModel.from_xml_string(ET.tostring(root, encoding="unicode"))
-    if (model.nv != 3 or model.nM != 6 or model.nbody != 5 or model.ngeom != 1
+    if (model.nv != 4 or model.nM != 10 or model.nbody != 5 or model.ngeom != 1
+            or not np.array_equal(model.M_rowadr, [0, 1, 3, 6])
+            or not np.array_equal(model.M_rownnz, [1, 2, 3, 4])
             or [model.body(b).name for b in range(2,5)] != nodes
-            or not np.array_equal(model.jnt_axis[:2], m.jnt_axis[1+2*vertex:3+2*vertex])):
+            or not np.array_equal(model.jnt_axis[:3], m.jnt_axis[1+3*vertex:4+3*vertex])):
         raise ValueError("Invalid local contact topology")
     # The local model has just two edges. Test them both directly.
     model.opt.disableflags |= mj.mjtDisableBit.mjDSBL_MIDPHASE

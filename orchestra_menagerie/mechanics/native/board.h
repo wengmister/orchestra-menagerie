@@ -31,7 +31,8 @@ static inline double dot6(const double *a, const double *b) {
  * equations directly. In slide space the normal row is n and the two
  * tangent rows have Gram matrix I - n n'. Solve for a + B v, then verify
  * both cones. Use MuJoCo's iterative solver for any other case. */
-static inline int stick(const mjModel *m, mjData *d, const double *v, const double *a) {
+static inline int stick(const mjModel *m, mjData *d, const double *v, const double *a,
+                        const double *mass) {
     const mjContact *c=d->contact;
     double t=c->solref[0], imp=c->solimp[0];
     if (m->opt.cone!=mjCONE_ELLIPTIC || c->dim!=3 || t<2.*m->opt.timestep ||
@@ -43,25 +44,29 @@ static inline int stick(const mjModel *m, mjData *d, const double *v, const doub
     double weight=m->body_invweight0[2]+m->body_invweight0[6];
     double D=imp/((1.-imp)*weight), T=m->opt.impratio*D;
     double B=2./(t*imp), K=1./(t*t*imp);
-    double x=a[0]+B*v[0], y=a[1]+B*v[1];
-    double xx=d->M[0]+2.*T, xy=d->M[1], yy=d->M[2]+2.*T;
-    double fx=d->M[0]*x+d->M[1]*y, fy=d->M[1]*x+d->M[2]*y;
-    double u[2], w[2];
-    for (int i=0;i<2;i++) {
-        u[i]=mju_dot3(c[i].frame,d->cdof+3);
-        w[i]=mju_dot3(c[i].frame,d->cdof+9);
-        xx+=(D-T)*u[i]*u[i]; xy+=(D-T)*u[i]*w[i]; yy+=(D-T)*w[i]*w[i];
-        fx-=D*K*c[i].dist*u[i]; fy-=D*K*c[i].dist*w[i];
+    double h[9], rhs[3], x[3], normal[2][3];
+    memcpy(h,mass,sizeof(h));
+    for (int j=0;j<3;j++) {
+        x[j]=a[j]+B*v[j];
+        h[4*j]+=2.*T;
     }
-    double inv=1./(xx*yy-xy*xy);
-    x=(yy*fx-xy*fy)*inv;
-    y=(xx*fy-xy*fx)*inv;
+    mju_mulMatVec3(rhs,mass,x);
     for (int i=0;i<2;i++) {
-        double n=u[i]*x+w[i]*y;
+        double *n=normal[i];
+        for (int j=0;j<3;j++) n[j]=mju_dot3(c[i].frame,d->cdof+6*j+3);
+        for (int j=0;j<3;j++) {
+            for (int l=0;l<3;l++) h[3*j+l]+=(D-T)*n[j]*n[l];
+            rhs[j]-=D*K*c[i].dist*n[j];
+        }
+    }
+    if (mju_cholFactor(h,3,mjMINVAL)!=3) return 0;
+    mju_cholSolve(x,h,rhs,3);
+    for (int i=0;i<2;i++) {
+        double n=mju_dot3(normal[i],x);
         double limit=-D*c[i].friction[0]*(n+K*c[i].dist);
-        if (!(limit>0. && T*T*(x*x+y*y-n*n)<limit*limit)) return 0;
+        if (!(limit>0. && T*T*(mju_dot3(x,x)-n*n)<limit*limit)) return 0;
     }
-    d->qacc[0]=x-B*v[0]; d->qacc[1]=y-B*v[1];
+    for (int j=0;j<3;j++) d->qacc[j]=x[j]-B*v[j];
     return 1;
 }
 
@@ -70,22 +75,33 @@ static inline int stick(const mjModel *m, mjData *d, const double *v, const doub
  * One cost coordinate, with a zero contact Jacobian, carries both the
  * omitted trace and the full warm-start quadratic energy. */
 static inline int solve_pair(const Root *r, const double *p, const double *q, const double *v,
-                          int id, const mjModel *m, mjData *d, const double *warm, double *a) {
-    int k=6+2*id;
+                             int id, const mjModel *m, mjData *d, const double *warm, double *a) {
+    int k=6+3*id;
     const double *frame=p+COURSES+(id/27)*STRIDE;
     const double *node=frame+9+6*(id%27);
-    Vec x=lift(frame,(Vec){node[0]+q[k+1],node[1]+q[k+2],node[2]});
-    double c[6], b[6], z[6], y[6];
-    root_axes(r,vec(frame),x,c,z);
-    root_axes(r,vec(frame+3),x,b,y);
-    double m00=node[4]+dot6(c,z), m11=node[4]+dot6(b,y), m01=dot6(c,y);
-    double inv=1./(m00*m11-m01*m01);
-    double h00=d->M[0]=m11*inv, h01=d->M[1]=-m01*inv, h11=d->M[2]=m00*inv;
-    double dx=warm[k]-a[k], dy=warm[k+1]-a[k+1];
+    Vec x=lift(frame,add(vec(node),vec(q+k+1)));
+    double c[3][6], z[3][6], inv[9], mass[9];
+    for (int j=0;j<3;j++) root_axes(r,vec(frame+3*j),x,c[j],z[j]);
+    for (int j=0;j<3;j++) {
+        for (int l=0;l<3;l++) inv[3*j+l]=dot6(c[j],z[l]);
+        inv[4*j]+=node[4];
+    }
+    if (mju_cholFactor(inv,3,mjMINVAL)!=3) return 0;
+    for (int j=0;j<3;j++) {
+        double unit[3]={0.};
+        unit[j]=1.;
+        mju_cholSolve(mass+3*j,inv,unit,3);
+    }
     double rem=0.;
-    if (!stick(m,d,v+k,a+k)) {
-        d->M[3]=d->M[4]=0.;
-        double trace=-(h00+h11), cost=-(dx*(dx*h00+dy*h01)+dy*(dx*h01+dy*h11));
+    if (!stick(m,d,v+k,a+k,mass)) {
+        // Lower triangle of the three slides plus a decoupled cost coordinate.
+        for (int j=0;j<3;j++)
+            for (int l=0;l<=j;l++) d->M[j*(j+1)/2+l]=mass[3*j+l];
+        d->M[6]=d->M[7]=d->M[8]=0.;
+        double trace=-(mass[0]+mass[4]+mass[8]);
+        double cost=0.;
+        for (int j=0;j<3;j++)
+            for (int l=0;l<3;l++) cost-=(warm[k+j]-a[k+j])*mass[3*j+l]*(warm[k+l]-a[k+l]);
         Vec tr=unrotate(q+3,sub(vec(warm),vec(a))), rot=sub(vec(warm+3),vec(a+3));
         double delta[6]={tr.x,tr.y,tr.z,rot.x,rot.y,rot.z};
         for (int i=0;i<6;i++) {
@@ -98,23 +114,22 @@ static inline int solve_pair(const Root *r, const double *p, const double *q, co
             const double *axes=p+COURSES+i*STRIDE;
             Vec u=project(axes,tr), w=project(axes,rot);
             const double *pt=axes+9;
-            for (int j=6+54*i;j<60+54*i;j+=2,pt+=6) {
-                double px=pt[0]+q[j+1], py=pt[1]+q[j+2], pz=pt[2];
-                double ax=warm[j]-a[j]+u.x+w.y*pz-w.z*py;
-                double ay=warm[j+1]-a[j+1]+u.y+w.z*px-w.x*pz;
-                trace+=pt[3]*(5.+2.*(px*px+py*py+pz*pz));
-                cost+=pt[3]*(ax*ax+ay*ay);
+            for (int j=6+81*i;j<87+81*i;j+=3,pt+=6) {
+                Vec pos=add(vec(pt),vec(q+j+1));
+                Vec drift=add(sub(vec(warm+j),vec(a+j)),add(u,cross(w,pos)));
+                // Three root translations, three free slides and root rotation.
+                trace+=pt[3]*(6.+2.*dot(pos,pos));
+                cost+=pt[3]*dot(drift,drift);
             }
         }
-        d->M[5]=trace;
-        mju_zero(d->cdof+12,6);
-        d->qvel[0]=v[k]; d->qvel[1]=v[k+1]; d->qvel[2]=0.;
-        d->qacc_warmstart[0]=warm[k]; d->qacc_warmstart[1]=warm[k+1];
-        double aux=d->qacc_warmstart[2]=cost>0. ? sqrt(cost/trace) : 0.;
-        d->qacc_smooth[0]=a[k]; d->qacc_smooth[1]=a[k+1]; d->qacc_smooth[2]=0.;
-        d->qfrc_smooth[0]=h00*a[k]+h01*a[k+1];
-        d->qfrc_smooth[1]=h01*a[k]+h11*a[k+1];
-        d->qfrc_smooth[2]=0.;
+        d->M[9]=trace;
+        mju_zero(d->cdof+18,6);
+        mju_copy3(d->qvel,v+k);
+        mju_copy3(d->qacc_warmstart,warm+k);
+        mju_copy3(d->qacc_smooth,a+k);
+        mju_mulMatVec3(d->qfrc_smooth,mass,a+k);
+        d->qvel[3]=d->qacc_smooth[3]=d->qfrc_smooth[3]=0.;
+        double aux=d->qacc_warmstart[3]=cost>0. ? sqrt(cost/trace) : 0.;
         mj_factorM(m,d);
         mj_makeConstraint(m,d);
         if (d->nefc!=6) return 0;
@@ -122,28 +137,34 @@ static inline int solve_pair(const Root *r, const double *p, const double *q, co
         mj_projectConstraint(m,d);
         mj_referenceConstraint(m,d);
         mj_fwdConstraint(m,d);
-        rem=aux>0. ? d->qacc[2]/aux : 0.;
+        rem=aux>0. ? d->qacc[3]/aux : 0.;
     }
 
     /* A finite line search can leave a fraction of the warm-start
      * residual in eliminated directions. Restore it before the update. */
-    double ux=d->qacc[0]-a[k]-rem*dx, uy=d->qacc[1]-a[k+1]-rem*dy;
-    double fx=h00*ux+h01*uy, fy=h01*ux+h11*uy;
-    Vec t=add(scale(vec(z),fx),scale(vec(y),fy));
-    Vec spin=add(scale(vec(z+3),fx),scale(vec(y+3),fy));
+    if (rem!=0.) for (int j=0;j<330;j++) a[j]+=rem*(warm[j]-a[j]);
+    double du[3], force[3];
+    mju_sub3(du,d->qacc,a+k);
+    mju_mulMatVec3(force,mass,du);
+    Vec t={0}, spin={0};
+    for (int j=0;j<3;j++) {
+        t=add(t,scale(vec(z[j]),force[j]));
+        spin=add(spin,scale(vec(z[j]+3),force[j]));
+    }
     Vec world=rotate(q+3,t);
-    if (rem!=0.) for (int j=0;j<222;j++) a[j]+=rem*(warm[j]-a[j]);
     a[0]-=world.x; a[1]-=world.y; a[2]-=world.z;
     a[3]-=spin.x; a[4]-=spin.y; a[5]-=spin.z;
     for (int i=0;i<4;i++) {
         const double *axes=p+COURSES+i*STRIDE;
         Vec u=project(axes,t), w=project(axes,spin);
         const double *pt=axes+9;
-        for (int j=6+54*i;j<60+54*i;j+=2,pt+=6) {
-            a[j]+=u.x+w.y*pt[2]-w.z*(pt[1]+q[j+2]);
-            a[j+1]+=u.y+w.z*(pt[0]+q[j+1])-w.x*pt[2];
+        for (int j=6+81*i;j<87+81*i;j+=3,pt+=6) {
+            Vec drift=add(u,cross(w,add(vec(pt),vec(q+j+1))));
+            a[j]+=drift.x;
+            a[j+1]+=drift.y;
+            a[j+2]+=drift.z;
         }
     }
-    a[k]=d->qacc[0]; a[k+1]=d->qacc[1];
+    mju_copy3(a+k,d->qacc);
     return 1;
 }

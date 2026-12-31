@@ -9,17 +9,17 @@
       <geom name="lining" type="box" size="0.389 0.234 0.004" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0 -0.02" rgba=".26 .10 .09 1" />
       <geom name="rail0" type="box" size="0.395 0.0015 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 -0.2385 -0.012" rgba=".135 .15 .17 1" />
       <geom name="end0" type="box" size="0.003 0.24 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="-0.392 0 -0.012" rgba=".135 .15 .17 1" />
-      <geom type="box" size="0.026 0.002 0.018" group="2" mass="0" contype="0" conaffinity="0" rgba=".68 .72 .75 1" pos="-0.231 -0.24 -0.044" />
+      <geom name="latch0" type="box" size="0.026 0.002 0.018" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" rgba=".68 .72 .75 1" mass="0" pos="-0.231 -0.24 -0.044" />
+      <geom name="handle_mount0" type="capsule" size="0.006" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" rgba=".68 .72 .75 1" mass="0" fromto="-0.072 -0.24 -0.056 -0.072 -0.268 -0.056" />
       <geom type="box" size="0.015 0.015 0.012" group="2" mass="0" contype="0" conaffinity="0" rgba=".68 .72 .75 1" pos="-0.381 -0.226 -0.097" />
       <geom type="box" size="0.015 0.015 0.012" group="2" mass="0" contype="0" conaffinity="0" rgba=".68 .72 .75 1" pos="-0.381 0.226 -0.097" />
       <geom name="rail1" type="box" size="0.395 0.0015 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0 0.2385 -0.012" rgba=".135 .15 .17 1" />
       <geom name="end1" type="box" size="0.003 0.24 0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" pos="0.392 0 -0.012" rgba=".135 .15 .17 1" />
-      <geom type="box" size="0.026 0.002 0.018" group="2" mass="0" contype="0" conaffinity="0" rgba=".68 .72 .75 1" pos="0.231 -0.24 -0.044" />
+      <geom name="latch1" type="box" size="0.026 0.002 0.018" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" rgba=".68 .72 .75 1" mass="0" pos="0.231 -0.24 -0.044" />
+      <geom name="handle_mount1" type="capsule" size="0.006" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" rgba=".68 .72 .75 1" mass="0" fromto="0.072 -0.24 -0.056 0.072 -0.268 -0.056" />
       <geom type="box" size="0.015 0.015 0.012" group="2" mass="0" contype="0" conaffinity="0" rgba=".68 .72 .75 1" pos="0.381 -0.226 -0.097" />
       <geom type="box" size="0.015 0.015 0.012" group="2" mass="0" contype="0" conaffinity="0" rgba=".68 .72 .75 1" pos="0.381 0.226 -0.097" />
-      <geom type="capsule" size="0.006" group="2" mass="0" contype="0" conaffinity="0" rgba=".68 .72 .75 1" fromto="-0.072 -0.24 -0.056 -0.072 -0.268 -0.056" />
-      <geom type="capsule" size="0.006" group="2" mass="0" contype="0" conaffinity="0" rgba=".68 .72 .75 1" fromto="0.072 -0.24 -0.056 0.072 -0.268 -0.056" />
-      <geom type="capsule" size="0.012" group="2" mass="0" contype="0" conaffinity="0" rgba=".135 .15 .17 1" fromto="-0.072 -0.268 -0.056 0.072 -0.268 -0.056" />
+      <geom name="handle" type="capsule" size="0.012" contype="2" conaffinity="1" solref=".005 1" solimp=".95 .99 .001" rgba=".135 .15 .17 1" mass="0" fromto="-0.072 -0.268 -0.056 0.072 -0.268 -0.056" />
       <body name="bar0" pos="-0.3552631579 -0.1170782683 0">
         <inertial pos="0 0 0" mass="0.3045483568" diaginertia="0.001428340209 2.593330775e-05 0.001451185397" />
         <joint type="slide" name="bar0" axis="0 0 -1" stiffness="5918802.705" damping="1.974404578" />

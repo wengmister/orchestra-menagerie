@@ -43,6 +43,11 @@ class WindStream(FrameStream):
     tube length (m), last_pressure the normalized pressure in the resonator.
     """
 
+    def __init__(self, name, *args, full_keys=False, **kwargs):
+        if full_keys:
+            raise ValueError("Use AcousticInstrument for the full-key variant")
+        super().__init__(name, *args, **kwargs)
+
     def _reset(self):
         self._kind, self._cutoff, self._gain, self._scale, self._offset = WIND[self.name]
         self._state = create_string_buffer(solver().wind_bytes())

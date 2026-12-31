@@ -92,6 +92,65 @@ by analogy for all four valves. Assume a top spring on the trumpet. No
 individual pads, ports or spring solids are simulated. Each piston has
 one slide coordinate. Ideal lateral guidance prevents binding.
 
+## Direction of the tuba mouthpiece
+
+The mouthpiece opens toward +Y, so the player sits on the +Y side and looks along −Y. The bell and all valves are then on the player's
+right, about 0.37 m from the right shoulder, with the first valve under the index finger. This is how
+[Yamaha's guide](https://www.yamaha.com/en/musical_instrument_guide/tuba/mechanism/) describes top-action tubas. It shows a player
+whose right arm reaches the valves from behind the bell.
+
+Up to version 0.1.0 the mouthpiece opened toward −Y. The model had taken the
+[Yamaha image](https://usa.yamaha.com/files/9EF61E8B83ED4F3C9B494120BB1A7AA0_12073_tcm152-1738693.jpg) for the player's view, but it shows
+the side of the audience: the leadpipe crosses in front of the bell and the back of the cup faces the camera. The player had the bell
+and valves on the left, 0.67 m from the right shoulder.
+
+The cup now sits at (355, −35, −105) mm instead of (355, −110, −90) mm. This keeps the leadpipe clear of the bell and lands 3 pixels from the image.
+The `mouthpiece` site, the rim, the cup and the leadpipe have moved, so change scenes that hold the tuba at the player's mouth.
+Buttons, travel, forces and sound are the same.
+
+## Third valve slide
+
+Written D4 and C♯4 use valves 1 and 3 or all three. Their tubes are tuned one by one, so together they are too
+short. In this model the two notes are 30 and 54 cents sharp by tube length. Players push the third slide out with a finger in its ring.
+
+The joint `slide` moves the outer part of the third valve's loop toward the bell, from 0 to 35 mm. It stays where it is left.
+
+| Written note | Valves | Slide in | In tune at |
+| --- | --- | ---: | ---: |
+| D4 | 1, 3 | 30 cents sharp | 17 mm |
+| C♯4 | 1, 2, 3 | 54 cents sharp | 32 mm |
+
+- **Travel.** [A brass teaching text](https://pressbooks.palni.org/brasstechniquesandpedagogy/?p=218) gives roughly 1/3 inch for D4
+  and 1/2 inch for C♯4, 8 and 13 mm, and says that the distance varies. The model needs more than twice as much. One reason is that each
+  valve here adds exactly its own semitones, while [makers cut the tubes of the first two a little long](https://acousticstoday.org/issues/2016AT/2016Winter/files/basic-html/page38.html).
+  The limit of 35 mm is an assumption that lets both notes come into tune.
+- **Ring.** In [Yamaha's picture](https://www.yamaha.com/en/musical_instrument_guide/trumpet/mechanism/) it stands on the upper tube.
+  Measured against the 24 mm between the valves, its middle is 44 mm in front of the third valve. The inner width of 21 mm lies in the 20 to 22 mm that
+  [US10535327B2](https://patents.google.com/patent/US10535327) names for one common size, next to 24 to 25 mm for another. The wire is 3 mm thick,
+  within the 1 to 5 mm of the patent.
+- **Saddle.** The same picture shows an open hook on the first valve's slide, 25 mm behind the first valve, for the left thumb. It is fixed here, as is the first slide.
+- **Mass.** Two tubes of 122 mm and the crook, 13 mm wide with a wall of 0.45 mm, weigh 42 g in brass. Ring and stem add 13 g. The 55 g are part of
+  the 946 g of the fixed parts. With the slide in, mass, balance and inertia of the trumpet are the same as without it.
+- **Friction.** We found no measurement. [Yamaha](https://www.yamaha.com/en/musical_instrument_guide/trumpet/maintenance/maintenance002.html) asks for oil on the first and third slides so that they move while playing.
+  We assume 1 N of dry friction, about twice the weight of the slide, and 2 N·s/m from the oil. The slide holds with the bell straight up or down and through a trill. MuJoCo
+  lets it creep by 25 µm per second when it hangs.
+
+The slide is part of the default model. Pushed in it changes neither forces nor pitch, so we added no switch. It adds one joint after the valves. States recorded with an older trumpet do not fit.
+
+### Another place for the ring
+
+[Many real rings can be adjusted](https://pressbooks.palni.org/brasstechniquesandpedagogy/?p=218). Give the middle of the ring along x and z and its inner width in mm.
+
+```sh
+python -m orchestra_menagerie.generator --model trumpet --ring -68 -53 21 --out variants     # the default
+python -m orchestra_menagerie.generator --model trumpet --ring -70 -113 23 --out variants    # for a robot
+```
+
+The second configuration places the ring below the slide to accommodate thicker fingers.
+Treat this as a custom geometry. We found no documented production trumpet with this placement.
+
+[The tests](../../tests/test_third_slide.py) check that the slide holds, that a 15 mm finger enters either ring and moves the slide over its whole travel, and the tuning.
+
 ## Mass budget
 
 - Ishibashi lists YTR-1335 tube weights of [1070 g](https://reverb.com/en-br/item/84590077-yamaha-ytr-1335-225-sn-c37225-09-11),

@@ -4,8 +4,8 @@
 #include <math.h>
 
 static inline int pair_hits(const mjModel *m, mjData *d, const double *q, int id) {
-    if (id<0 || id>=108 || m->nv!=3 || m->nM!=6 || m->nbody!=5 ||
-        m->body_jntadr[3]!=0 || m->body_jntnum[3]!=3 || m->ngeom!=1 || m->nflex!=1 ||
+    if (id<0 || id>=108 || m->nv!=4 || m->nM!=10 || m->nbody!=5 ||
+        m->body_jntadr[3]!=0 || m->body_jntnum[3]!=4 || m->ngeom!=1 || m->nflex!=1 ||
         m->nflexvert!=3 || m->nflexelem!=2 || m->nbvhdynamic!=3) return -1;
     double mat[9], quat[4]={q[3],q[4],q[5],q[6]};
     mju_normalize4(quat);
@@ -19,16 +19,16 @@ static inline int pair_hits(const mjModel *m, mjData *d, const double *q, int id
     mju_mulQuat(d->geom_xquat,quat,m->geom_quat);
     mju_quat2Mat(d->geom_xmat,d->geom_xquat);
     // Endpoint bodies at the nut or bridge have no sliding coordinates.
-    double *x=d->flexvert_xpos, dir[2][3];
-    for (int j=0;j<2;j++) mju_rotVecQuat(dir[j],m->jnt_axis+3*(m->body_jntadr[3]+j),quat);
+    double *x=d->flexvert_xpos, dir[3][3];
+    for (int j=0;j<3;j++) mju_rotVecQuat(dir[j],m->jnt_axis+3*(m->body_jntadr[3]+j),quat);
     for (int i=0;i<3;i++) {
         int b=i+2;
         double *pos=x+3*i;
         mju_mulMatVec3(pos,mat,m->body_pos+3*b);
         mju_addTo3(pos,q);
         if ((id%27+i)==0 || (id%27+i)==28) continue;
-        for (int j=0;j<2;j++) {
-            mju_addToScl3(pos,dir[j],q[7+2*(id+i-1)+j]);
+        for (int j=0;j<3;j++) {
+            mju_addToScl3(pos,dir[j],q[7+3*(id+i-1)+j]);
         }
     }
     // The two edge boxes are the leaves of a single three-box tree.
@@ -49,6 +49,7 @@ static inline int pair_hits(const mjModel *m, mjData *d, const double *q, int id
     }
     mju_copy3(d->cdof+3,dir[0]);
     mju_copy3(d->cdof+9,dir[1]);
+    mju_copy3(d->cdof+15,dir[2]);
     mj_collision(m,d);
     if (!d->ncon) return 0;
     if (d->ncon!=2) return -1;

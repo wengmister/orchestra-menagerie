@@ -44,11 +44,12 @@ class Models(unittest.TestCase):
                 else:
                     mass = p["body_kg"] + sum(s.mass for s in courses(name,p))
                     self.assertEqual(m.nflex, 4)
-                    self.assertEqual(m.ntendon, 8*(2*SEGMENTS-1))
+                    self.assertEqual(m.ntendon, 4*(5*SEGMENTS-2))
                 self.assertAlmostEqual(m.body_mass.sum(), mass)
                 d = mj.MjData(m)
                 advance(m,d,.1)
-                self.assertEqual(d.ncon, 0)
+                # The strainer presses the snare wires against the lower head.
+                self.assertEqual(d.ncon, int(name == "snare_drum"))
                 self.assertAlmostEqual(d.qpos[2], -.5*9.81*.1*(.1+m.opt.timestep), delta=2e-6)
                 assert_stable(d)
 
@@ -72,13 +73,14 @@ class Models(unittest.TestCase):
                         expected = np.zeros(MODELS[name]["valves"])
                         expected[i] = (mass+v.mass)*9.81/v.rate - v.preload
                         self.assertTrue(0 < expected[i] < v.stroke)
-                        np.testing.assert_allclose(d.qpos[:-1], expected, atol=.00001)
+                        valves = [m.joint(f"valve{j}").qposadr[0] for j in range(len(expected))]
+                        np.testing.assert_allclose(d.qpos[valves], expected, atol=.00001)
                         np.testing.assert_allclose(d.qvel, 0, atol=.0001)
                         np.testing.assert_allclose(m.joint(f"valve{i}").range, (0,v.stroke))
                         assert_stable(d)
                         withdraw(m, d)
                         self.assertEqual(d.ncon, 0)
-                        np.testing.assert_allclose(d.qpos[:-1], 0, atol=.00001)
+                        np.testing.assert_allclose(d.qpos[:-1], 0, atol=.00001)  # and the slide
                         assert_stable(d)
 
     def test_valve_stops(self):

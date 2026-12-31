@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0",
+  "version": "0.2.0",
   "models": {
     "violin": {
       "family": "bowed", "scale_mm": 325, "body_mm": 356, "tailpiece_mm": 114,
@@ -92,7 +92,9 @@
       "mouth_x_mm": 241, "mouth_y_mm": 22, "mouth_z_mm": -31, "mouth_radius_mm": 12, "mouth_inner_mm": 16.46,
       "piston_g": 43, "preload_mm": 12, "damping_Ns_m": 0.8,
       "spring_free_mm": 40, "coil_outer_mm": 15.75, "wire_mm": 0.65,
-      "turns": 10.25, "active_turns": 6.25, "shear_GPa": 68.5
+      "turns": 10.25, "active_turns": 6.25, "shear_GPa": 68.5,
+      "slide_mm": 35, "slide_g": 55, "slide_N": 1.0, "slide_Ns_m": 2.0,
+      "ring_x_mm": -68, "ring_z_mm": -53, "ring_inner_mm": 21
     },
     "tuba": {
       "family": "piston", "key": "BBb", "valves": 4, "body_kg": 9.56,
@@ -100,7 +102,7 @@
       "case_diameter_mm": 32, "case_length_mm": 175, "stem_mm": 33,
       "fourth_x_mm": -59, "fourth_y_mm": -28,
       "bell_x_mm": 205, "bottom_mm": 700, "bow_radius_mm": 50,
-      "mouth_x_mm": 355, "mouth_y_mm": -110, "mouth_z_mm": -90, "mouth_radius_mm": 22, "mouth_inner_mm": 32.06,
+      "mouth_x_mm": 355, "mouth_y_mm": -35, "mouth_z_mm": -105, "mouth_radius_mm": 22, "mouth_inner_mm": 32.06,
       "piston_g": 110, "preload_mm": 15, "damping_Ns_m": 2.0,
       "spring_free_mm": 56, "coil_outer_mm": 16.7, "wire_mm": 0.8,
       "turns": 10, "active_turns": 8, "shear_GPa": 68.5
@@ -132,7 +134,8 @@
       "q": 48,
       "wire_g": 4,
       "wire_hz": 290,
-      "wire_gap_mm": 0.1,
+      "wire_load_N": 0.5,
+      "wire_gap_mm": 10,
       "contact_ms": 0.25
     },
     "bass_drum": {

@@ -9,6 +9,11 @@ Press a piano key or adjust the cello’s bow pressure as the quartet plays. [Co
 
 [Models](#models) · [Simulation](docs/mechanics.md) · [Sound](docs/audio.md) · [Performance](docs/performance.md) · [Validation](docs/validation.md) · [Contributing](CONTRIBUTING.md)
 
+**Upgrading from 0.1.0?** Rebuild the native solvers and recreate saved states for
+[bowed strings](docs/mechanics.md#upgrading-bowed-strings) and the
+[trumpet](docs/modeling/piston_valves.md#third-valve-slide).
+Check [new contact surfaces and renamed parts](docs/contact.md#names-that-changed) before reusing a grip.
+
 ## Get started
 
 Each [model folder](models) works on its own. To try the trumpet, open its preview in MuJoCo.
@@ -33,6 +38,9 @@ spec = om.get("trumpet").spec()    # Editable instrument for your scene
 ```
 
 - **Add a hand or bow.** [Compose a scene](docs/mechanics.md#compose-a-scene) and check the time step and contact settings.
+- **Choose a string model.** Compare [full, intermediate and training strings](docs/mechanics.md#choosing-bowed-strings) for violin, viola, cello and double bass.
+- **Explore woodwind keywork.** Generate the [full-key variant](docs/full_keys.md) for five instruments.
+- **Study violin shear and vibrato.** [Replay the same gesture](docs/violin_transfer.md) on full, intermediate and training strings.
 - **Generate sound.** [Try the trumpet example](docs/audio.md) or stream contacts from your simulation.
 - **Measure touch.** [Press a valve](docs/validation.md#touch-and-sound) and compare force, travel and sound.
 
@@ -91,7 +99,7 @@ Cite the version you used and report your MuJoCo version. See [CITATION.cff](CIT
 @software{weng_orchestra_menagerie,
   author  = {Weng, Zhengyang Kris},
   title   = {{Orchestra Menagerie: Physically Playable Musical Instruments for Robotic Manipulation in MuJoCo}},
-  version = {0.1.0},
+  version = {0.2.0},
   url     = {https://github.com/wengmister/orchestra-menagerie}
 }
 ```

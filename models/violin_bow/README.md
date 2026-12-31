@@ -11,7 +11,7 @@ one real bow.
 
 | Mass | Moving coordinates | Time step |
 | --- | --- | --- |
-| 60 g | 0 plus a free root | 6.25 µs |
+| 60 g | 0 plus a free root | 1 µs |
 
 ## Use
 

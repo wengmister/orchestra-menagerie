@@ -78,7 +78,10 @@ def handles(name):
     if family == "bowed":
         return (f"Strings 0 to 3 run from low to high over a {p['scale_mm']} mm scale. Sites "
                 "`string0_nut` and `string0_bridge`, and their counterparts on the other strings, "
-                "mark the ends. Each string is a flex, so read `contact.flex` rather than "
+                "mark the ends. Each string bends and stretches under contact. Read "
+                "`string0_14_along` for midpoint motion toward the bridge and "
+                "`string0_span_27` for the last span's length. Each string is a flex, so read "
+                "`contact.flex` rather than "
                 "`contact.geom` on its side of a contact.")
     if family == "bow":
         return (f"Hold it at the `grip` site. `hair_start` and `hair_end` mark the {p['hair_mm']} mm "
@@ -86,8 +89,12 @@ def handles(name):
                 "The stick points along Y and the hair faces −Z.")
     if family == "piston":
         n = p["valves"]-1
-        return (f"Press the sites `button0` to `button{n}`. Joints `valve0` to `valve{n}` report the "
+        text = (f"Press the sites `button0` to `button{n}`. Joints `valve0` to `valve{n}` report the "
                 f"travel, from 0 to {p['travel_mm']*.001:g} m. Springs return the pistons.")
+        if "slide_mm" in p:
+            text += (f" Joint `slide` moves the third valve slide out by up to {p['slide_mm']*.001:g} m. Put a finger "
+                     "through the `ring` site. `saddle` supports the thumb.")
+        return text
     if family in ("rotary", "slide"):
         count = len(p["rotors_mm"])
         rotors = "`rotor0`" if count == 1 else f"`rotor0` to `rotor{count-1}`"
@@ -111,7 +118,8 @@ def handles(name):
         return ("Pull a string sideways along Y and let go. Joints are named by MIDI note, from `pluck24` "
                 "in the bass. Seven pedals, `pedal_D` to `pedal_A`, move freely but do not retune the strings.")
     site = "the sites `strike0` to `strike31`, one per bar" if name == "glockenspiel" else "the `strike` site"
-    wires = " Joint `wires` reports the motion of the snare wires." if name == "snare_drum" else ""
+    wires = (" The snare wires rest on the lower head and joint `wires` reports their motion."
+             if name == "snare_drum" else "")
     return f"Strike {site}.{wires} The model has no mallet or stick."
 
 

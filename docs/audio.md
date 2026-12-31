@@ -58,7 +58,8 @@ been released.
 
 `ribbon_width` spreads the bow over up to 20 mm of string, and `dispersive=True` adds bending
 stiffness to violin strings. `orchestra_menagerie.audio.gestures.voice(name)` returns the settings used
-in the examples.
+in the examples. See [how the width was chosen](#width-of-the-bow-contact) and
+[which bow speeds and forces sound clean](#clean-range-of-the-violin-bow).
 
 ### Brass
 
@@ -67,9 +68,14 @@ harmonic. Valves and slide keep their last position when left out.
 
 | Instrument | Position inputs |
 | --- | --- |
-| Trumpet, tuba | `pistons`, one travel in m per valve |
+| Trumpet | `pistons`, one travel in m per valve, and `slide` of the third valve in m |
+| Tuba | `pistons`, one travel in m per valve |
 | French horn | `rotors`, four angles in rad. The fourth changes sides. |
 | Trombone, bass trombone | `slide` in m, and `rotors` with one or two angles in rad |
+
+The trumpet's `slide` lengthens the tube only while the third valve is down. Read it from the joint `slide`
+of the model. By tube length [written D4 is in tune at 17 mm and C♯4 at 32 mm](modeling/piston_valves.md#third-valve-slide).
+The lips also pull on the pitch, so set `lip_hz` together with the slide.
 
 ### Woodwinds
 
@@ -81,6 +87,8 @@ The tone holes are tuned for plain fingerings. Close zero to six front keys from
 top and hold the thumb key on flutes. They cannot sit under the pads of the mechanical model,
 because the linkages of a real instrument move the pads far from the fingers. Leaking pads and forked
 fingerings follow from the air column and are not tuned. Seven keys cannot play every chromatic note.
+Use `full_keys=True` in both the generator and `AcousticInstrument` for the
+[full-key variant](full_keys.md). Supply one angle per entry of `voice.key_names`.
 
 ### Harp, piano and celesta
 
@@ -98,6 +106,24 @@ the damper. On the piano, `sustain` is the angle of `pedal_sustain` in rad. Keys
 with a time offset into the interval. `surface` is the bar of the glockenspiel, from 0 to 31.
 `damper_contacts=[DamperContact(force, surface)]` mutes. The snare drum also takes `wire_velocity`,
 the speed of its `wires` joint.
+
+**The level of the snare wires depends on how you pass the blow.** The table gives the share of the power above 1 kHz in
+the first quarter second, with the listening response. The strokes had 0.015 to 0.08 N s and touched the head for 6 to
+8 ms. The wires moved as in the [model](modeling/percussion.md#snare-strainer).
+
+| | Share above 1 kHz |
+| --- | ---: |
+| 67 recorded hits, medians for each instrument and dynamic | −12 to −3 dB |
+| Whole momentum in one `ImpactContact` | −14 to −8 dB |
+| The same with three times the `wire_velocity` | −6 to −2 dB |
+| Force pulse passed in every physics step | −1.0 to −0.2 dB |
+
+A single impulse excites the head more than the same momentum spread over 8 ms, so it covers the wires.
+Passed step by step the head is softer and the wires already dominate. No single gain fits both, so we left it as it was.
+If you pass each blow once and miss the rattle, multiply the speed of the wires by 2 to 3. The recordings are
+[VSCO 2 CE](https://github.com/sgossner/VSCO-2-CE), [Philharmonia](https://philharmonia.co.uk/resources/sound-samples/) and the
+[Dynamic Percussion Dataset](https://zenodo.org/records/3773752) by Elias Nieminen, CC BY 4.0, as measured
+earlier on the research branch. How hard those drums were struck is unknown.
 
 ## Several players
 
@@ -131,9 +157,86 @@ the ensemble and the audio device. See [performance](performance.md).
 
 See [sound validation](validation.md#sound) for the limits of the pitch and tone checks.
 
+## Width of the bow contact
+
+The recommended violin sound uses 2 mm. This is a workaround, not the width of a real bow.
+A violin bow carries about 10 mm of hair. Players often tilt it, so that a few millimetres take most of
+the load, and lay it flatter to play loudly.
+
+A wide contact lets some hairs slip while others stick, which adds noise between the harmonics.
+In this model the hairs are rigid and share the force evenly. Real hairs give a little, so a wide contact
+probably sounds noisier here than on a violin. The narrow contact makes up for that.
+
+- The width is fixed when you create the instrument. Tilting or flattening a simulated bow does not
+  change the sound.
+- The [clean range of speed and force](#clean-range-of-the-violin-bow) belongs to this width. It has not
+  been compared with measurements of players.
+- Repeat the same stroke at 1, 3 and 4 mm to measure sensitivity to the contact width.
+
+Springy hairs with the tilt of the bow as an input would replace it. The `violin_bow` model for MuJoCo
+keeps its full 10 mm of hair.
+
+We compared even simulated strokes with 63 recorded notes from four violin collections at the same
+pitch, string and dynamic. The table shows how far the harmonics above 3 kHz stand out from the noise,
+relative to the recordings. Zero is a match and negative values are noisier. Each cell is a median
+over the notes, with two noise seeds.
+
+| Width | VSCO 2 CE, 8 notes | TinySOL, 12 | Iowa, 10 | TU-Note, 33 |
+| --- | ---: | ---: | ---: | ---: |
+| 1 mm | -4.3 dB | -2.7 dB | -4.4 dB | -0.2 dB |
+| 2 mm | -4.3 dB | -1.7 dB | -4.6 dB | +0.8 dB |
+| 3 mm | -3.5 dB | -2.4 dB | -5.8 dB | -1.0 dB |
+| 4 mm | -6.4 dB | -6.5 dB | -8.7 dB | -1.3 dB |
+| 7 mm | -7.3 dB | -8.6 dB | -11.4 dB | -1.7 dB |
+| 10 mm | -9.0 dB | -10.1 dB | -11.7 dB | -1.2 dB |
+
+Widths of 1 to 3 mm fit about equally well. At 2 mm the model was closer than at 7 mm on 27 of the 30
+notes in the first three collections. The TU-Note strokes are soft, and there the width hardly matters.
+Turning off the separate bow noise did not bring 7 mm level with the recordings. The force, speed and
+bow position of the players are unknown, so this supports a narrow contact without measuring one.
+
+The viola keeps 8 mm, the cello 3 mm and the double bass 7 mm. These were chosen for a steady grip on
+earlier simulated strokes. In 16 viola notes by one player, 2 mm was closer between 1 and 3 kHz on 12.
+In 16 double bass notes there was no clear preference. The cello was not measured.
+
+`python benchmarks/bow_tone.py width viola` prints the noise of simulated viola strokes for each width.
+
+## Clean range of the violin bow
+
+How hard should a player press? This table counts clean notes among eight, the four open strings and
+the notes five semitones above them. The bow is 30 mm from the bridge and holds its speed and force.
+A clean note slips once per period, stays within 25 cents and keeps its harmonics 18 dB above the noise.
+
+| Force | 0.05 m/s | 0.07 | 0.10 | 0.14 | 0.20 | 0.28 | 0.40 | 0.55 | 0.70 |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1.70 N | 0 | 0 | 0 | 0 | 0 | 1 | 4 | 6 | 6 |
+| 1.20 N | 0 | 0 | 0 | 0 | 3 | 4 | 6 | 6 | 6 |
+| 0.85 N | 0 | 0 | 0 | 2 | 4 | 6 | 7 | 4 | 5 |
+| 0.60 N | 0 | 0 | 3 | 4 | 7 | 7 | 4 | 4 | 2 |
+| 0.42 N | 0 | 3 | 3 | 7 | 7 | 5 | 4 | 1 | 1 |
+| 0.30 N | 1 | 4 | 7 | 8 | 4 | 4 | 2 | 0 | 1 |
+| 0.20 N | 3 | 7 | 7 | 6 | 2 | 2 | 0 | 1 | 0 |
+| 0.15 N | 6 | 8 | 8 | 3 | 2 | 1 | 0 | 0 | 2 |
+| 0.10 N | 6 | 8 | 5 | 2 | 1 | 0 | 0 | 1 | 2 |
+
+Force has to rise with speed. About 2 to 3 N per m/s works on every string, for example 0.4 to 0.6 N
+at 0.2 m/s. Lower strings take more force and higher strings less.
+
+| String | 0.7 to 1 N per m/s | 1 to 1.4 | 1.4 to 2 | 2 to 2.8 | 2.8 to 4 | 4 to 5.6 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| G | 0% | 7% | 38% | 61% | 100% | 86% |
+| D | 0% | 14% | 50% | 100% | 81% | 50% |
+| A | 42% | 79% | 94% | 94% | 94% | 50% |
+| E | 50% | 93% | 100% | 89% | 50% | 0% |
+
+The limits shift with the distance from the bridge. The first 0.6 s of each note are left out, so the
+table says nothing about attacks. Run `python benchmarks/bow_tone.py sweep` to repeat it.
+
 ## Recordings behind the listening response
 
 Playback uses no recorded samples. The response curves use measurements from these collections.
+The violin is the exception. Its response was designed by ear, and recordings only informed the
+[width of the bow contact](#width-of-the-bow-contact).
 
 - [TinySOL 4.0](https://zenodo.org/records/3659365) by Carmine-Emanuele Cella, Daniele Ghisi, Vincent
   Lostanlen, Fabien Lévy, Joshua Fineberg and Yan Maresz,
@@ -143,3 +246,6 @@ Playback uses no recorded samples. The response curves use measurements from the
 - [University of Iowa Musical Instrument Samples](https://theremin.music.uiowa.edu/MIS.html)
 - [Philharmonia sound samples](https://philharmonia.co.uk/resources/sound-samples/) and
   [Sonatina Symphonic Orchestra](https://github.com/peastman/sso), measurements only
+- [TU-Note Violin Sample Library](https://doi.org/10.14279/depositonce-6747) by Henrik von Coler, Jonas
+  Margraf and Paul Schuladen, [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/), used only to
+  check the violin's bow noise

@@ -11,14 +11,20 @@ class Orchestra:
 
     Set each instrument's data.qfrc_applied before step. Only one caller may
     operate the group at a time. Never split interacting bodies across worlds.
+    With intermediate_strings=True every bowed instrument uses the 200 µs grid.
+    Other players keep their catalog models and clocks.
     """
 
-    def __init__(self, players=None, *, dt=.01, workers=8, preview=False):
+    def __init__(self, players=None, *, dt=.01, workers=8, preview=False, intermediate_strings=False):
         if players is None:
             players = {n:n for n in names() if get(n).family != "bow"}
         if not players or not isfinite(dt) or dt <= 0:
             raise ValueError("Expected players and a positive common timestep")
-        self.instruments = {key:Instrument(name, preview=preview) for key,name in players.items()}
+        self.instruments = {
+            key: Instrument(name, preview=preview,
+                            intermediate_strings=intermediate_strings and get(name).family == "bowed")
+            for key, name in players.items()
+        }
         self.dt = dt
         self.counts = {}
         for key, instrument in self.instruments.items():

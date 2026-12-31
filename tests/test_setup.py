@@ -26,7 +26,9 @@ class Setup(unittest.TestCase):
                         displacement = np.zeros(len(GRID))
                         displacement[j] = .0001
                         slopes = np.diff(displacement)/h
-                        tension = s.tension*np.sum(slopes**2*h)
+                        length = np.hypot(h, np.diff(displacement))
+                        load = s.tension + s.rigidity*(length/h-1)
+                        tension = np.sum(load*np.diff(displacement)**2/length)
                         bending = s.bending*np.sum(np.diff(slopes)**2/(.5*(h[:-1]+h[1:])))
                         work = -np.dot(d.qpos,d.qfrc_passive)
                         self.assertAlmostEqual((work-tension)/bending,1.,delta=1e-5)

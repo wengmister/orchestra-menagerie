@@ -4,11 +4,12 @@
   "instruments": {
     "violin": {
       "source_scale_mm": 320,
+      "axial_source": "https://knutsacoustics.com/files/pickering-elasticity-of-violin-strings.pdf#page=2",
       "courses": [
-        {"midi": 55, "density_g_m": 2.79, "radius_mm": 0.425, "source_tension_N": 43.9, "young_GPa": 4.79, "core_fraction": 0.5},
-        {"midi": 62, "density_g_m": 1.61, "radius_mm": 0.44, "source_tension_N": 56.88, "young_GPa": 4.56, "core_fraction": 0.5},
-        {"midi": 69, "density_g_m": 0.72, "radius_mm": 0.3, "source_tension_N": 57.1, "young_GPa": 19.5, "core_fraction": 0.5},
-        {"midi": 76, "density_g_m": 0.41, "radius_mm": 0.165, "source_tension_N": 73, "young_GPa": 62.5, "core_fraction": 1}
+        {"midi": 55, "axial_N_m": 6630, "density_g_m": 2.79, "radius_mm": 0.425, "source_tension_N": 43.9, "young_GPa": 4.79, "core_fraction": 0.5},
+        {"midi": 62, "axial_N_m": 6400, "density_g_m": 1.61, "radius_mm": 0.44, "source_tension_N": 56.88, "young_GPa": 4.56, "core_fraction": 0.5},
+        {"midi": 69, "axial_N_m": 7470, "density_g_m": 0.72, "radius_mm": 0.3, "source_tension_N": 57.1, "young_GPa": 19.5, "core_fraction": 0.5},
+        {"midi": 76, "axial_N_m": 21300, "density_g_m": 0.41, "radius_mm": 0.165, "source_tension_N": 73, "young_GPa": 62.5, "core_fraction": 1}
       ]
     },
     "viola": {
