@@ -1,7 +1,7 @@
 # What a hand can touch
 
 [The contact test](../tests/test_touch.py) samples the visible surfaces of 29 catalog models
-and all five full-key woodwinds. It puts a sphere of 7.5 mm radius at each sample and checks
+(25 instruments and four bows) and all five full-key woodwind variants. It puts a sphere of 7.5 mm radius at each sample and checks
 for contact within 2 mm of the surface. A moving finger also pushes selected parts with 2 N.
 The test uses rigid strings to isolate the body of each bowed instrument. For flexible strings,
 see the [bowed string tests](modeling/bowed_strings.md#construction-and-checks).
@@ -9,14 +9,15 @@ see the [bowed string tests](modeling/bowed_strings.md#construction-and-checks).
 Recheck recorded grips against the new geometry, especially around pegs, valves and keywork.
 A pose that once passed through a decorative part can now start in collision.
 
-Most solid parts use `contype=2` and `conaffinity=1`. They meet hands, bows and floors with MuJoCo's
+MuJoCo uses two bit masks to decide which shapes can collide. Most solid parts use
+`contype=2` and `conaffinity=1`. They meet hands, bows and floors with MuJoCo's
 default masks and ignore each other. The snare wires have a separate contact with the resonant head.
 Hidden convex parts in group 3 support thin skins such as the trumpet bell. Its mouth stays open.
 
 ## Parts that became solid
 
 Up to version 0.1.0 many parts were only drawn, and robot fingers went through them. "In reach" means that a hand
-can get there while holding or playing. Every part in this table is solid now.
+can get there while holding or playing. The next section lists details that remain visual.
 
 | Instrument | Drawn without contact before | In reach |
 | --- | --- | --- |
@@ -40,7 +41,7 @@ can get there while holding or playing. Every part in this table is solid now.
 | Full-key woodwinds | Arms, pads and pins of the added keys | Yes, between the touches |
 | Saxophone, low clarinets | The same, key guards, ribs and braces | Yes |
 
-The catalog has no sticks or mallets. Bring your own.
+Supply a stick or mallet when simulating a percussion strike.
 
 ## Parts that are still only drawn
 

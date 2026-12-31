@@ -1,8 +1,9 @@
 # Violin transfer
 
-Use the **intermediate violin** with its string-facing fingertip for fast feedback on
-stopping, sliding and rolling. In a sweep of finger loads and speeds it reproduced the
-onset of sustained sliding within 2.2 ms of the full violin on both tested engines.
+The **intermediate violin** uses fewer points per string than the full model.
+The benchmark pairs it with a fingertip whose contact settings apply only to the string.
+Use it for fast feedback on stopping, sliding and rolling. In a sweep of finger loads and speeds it reproduced the
+onset of sustained sliding within 2.2 ms of the full violin on MuJoCo 4.0.1 and 4.2.0.
 It still exaggerates longitudinal motion during rolling and takes longer to settle
 after a fast stroke. Check these effects and impacts on the full violin.
 

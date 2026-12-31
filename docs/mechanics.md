@@ -6,7 +6,7 @@ instruments driven by applied forces, you can also use the [faster solver](#fast
 ## Compose a scene
 
 After [installing the Python package](../README.md#get-started), try attaching a free bow to a
-scene with a fixed violin. Removing the violin's root joint holds it in place.
+scene with a fixed violin. Removing the root joint fixes the violin in place. A free root lets the whole instrument translate and rotate.
 
 ```python
 import orchestra_menagerie as om
@@ -24,7 +24,7 @@ with a distinct prefix and keep the instrument free if the robot needs to hold i
 
 - **Time step.** MuJoCo uses the parent scene's settings. Start with the model that needs the
   smallest step. Catalog bowed strings need 1–6.25 µs, brass and woodwinds 125 µs, and keyboards
-  500 µs. Each model's README lists its time step. The [intermediate strings](#choosing-bowed-strings)
+  500 µs. The harp uses 10 µs and percussion uses 6.25 µs. Each model's README lists its time step. The [intermediate strings](#choosing-bowed-strings)
   keep stretch at 200 µs. The [training strings](training_strings.md) run at 1 ms.
   Recheck stability after attaching hands or other bodies to the scene.
 - **Contact.** Check [which parts stop a fingertip](contact.md) before reusing a grip.
@@ -67,8 +67,9 @@ In a combined scene pass the instrument's attachment prefix, for example
 instant. For a stopped string pass the measured contact distance from the nut as
 `sensor.read(data, stop_m)`. Use the resulting `sound_stop_m` and the measured
 normal force in an [audio finger contact](audio.md#bowed-strings). Omit that
-contact when the string is free. The sensor estimates the change in wave travel
-time due to stretch. It supplies no force and requires no particular hand.
+contact when the string is free. The acoustic stop is the distance from the nut that gives the same wave travel time
+in the sound model as the stretched string has in the simulation. It can differ from the
+physical point where the finger touches the string. The sensor applies no force.
 
 ## Faster stepping
 

@@ -1,11 +1,11 @@
 # Woodwinds
 
 The eleven [models](../../README.md#woodwinds) cover the [Philharmonia woodwind list](https://philharmonia.co.uk/resources/instruments/).
-Each instrument has six finger keys and a thumb key.
+Each default instrument has six finger keys and a thumb key.
 The tables give contact locations, key travel and estimated forces. Several instruments
 share the action of a related size. These seven keys cover the
 [plain fingerings](../audio.md#woodwinds) and omit some chromatic fingerings.
-The [full-key variant](../full_keys.md) of five instruments adds the missing keys.
+Five instruments offer [additional keys and linked tone holes](../full_keys.md).
 
 ## Playing surfaces
 

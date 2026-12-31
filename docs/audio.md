@@ -14,15 +14,16 @@ python -m orchestra_menagerie.build
 python examples/play_trumpet.py trumpet.wav
 ```
 
-To drive the trumpet from Python, send the piston positions, air pressure and lip frequency
-at each simulation step.
+Send piston and slide positions in metres, breath pressure in pascals and lip frequency
+in hertz. Each call below produces 10 ms of audio. For a moving slide, pass its measured
+position as `slide` alongside the three piston positions.
 
 ```python
 from orchestra_menagerie.audio import AcousticInstrument
 
 trumpet = AcousticInstrument("trumpet", radiation="listening")
 for _ in range(100):
-    block = trumpet.step(dt=.01, pressure=3700., lip_hz=308., pistons=(.016, 0., 0.))
+    block = trumpet.step(dt=.01, pressure=3700., lip_hz=308., pistons=(.016, 0., 0.), slide=0.)
 ```
 
 [`examples/play_trumpet.py`](../examples/play_trumpet.py) presses simulated valves with forces and
@@ -38,8 +39,9 @@ recording of every instrument.
 - The number of samples varies when `dt` is not a whole number of samples. It can be zero. Append
   every block.
 - Keep calling `step` after the player stops, to hear the sound decay.
-- `radiation="native"` is the raw simulation. `radiation="listening"` adds a fixed response fitted to
-  recordings. Neither setting normalizes the level.
+- `radiation="native"` returns the raw simulation. `radiation="listening"` shapes the
+  sound for playback. Most responses use [recorded measurements](#recordings-behind-the-listening-response).
+  The violin response was designed by ear. Neither setting normalizes the level.
 - The sample rate is 48 kHz. Bowed strings also run at 32 to 96 kHz.
 - Invalid input raises `ValueError` and leaves the instrument unchanged.
 - `reset()` returns to silence.
@@ -83,10 +85,11 @@ The lips also pull on the pitch, so set `lip_hz` together with the slide.
 `keys` out opens them all. `key_limits` on the instrument gives the closed positions. Flute and piccolo
 also accept `jet_time`, the travel time of the air jet in seconds.
 
-The tone holes are tuned for plain fingerings. Close zero to six front keys from the
-top and hold the thumb key on flutes. They cannot sit under the pads of the mechanical model,
-because the linkages of a real instrument move the pads far from the fingers. Leaking pads and forked
-fingerings follow from the air column and are not tuned. Seven keys cannot play every chromatic note.
+For the seven-key model, close zero to six front keys in order from the top.
+On flute and piccolo, also hold the thumb key. These are the combinations used for tuning.
+The simulated openings in the air column can be far from the visible pads because
+the model simplifies the mechanical linkages. Partial presses and combinations that
+skip a key follow from the air column. Seven keys cannot play every chromatic note.
 Use `full_keys=True` in both the generator and `AcousticInstrument` for the
 [full-key variant](full_keys.md). Supply one angle per entry of `voice.key_names`.
 

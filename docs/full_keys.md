@@ -1,6 +1,8 @@
 # Woodwinds with full keys
 
-The catalog woodwinds have seven keys. For more detailed keywork, use
+The catalog woodwinds have seven moving keys. The full-key option adds keys and
+links their motion to pads that open or close tone holes. It still simplifies the
+mechanism of a real instrument. Set
 `full_keys=True` on both the mechanical and acoustic models of the piccolo,
 flute, oboe, B-flat clarinet or bassoon. Each added touch has a passive hinge,
 a spring, damping and a travel limit.
@@ -69,7 +71,7 @@ establish the accuracy of a real instrument.
 The names in the data start with the hand and finger. `L1` is the left index finger, `R4` the right little
 finger and `LT` the left thumb. `key0` to `key5` are `L1`, `L2`, `L3`, `R1`, `R2` and `R3`, `key6` is `LT`, and the
 added keys follow in the order of [`keywork.json`](../orchestra_menagerie/keywork.json). `key_names(name)` returns them all.
-The table names sounding pitches.
+The table gives sounding pitches. A suffix such as `b` or `c` distinguishes other keys for the same finger.
 
 | | Left hand | Right hand |
 | --- | --- | --- |
@@ -119,9 +121,9 @@ Reducing breath pressure changes both onset and pitch.
 
 ## Limits
 
-- The arm and pad of an added key are short forms. In a real instrument they are longer and run under the other keys.
+- The model shortens the arms that carry the pads. On a real instrument these arms can pass under other keys.
   They stop a finger, except the pad of the flute's low C key, which would block the low C sharp key beside it.
 - One joint moves all pads of a key at the same time. Lost motion, adjustment and leaks of the linkage are missing.
 - A register key works equally well for every note, while a real vent is a compromise. Cross fingerings for
   the top register are replaced by the register keys and the jet.
-- The models also run at 1 ms steps. The tests press every key at 0.125 and 1 ms.
+- The default step is 125 µs. The tests also press every key with a 1 ms step.
