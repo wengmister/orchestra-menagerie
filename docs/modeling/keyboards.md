@@ -103,9 +103,11 @@ too strong.
 
 The piano interpolates lengths geometrically from A0 to the assumed
 1.56 m F♯2 break, then to a 52 mm C8. [Engelbrecht, Mägi and Stulov,
-§2](https://homes.ioc.ee/stulov/Engart.pdf#page=3) give the short endpoint
-and the transition from 1/8 to 1/24 strike fraction over the upper 60 notes.
-The model uses a linear change in fraction. Eight single, five double and
+§2](https://doi.org/10.3176/eng.1999.2.06) give the shortest string length
+and describe how the hammer’s strike point shifts toward the nearer end of
+the string. Across the upper 60 notes, the distance to that end decreases
+from 1/8 to 1/24 of the string length.
+The model varies this fraction linearly. Eight single, five double and
 75 triple courses are illustrative. The piano wires and celesta bars are
 rigid targets. Celesta plate length scales inversely with the square root
 of frequency from an assumed 235 mm bass plate. The resonator shapes are
