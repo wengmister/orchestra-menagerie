@@ -5,6 +5,7 @@ import numpy as np
 
 from orchestra_menagerie.audio import AcousticInstrument, BowContact, FingerContact, FS
 from orchestra_menagerie.audio.bow_radiation import BODY
+from benchmarks import bow_tone
 from helpers import MODELS, courses, periodicity
 
 D = BowContact(1, .22, .31, .036)
@@ -73,6 +74,15 @@ class Bowed(unittest.TestCase):
                         self.assertTrue(np.isfinite(y).all())
                         self.assertGreater(y.std(), 1e-5)
                         self.assertGreater(periodicity(y[FS:], s.hz/(1-fraction)), .78)
+
+    def test_violin_bow_noise(self):
+        # Medians over eight even strokes. The middle half of 22 mezzo-forte violin recordings
+        # spans 12 to 17 dB above 3 kHz and 22 to 30 dB from 1 to 3 kHz. The lower limits
+        # leave room for the seed. A 7 mm contact gives 3 to 7 dB above 3 kHz.
+        rows = [bow_tone.play("violin", *note, "medium") for note in bow_tone.notes("violin")]
+        high, mid = (np.median([row[k] for row in rows]) for k in ("high", "mid"))
+        self.assertTrue(8. < high < 17., f"{high:.1f} dB above 3 kHz")
+        self.assertTrue(20. < mid < 30., f"{mid:.1f} dB from 1 to 3 kHz")
 
     def test_bridge_round_trip(self):
         def ring(damped):

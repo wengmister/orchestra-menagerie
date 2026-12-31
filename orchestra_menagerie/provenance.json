@@ -611,23 +611,23 @@
     },
     "trumpet": {
       "family": "piston",
-      "scope": "A B-flat trumpet with three spring-return pistons and 16 mm of valve travel.",
-      "limits": "Valve travel and total mass follow a Yamaha YTR-1335, while the springs are generic replacement parts. The bottom force of 1.6 N is 43% below one informal force-gauge reading on a student trumpet. The 43 g piston is an estimate from forum reports, and a patent gives 45 to 60 g for typical trumpet pistons.",
+      "scope": "A B-flat trumpet with three spring-return pistons, 16 mm of valve travel and a movable third valve slide with a ring.",
+      "limits": "Valve travel and total mass follow a Yamaha YTR-1335, while the springs are generic replacement parts. The bottom force of 1.6 N is 43% below one informal force-gauge reading on a student trumpet. The 43 g piston is an estimate from forum reports, and a patent gives 45 to 60 g for typical trumpet pistons. The friction of the slide is assumed.",
       "extra": [
         [
           "published",
           "brass",
-          "travel_mm wire_mm turns shear_GPa"
+          "travel_mm wire_mm turns shear_GPa ring_inner_mm"
         ],
         [
           "derived",
           "brass",
-          "case_length_mm bell_z_mm"
+          "case_length_mm bell_z_mm ring_x_mm ring_z_mm slide_g"
         ],
         [
           "assumed",
           "brass",
-          "bell_y_mm"
+          "bell_y_mm slide_mm slide_N slide_Ns_m"
         ]
       ],
       "ranges": {
@@ -662,12 +662,37 @@
           ],
           "kind": "sensitivity",
           "basis": "Replace barrel by either end or main diameter"
+        },
+        "slide_mm": {
+          "bounds": [
+            25,
+            45
+          ],
+          "kind": "sensitivity",
+          "basis": "From less than this model needs for written C sharp to what the inner tubes allow"
+        },
+        "slide_N": {
+          "bounds": [
+            0.6,
+            3
+          ],
+          "kind": "sensitivity",
+          "basis": "From just above the weight of the slide to a stiff slide"
+        },
+        "ring_inner_mm": {
+          "bounds": [
+            20,
+            25
+          ],
+          "kind": "published",
+          "basis": "Usual rings in patent US10535327B2"
         }
       },
       "unquantified": [
         "bell_y_mm",
         "mouth_y_mm",
-        "damping_Ns_m"
+        "damping_Ns_m",
+        "slide_Ns_m"
       ]
     },
     "tuba": {
@@ -774,7 +799,7 @@
     "snare_drum": {
       "family": "percussion",
       "scope": "A 14 by 6.5 inch snare drum with two coupled heads and one bundle of snare wires that can lift off and rattle.",
-      "limits": "Each head is one moving coordinate at its center. The frequencies come from other drums. Wire tension and clearance are assumed.",
+      "limits": "Each head is one moving coordinate at its center. The frequencies come from other drums. The tension of the wires and their load on the head are assumed.",
       "extra": [
         [
           "published",
@@ -789,7 +814,7 @@
         [
           "assumed",
           "percussion-data",
-          "wire_g wire_hz wire_gap_mm contact_ms"
+          "wire_g wire_hz wire_load_N wire_gap_mm contact_ms"
         ]
       ],
       "ranges": {
@@ -800,6 +825,14 @@
           ],
           "kind": "sensitivity",
           "basis": "Half and twice nominal quality factor to explore uncertainty in ringing duration."
+        },
+        "wire_load_N": {
+          "bounds": [
+            0.25,
+            2
+          ],
+          "kind": "sensitivity",
+          "basis": "Above about 2 N the wires no longer leave the head in strokes of up to 0.1 N s."
         }
       },
       "unquantified": [

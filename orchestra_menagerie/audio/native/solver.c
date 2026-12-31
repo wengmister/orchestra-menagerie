@@ -251,3 +251,4 @@ void sections_run(int frames, int count, double *rows, const double *input,
 
 #include "bowed.h"
 #include "bell.h"
+#include "keywork.h"

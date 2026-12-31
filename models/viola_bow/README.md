@@ -10,7 +10,7 @@ A rigid viola bow with a typical mass and balance point.
 
 | Mass | Moving coordinates | Time step |
 | --- | --- | --- |
-| 70 g | 0 plus a free root | 6.25 µs |
+| 70 g | 0 plus a free root | 2.5 µs |
 
 ## Use
 

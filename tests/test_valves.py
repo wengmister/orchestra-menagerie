@@ -148,7 +148,7 @@ class Pistons(unittest.TestCase):
             m = spec.compile()
             d = mj.MjData(m)
             center = m.site("mouthpiece").pos
-            normal = np.array([0,-1,0] if name=="tuba" else [1,0,0])
+            normal = np.array([0,1,0] if name=="tuba" else [1,0,0])
             # A small probe can enter the opening, then touches each rim segment.
             d.qpos[-7:-4] = center
             mj.mj_forward(m,d)

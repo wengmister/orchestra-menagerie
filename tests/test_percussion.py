@@ -1,5 +1,9 @@
 """Mechanical checks for the reduced percussion models. No audio or mallet controller."""
 import math
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
 import unittest
 
 import mujoco as mj
@@ -55,7 +59,9 @@ class Percussion(unittest.TestCase):
                 self.assertEqual(m.nu, 0)
                 d = mj.MjData(m)
                 mj.mj_forward(m, d)
-                self.assertEqual(d.ncon, 0)
+                # Only the snare wires rest on something.
+                resting = {frozenset(("coupler", "resonant"))} if "wire_g" in p else set()
+                self.assertLessEqual(touches(m, d), resting)
                 for site, joint, hz in strikes(p):
                     self.assertEqual(m.site(site).bodyid[0], m.joint(joint).bodyid[0])
                     self.assertEqual(m.geom(joint).bodyid[0], m.site(site).bodyid[0])
@@ -87,7 +93,8 @@ class Percussion(unittest.TestCase):
     def test_modes(self):
         for name in family("percussion"):
             p = MODELS[name]
-            m = mj.MjModel.from_xml_string(xml(name, fixed=True))
+            # The published frequencies are those of the heads without the wires.
+            m = mj.MjModel.from_xml_string(xml(name, fixed=True, **({"strainer": "off"} if "wire_g" in p else {})))
             m.opt.gravity[:] = 0
             modes = list(strikes(p))
             # In-phase head motion gives zero volume change and no coupling force.
@@ -108,6 +115,68 @@ class Percussion(unittest.TestCase):
                     self.assertAlmostEqual(frequency(y[:, 0], m.opt.timestep)/p["upper_hz"],
                                            1, delta=.003)
                     np.testing.assert_allclose(y[:, 1], -ratio*y[:, 0], atol=2e-9)
+
+    def test_strainer(self):
+        """The wires rest on the lower head, follow soft strokes and stay silent once released."""
+        p = MODELS["snare_drum"]
+
+        def stroke(speed, strainer="on", release=False):
+            spec = mj.MjSpec.from_string(xml("snare_drum", fixed=True, strainer=strainer))
+            stick = spec.worldbody.add_body(name="stick", pos=[0, 0, .0103], gravcomp=1)
+            stick.add_joint(name="drive", type=mj.mjtJoint.mjJNT_SLIDE, axis=[0, 0, -1])
+            stick.add_geom(type=mj.mjtGeom.mjGEOM_SPHERE, size=[.010, 0, 0], mass=.1)
+            m = spec.compile()
+            d = mj.MjData(m)
+            if release:
+                m.qpos_spring[m.joint("wires").qposadr[0]] = .001*p["wire_gap_mm"]
+                m.qpos_spring[m.joint("resonant").qposadr[0]] = 0
+            d.joint("drive").qpos[0] = -.05
+            mj.mj_step(m, d, nstep=round(.15/m.opt.timestep))
+            rest = [wrench(m, d), abs(d.joint("wires").qvel[0])]
+            d.joint("drive").qpos[0], d.joint("drive").qvel[0] = 0, speed
+            speeds, loads = [], []
+            for _ in range(round(.12/m.opt.timestep)):
+                mj.mj_step(m, d)
+                speeds.append(d.joint("wires").qvel[0])
+                loads.append(wrench(m, d))
+            self.assertFalse(d.warning.number.any())
+            return rest, np.reshape(speeds, (-1, 800)).std(1), np.array(loads)  # 5 ms blocks
+
+        def wrench(m, d):
+            force, total = np.zeros(6), 0.
+            for k, contact in enumerate(d.contact):
+                if m.geom("coupler").id in contact.geom:
+                    mj.mj_contactForce(m, d, k, force)
+                    total += force[0]
+            return total
+
+        # Momentum of 0.01 and 0.1 N s, from the softest to the hardest strokes of a march.
+        (load, drift), soft, _ = stroke(.05)
+        self.assertAlmostEqual(load, p["wire_load_N"], delta=.05)
+        self.assertLess(drift, .001)
+        self.assertGreater(soft.max(), .01)
+        _, loud, loads = stroke(.5)
+        self.assertGreater(loud.max(), .1)
+        self.assertTrue((loads[:8000] == 0).any())  # Hard strokes throw the wires off the head.
+        for wires in (soft, loud):
+            self.assertGreater(np.flatnonzero(wires > .1*wires.max())[-1], 12)  # 60 ms
+        for off in (dict(strainer="off"), dict(release=True)):
+            _, wires, loads = stroke(3., **off)
+            self.assertFalse(loads.any())
+            self.assertLess(wires.max(), .001)
+
+    def test_strainer_option(self):
+        for name, strainer in (("bass_drum", "off"), ("snare_drum", "half")):
+            with self.assertRaises(ValueError):
+                xml(name, strainer=strainer)
+        with TemporaryDirectory() as scratch:
+            command = [sys.executable, "-m", "orchestra_menagerie.generator", "--strainer", "off"]
+            run = lambda *more: subprocess.run([*command, *more], capture_output=True, text=True).returncode
+            self.assertEqual(run("--model", "snare_drum", "--out", scratch), 0)
+            self.assertEqual((Path(scratch)/"snare_drum.xml").read_text(encoding="utf8"),
+                             xml("snare_drum", strainer="off"))
+            for bad in (("--model", "snare_drum"), ("--out", scratch), ("--model", "timpani", "--out", scratch)):
+                self.assertNotEqual(run(*bad), 0)
 
     def test_impact(self):
         for name in family("percussion"):

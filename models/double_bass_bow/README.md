@@ -11,7 +11,7 @@ point.
 
 | Mass | Moving coordinates | Time step |
 | --- | --- | --- |
-| 137 g | 0 plus a free root | 6.25 µs |
+| 137 g | 0 plus a free root | 5 µs |
 
 ## Use
 

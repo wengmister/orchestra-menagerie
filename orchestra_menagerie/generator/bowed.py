@@ -1,14 +1,41 @@
 """Bowed strings and bows. Dimensions and sources in docs/modeling/bowed_strings.md."""
 import math
+from statistics import fmean, linear_regression
 
-from .mjcf import add, inertia, marker, shell, solid
+from .mjcf import add, inertia, marker, plug, shell, solid
+
+
+# A longitudinal section through two bouts, waist and corners. Station and half width.
+OUTLINE = ((.41,.01),(.42,.09),(.45,.16),(.50,.211),(.56,.238),(.61,.24),
+           (.68,.226),(.74,.192),(.77,.193),(.78,.208),(.80,.171),(.83,.153),
+           (.87,.148),(.91,.153),(.95,.17),(.97,.21),(.98,.192),(1.02,.227),
+           (1.09,.271),(1.16,.294),(1.23,.3),(1.29,.29),(1.35,.256),
+           (1.40,.195),(1.43,.118),(1.44,.01))
+EDGE = .004  # radius of the drawn edge, relative to the scale
 
 
 def lerp(a, b, t):
     return a + t*(b-a)
 
 
+def slices(outline, tolerance):
+    """Split an outline into runs that one convex shape covers, up to the tolerance."""
+    def convex(run):
+        return all(y >= lerp(a[1],b[1],(x-a[0])/(b[0]-a[0]))-tolerance
+                   for i,a in enumerate(run) for j,b in enumerate(run[i+2:],i+2) for x,y in run[i+1:j])
+    start, runs = 0, []
+    while start < len(outline)-1:
+        end = start+1
+        while end < len(outline)-1 and convex(outline[start:end+2]):
+            end += 1
+        runs.append(outline[start:end+1])
+        start = end
+    return runs
+
+
 class Layout:
+    outline = OUTLINE
+
     def __init__(self, p, strings):
         self.p = p
         self.scale = p["scale_mm"]*.001
@@ -41,15 +68,22 @@ class Layout:
         # Preserve the two endpoints and bridge station of the procedural outline.
         return self.scale + (station-1)*self.length/1.03
 
+    def peg(self, i):
+        return (-(.04+.037*i)*self.scale,0,self.neck_z)
+
+    def gap(self, i, u):
+        """Clearance in metres under string i at fraction u of the board."""
+        p = self.p
+        action = lerp(*p["action_mm"],i/3)
+        return .001*(lerp(p["nut_gap_mm"],action,u) + 4*u*(1-u)*p["scoop_mm"])
+
     def section(self, u):
         """Six points on the top of the fingerboard, including the two edges."""
         p = self.p
         x = self.board*u
         row = []
         for i, ((_,yn,zn),(xb,yb,zb)) in enumerate(self.lines):
-            action = lerp(*p["action_mm"],i/3)
-            gap = lerp(p["nut_gap_mm"],action,u) + 4*u*(1-u)*p["scoop_mm"]
-            z = lerp(zn,zb,x/xb)-self.strings[i].radius-gap*.001
+            z = lerp(zn,zb,x/xb)-self.strings[i].radius-self.gap(i,u)
             row.append((x, lerp(yn,yb,x/xb), z))
         width = .0005*lerp(*p["width_mm"],u)
         return self.edges(row,width)
@@ -79,71 +113,172 @@ def string_grid():
 
 GRID = string_grid()
 SEGMENTS = len(GRID)-1
-DT = .00000625
+STRING_COLOR = ".94 .78 .46 1"
+DT = .00000625  # transverse-only comparison
+STRING_STEP = {"violin": 1.e-6, "viola": 2.5e-6, "cello": 6.25e-6, "double_bass": 5.e-6}
+TRAINING_DT = .001
+INTERMEDIATE_DT = .0002
+HAIR_HALF = .0004  # half the thickness of the ribbon, m
+HAIR_ROUND = .0003  # radius of its edges, m
+# Keep stations near quarter scale and bracket the middle of the bowing area.
+INTERMEDIATE_GRID = tuple(GRID[j] for j in (0, 1, 4, 6, 8, 9, 10, 12, 14, 19, 24, 25, 28))
 
 
-def string(body, net, i, course, nut, bridge):
-    """A pinned stiff string discretized in two transverse directions."""
+def transverse(nut, bridge):
+    """Unit vectors across a string, toward the board and sideways."""
+    direction = [b-a for a,b in zip(nut,bridge)]
+    length = math.hypot(*direction)
+    tx, ty, tz = (x/length for x in direction)
+    xy = math.hypot(tx,ty)
+    return {"down": (tx*tz/xy,ty*tz/xy,-xy), "side": (-ty/xy,tx/xy,0)}
+
+
+def training_string(body, layout, i):
+    """Two straight pieces on damped springs. See docs/training_strings.md.
+
+    The stopped piece covers the fingerboard. It moves parallel to the board and a joint limit
+    halts it at board height. The bowed piece spans the rest, up to the bridge. Both touch
+    hands and bows only.
+    """
+    course, (nut, bridge) = layout.strings[i], layout.lines[i]
+    split = layout.board/bridge[0]
+    middle = [lerp(a,b,split) for a,b in zip(nut,bridge)]
+
+    # The force that closes the gap hardly changes along the board, so one spring serves all
+    # stops. Average over those a player needs before the next open string takes over.
+    octave = [1-2**(-n/12) for n in range(1,13)]
+    gaps = [layout.gap(i,u/split) for u in octave]
+    interval = layout.strings[1].midi-layout.strings[0].midi
+    travel = fmean(gaps[:interval])
+    closing = fmean(course.stiffness(u)*gap for u,gap in zip(octave[:interval],gaps))
+    slope, offset = linear_regression(octave, gaps)
+
+    def above_board(point, u):
+        return (*point[:2], point[2]-(offset+slope*u)+travel)
+
+    for part, start, end, share, stiffness in (
+            ("stopped", above_board(nut,0), above_board(middle,split), split, closing/travel),
+            ("bowed", middle, bridge, 1-split, course.stiffness(.5*(split+1)))):
+        name = f"string{i}_{part}"
+        mass = share*course.mass
+        # Raise the inertia until a step resolves the spring.
+        inertia = max(mass, stiffness*(2*TRAINING_DT)**2)
+        piece = add(body, "body", name=name, pos=start)
+        for axis, vector in transverse(nut,bridge).items():
+            stop = dict(range=(-1,travel), solreflimit=(3*TRAINING_DT,1),
+                        solimplimit=(.95,.99,.0001)) if (part,axis) == ("stopped","down") else {}
+            add(piece, "joint", name=f"{name}_{axis}", type="slide", axis=vector,
+                stiffness=stiffness, damping=2*math.sqrt(stiffness*inertia),
+                armature=inertia-mass, **stop)
+        reach = [b-a for a,b in zip(start,end)]
+        add(piece, "geom", name=f"{name}_look", type="capsule", size=course.radius, mass=mass,
+            fromto=(0,0,0,*reach), contype=0, conaffinity=0, rgba=STRING_COLOR)
+        # At this time step a hard stroke pushes the thin hair through a thin string. A thicker
+        # surface with its crest in the same place stops it and clears the neighbouring strings.
+        radius, crest = course.radius, (0,0,0)
+        if part == "bowed":
+            radius = .25*(layout.lines[1][1][1]-layout.lines[0][1][1])
+            lean = bridge[1]/(.001*layout.p["crown_radii_mm"][1])
+            crest = [(course.radius-radius)*n for n in (0,lean,math.sqrt(1-lean*lean))]
+        add(piece, "geom", name=name, type="capsule", size=radius, mass=0, group=3, rgba="0 0 0 0",
+            fromto=(*crest,*(a+b for a,b in zip(crest,reach))), contype=0, conaffinity=1,
+            priority=4, friction=".35 .001 .0001", solref=(4*TRAINING_DT,1),
+            solimp=".99 .999 .001")
+
+
+def string(body, net, i, course, nut, bridge, longitudinal, intermediate=False):
+    """A pinned string with bending, pre-tension and optional longitudinal strain."""
     label = f"string{i}"
-    marker(body, label+"_nut", nut)
-    marker(body, label+"_bridge", bridge)
-    color = ".94 .78 .46 1"
     if net is None:
         solid(body, label, "capsule", course.radius, fromto=nut+bridge,
-              mass=course.mass, priority=1, friction=".35 .001 .0001", rgba=color)
+              mass=course.mass, priority=1, friction=".35 .001 .0001", rgba=STRING_COLOR)
         return
 
+    grid = INTERMEDIATE_GRID if intermediate else GRID
+    segments = len(grid)-1
     deformable, tendons = net
     direction = [b-a for a,b in zip(nut,bridge)]
     length = math.hypot(*direction)
     if abs(length - course.length) > 1e-9:
         raise ValueError("Speaking length differs from the tuning model")
-    tx, ty, tz = (x/length for x in direction)
-    xy = math.hypot(tx,ty)
-    axes = {"down": (tx*tz/xy,ty*tz/xy,-xy), "side": (-ty/xy,tx/xy,0)}
+    axes = transverse(nut, bridge)
+    slides = dict(axes)
+    if longitudinal:
+        slides["along"] = [x/length for x in direction]
     nodes = []
-    for j,u in enumerate(GRID):
+    for j,u in enumerate(grid):
         pos = [a+u*b for a,b in zip(nut,direction)]
         key = f"{label}_{j}"
-        point = add(body, "body", name=key, pos=pos)
+        point = add(body, "body", name=key, pos=[repr(x) for x in pos])
+        if longitudinal:
+            add(point, "site", name=key+"_point", size=.00001, group=4, rgba="0 0 0 0")
         nodes.append(key)
         # Endpoints carry half the nodal mass and are rigid to the instrument.
-        interior = 0 < j < SEGMENTS
-        mass = .5*course.mass*(GRID[min(SEGMENTS,j+1)]-GRID[max(0,j-1)])
+        interior = 0 < j < segments
+        mass = .5*course.mass*(grid[min(segments,j+1)]-grid[max(0,j-1)])
         add(point, "inertial", pos=(0,0,0), mass=mass,
             diaginertia=(mass*course.radius**2*.4,)*3)
         if interior:
-            for axis, vector in axes.items():
-                add(point, "joint", name=key+"_"+axis, type="slide", axis=vector)
+            for axis, vector in slides.items():
+                extra = {}
+                if intermediate:
+                    # Diagonal of the straight string's stiffness matrix.
+                    # Slow the fast modes without changing gravitational mass
+                    # or static stiffness. The two stations under the hair
+                    # need extra inertia to keep the bow above the thin E.
+                    inv = (1/(u-grid[j-1]) + 1/(grid[j+1]-u))/length
+                    k = inv*(course.rigidity if axis == "along" else course.tension)
+                    factor = 2 if u >= .9 and axis != "along" else 1
+                    extra["armature"] = max(0., factor*INTERMEDIATE_DT**2*k - mass)
+                add(point, "joint", name=key+"_"+axis, type="slide",
+                    axis=[repr(x) for x in vector], **extra)
 
-    # Elastic energy per span is T |delta u|^2 / (2 h). Fixed tendons express
-    # differences of slide coordinates. They have no actuator or setpoint.
-    for j in range(SEGMENTS):
-        h = length*(GRID[j+1]-GRID[j])
+    if longitudinal:
+        # The stretched spatial spring already supplies the linear T/h
+        # transverse restoring force. The slack range keeps it tension-only.
+        for j in range(segments):
+            h = length*(grid[j+1]-grid[j])
+            free = h*(1-course.tension/course.rigidity)
+            # A nonzero lower bound keeps viscous drag independent of spring
+            # tension across MuJoCo versions. See the cable change in 4.2.
+            span = add(tendons, "spatial", name=f"{label}_span_{j}",
+                       stiffness=repr(course.rigidity/h), springlength=[1.e-12, repr(free)],
+                       damping=.25*INTERMEDIATE_DT*course.rigidity/h if intermediate else .025,
+                       width=.00001, rgba="0 0 0 0")
+            for node in nodes[j:j+2]:
+                add(span, "site", site=node+"_point")
+
+    # Retain transverse difference damping for both models.
+    for j in range(segments):
+        h = length*(grid[j+1]-grid[j])
         for axis in axes:
             spring = add(tendons, "fixed", name=f"{label}_{axis}_{j}", springlength=0,
-                         stiffness=course.tension/h, damping=.02)
+                         stiffness=0 if longitudinal else course.tension/h,
+                         damping=.25*INTERMEDIATE_DT*course.tension/h if intermediate else .02)
             if j > 0:
                 add(spring, "joint", joint=nodes[j]+"_"+axis, coef=-1)
-            if j+1 < SEGMENTS:
+            if j+1 < segments:
                 add(spring, "joint", joint=nodes[j+1]+"_"+axis, coef=1)
     # Pinned ends. Each interior station penalizes the change of slope
     # across its adjoining spans. The core carries bending, the wrap adds mass.
-    for j in range(1, SEGMENTS):
-        left = length*(GRID[j]-GRID[j-1])
-        right = length*(GRID[j+1]-GRID[j])
+    for j in range(1, segments):
+        left = length*(grid[j]-grid[j-1])
+        right = length*(grid[j+1]-grid[j])
         for axis in axes:
             bend = add(tendons, "fixed", name=f"{label}_bend_{axis}_{j}", springlength=0,
                        stiffness=2*course.bending/(left+right))
             for k,coef in ((j-1,1/left),(j,-1/left-1/right),(j+1,1/right)):
-                if 0 < k < SEGMENTS:
+                if 0 < k < segments:
                     add(bend,"joint",joint=nodes[k]+"_"+axis,coef=coef)
-    elements = [v for j in range(SEGMENTS) for v in (j, j+1)]
-    line = add(deformable, "flex", name=label, dim=1, radius=course.radius, rgba=color,
+    elements = [v for j in range(segments) for v in (j, j+1)]
+    line = add(deformable, "flex", name=label, dim=1, radius=course.radius, rgba=STRING_COLOR,
                body=nodes, element=elements)
     add(line, "edge", damping=.01)
+    # Resolve the contact over 2.5 steps on the reduced grid. A harder
+    # contact made the hair bounce off between successive updates.
+    tau, impedance = (2.5*INTERMEDIATE_DT, .994) if intermediate else (.0001, .9999)
     add(line, "contact", priority=4, contype=2, conaffinity=1, selfcollide="none",
-        solref=(.0001,1), solimp=(.9999,.9999,.00001), friction=(.35,.001,.0001))
+        solref=(tau,1), solimp=(impedance,impedance,.00001), friction=(.35,.001,.0001))
 
 
 def fittings(asset, body, layout):
@@ -179,20 +314,41 @@ def fittings(asset, body, layout):
         strip(name,(start,end),(base,base),".84 .59 .3 1" if bridge else ebony)
 
 
-def bowed(asset, body, net, p, layout):
+def bowed(asset, body, net, p, layout, longitudinal, training=False, intermediate=False):
     L = layout.scale
     mid = layout.mid
     x = layout.x
     inertia(body, p["body_kg"], (x(.82),0,mid), (1.20*L,.48*L,layout.depth))
     for i, (course, ends) in enumerate(zip(layout.strings,layout.lines)):
-        string(body, net, i, course, *ends)
+        for end, pos in zip(("nut","bridge"), ends):
+            marker(body, f"string{i}_{end}", pos)
+        if training:
+            training_string(body, layout, i)
+        else:
+            string(body, net, i, course, *ends, longitudinal, intermediate)
     fittings(asset,body,layout)
     shell(body, "neck", "capsule", layout.neck_r, fromto=layout.neck_start+layout.neck_end)
     solid(body, "heel", "capsule", layout.neck_r,
           fromto=layout.neck_end+(x(.47),0,mid), rgba=".57 .195 .052 1")
     marker(body, "thumb", (.22*L,0,layout.neck_z-layout.neck_r))
-    for name, u, a, b in (("upper",.61,.20,.238), ("waist",.89,.20,.144), ("lower",1.2,.24,.30)):
-        shell(body, name, "ellipsoid", (a*layout.length/1.03,b*L,layout.depth*.5), pos=(x(u),0,mid))
+    # Convex slices of the drawn body, grown by the radius of its edges.
+    edge = EDGE*L
+    low, high = layout.top-layout.depth-edge, layout.top-.012*layout.length+edge
+    around = ((edge,0),(-edge,0),(0,edge))
+    for i,run in enumerate(slices(layout.outline,EDGE)):
+        rows = [[(x(u)+dx,s*(b*L+dy),z) for dx,dy in around for s in (-1,1) for z in (low,high)]
+                +[(x(u),0,layout.top+edge)] for u,b in run]
+        plug(asset, body, f"body{i}", rows)
+    w = layout.neck_r
+    ebony = ".09 .073 .069 1"
+    solid(body, "scroll", "capsule", 1.6*w, mass=0, rgba=".86 .49 .17 1",
+          fromto=(-.215*L,0,layout.neck_z,-.19*L,0,layout.neck_z))
+    for i in range(4):
+        px,_,pz = layout.peg(i)
+        solid(body, f"peg{i}", "capsule", .32*w, fromto=(px,0,pz,px,(-1)**i*3.6*w,pz), mass=0, rgba=ebony)
+    tail, plate = x(1.425), layout.top-.012*layout.length
+    solid(body, "tailpiece", "capsule", w, mass=0, rgba=ebony,
+          fromto=(tail-.001*p["tailpiece_mm"]+w,0,plate+1.6*w,tail-w,0,plate+w))
 
     if p["support"] == "shoulder":
         for name, sign, y in (("chinrest",1,-.13*L), ("shoulder_rest",-1,0)):
@@ -253,7 +409,11 @@ def bow(root, body, p):
         add(body, "geom", name="tip", type="mesh", mesh="tip", rgba=".5 .21 .08 1", **surface)
     else:
         block("tip", ferrule/2-.0015, (head,tip+.006), (hair_z,stick_z), ".65 .36 .14 1")
-    add(body, "geom", name="hair", type="box", size=(p["hair_width_mm"]*.0005,(pivot-tip)/2,.0004),
+    # Tilted, the ribbon plays on one edge. A thin string that sinks into a sharp box by more than
+    # its own radius can leave through the narrow side, which knocks the bow along the string.
+    # A smaller box with a margin has the same outside and round edges.
+    core = [half-HAIR_ROUND for half in (p["hair_width_mm"]*.0005,(pivot-tip)/2,HAIR_HALF)]
+    add(body, "geom", name="hair", type="box", size=core, margin=HAIR_ROUND,
         pos=(0,(tip+pivot)/2,hair_z), mass=0, priority=2,
         friction=".09 .0001 .0001", solref=".012 1", solimp=".8 .99 .001", rgba=".93 .88 .74 1")
     marker(body, "grip", (0,0,0))

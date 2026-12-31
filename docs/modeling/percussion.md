@@ -13,7 +13,7 @@ For a vertical concert bass drum, rotate the asset in the parent scene.
 | Asset | Contact site | Passive joints | Reference |
 | --- | --- | --- | --- |
 | `timpani` | `strike`, 100 mm in from the rim | `head` | D3, one preset tuning |
-| `snare_drum` | `strike`, `bottom`, `snare` | `head`, `resonant`, `wires` | 180 and 330 Hz before wire contact |
+| `snare_drum` | `strike`, `bottom`, `snare` | `head`, `resonant`, `wires` | 180 and 330 Hz without the wires |
 | `bass_drum` | `strike`, `bottom` | `head`, `resonant` | 44 and 104 Hz |
 | `cymbal` | `strike` at 82% of radius | `head` | One 64 Hz flexural mode |
 | `glockenspiel` | `strike0` … `strike31` | `bar0` … `bar31` | Sounding F5 … C8, A4 = 442 Hz |
@@ -65,10 +65,9 @@ determine that shape. Air and coatings add no separate inertia here.
   [Voigtsberger and Ziegenhals, p. 5](https://www.ifm-zwota.de/snare09.pdf#page=5)
   identify 180 and 330 Hz in-phase and opposed (0,1) motion in a different
   tuning study. A single 4 g moving wire bundle at 290 Hz, Q = 12,
-  represents snare contact. Its center closes a 0.1 mm gap before a
-  unilateral normal contact with the bottom head. Its damping, mass,
-  clearance, tension, condensed geometry and 0.22 ms contact time constant
-  are assumptions. Snares that touch the head at rest would behave differently.
+  represents snare contact. The [strainer](#snare-strainer) presses its center
+  against the bottom head, where it can push but not pull. Its damping, mass,
+  load, tension, condensed geometry and 0.22 ms contact time constant are assumptions.
 - The [Yamaha CB-7032](https://usa.yamaha.com/musical-instruments/percussion/products/bass-drums/cb-7000/index.html)
   supplies the 32 × 16 inch birch drum, twelve lugs and 12.4 kg mass.
   Use 10 mil film on both heads as a simplified equal pair.
@@ -90,6 +89,39 @@ In-phase motion leaves that spring slack in the sense of zero extension.
 Opposed motion with zero net momentum excites the upper mode. This is a
 linear reduction of the observed pair. The enclosed pressure field,
 different uncoupled head tunings, vent and shell vibrations remain unresolved.
+
+### Snare strainer
+
+The strainer is on by default. It presses the wires against the lower head with 0.5 N. The joints
+`wires` and `resonant` have spring references that balance this load, so every joint rests at zero. Switch it off
+to drop the wires 10 mm clear of the head, in a variant or in a compiled model.
+
+```sh
+python -m orchestra_menagerie.generator --model snare_drum --strainer off --out variants
+```
+
+```python
+model.qpos_spring[model.joint("wires").qposadr[0]] = .01  # m, positive is down
+model.qpos_spring[model.joint("resonant").qposadr[0]] = 0
+```
+
+Up to version 0.1.0 the wires hung 0.1 mm below the head. The drum had no contact at rest and kept
+the two published frequencies. But soft strokes hardly moved the wires, and after hard ones they stopped within
+some 30 ms. The frequencies still hold with the strainer off, which is how the
+[test](../../tests/test_percussion.py) checks them. With it on, the 4 g of wires ride on a 2.8 g head and change both.
+
+The load is an assumption. We dropped a 100 g ball on the head with 20 momenta spread evenly over the 565 blows
+of a robot playing a march, 0.007 to 0.1 N s. `t20` is the time in which the speed of the wires falls by 20 dB.
+
+| Wires | Peak speed in the softest, middle and hardest stroke | `t20` | On the head |
+| --- | ---: | ---: | --- |
+| 0.1 mm below, as before | 0, 0.09, 0.23 m/s | 26 to 31 ms | Touch it now and then |
+| **0.5 N** | 0.03, 0.11, 0.25 m/s | 102 to 104 ms | Leave it in the hardest quarter |
+| 2 N | 0.03, 0.11, 0.30 m/s | 102 to 104 ms | Never leave it |
+| Strainer off | 0 m/s | – | Never touch it |
+
+We use the lighter load because snares that never leave the head cannot strike it. In this model the lower head
+moves by 2 to 5 mm when the ball lands at 1 to 3 m/s. The 10 mm drop leaves room for that and has no published source.
 
 ## Suspended cymbal
 
@@ -137,6 +169,6 @@ length. The model omits undercutting, pin compliance and cross-bar coupling.
 
 [The tests](../../tests/test_percussion.py) check mass, contact alignment and
 clearances, measure each frequency from the free motion, and drop a 25 g ball
-at 1 m/s on every strike site. The lower drumheads must respond and the snare
-wires must make contact. The published frequencies define the stiffness, so
+at 1 m/s on every strike site. The lower drumheads must respond. The snare wires must rest on the head with
+their load, move in soft strokes and keep still with the strainer off. The published frequencies define the stiffness, so
 agreement does not validate the models against real instruments.

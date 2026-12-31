@@ -33,7 +33,11 @@ LOSS = np.sqrt(ETA/RHO)/(RADIUS*C)
 def tube_ratio(name,slide,valves):
     """Effective tubing length relative to the open instrument."""
     p = MODELS[name]
-    stretch = 1.+2*slide/(343/(2*BRASS[name][0]))
+    pulled = 2*slide/(343/(2*BRASS[name][0]))
+    # The trumpet's slide is part of the third valve's loop.
+    if name == "trumpet":
+        pulled = pulled*valves[2] if len(valves) >= 3 else 0.
+    stretch = 1.+pulled
     intervals = {"slide": (5,4)[:len(p.get("rotors_mm",()))],
                  "rotary": (2,1,3,-5), "piston": (2,1,3,5)}[p["family"]]
     if len(valves)>p.get("valves",len(intervals)):
@@ -63,6 +67,7 @@ class BrassStream(FrameStream):
     """Drive the lip oscillator with pressure and its unforced resonance.
 
     Piston positions and slide extension are metres. Rotor angles are radians.
+    The slide is the handslide of a trombone or the third valve slide of the trumpet.
     The two diagnostics last_pressure and last_flow use Pa and m³/s at the
     mouthpiece. last_opening is the signed lip displacement in metres.
     """
@@ -80,7 +85,7 @@ class BrassStream(FrameStream):
         p = MODELS[self.name]
         self._lip_limit = .001*p["mouth_inner_mm"]
         self._pistons = p["family"] == "piston"
-        self._slide = .001*p["travel_mm"] if p["family"] == "slide" else 0.
+        self._slide = .001*(p["travel_mm"] if p["family"] == "slide" else p.get("slide_mm", 0.))
         self._limit = .001*p["travel_mm"] if self._pistons else np.deg2rad(p["rotation_deg"])
         self._count = p["valves"] if self._pistons else len(p["rotors_mm"])
         self._previous = np.zeros(3+self._count)
@@ -104,7 +109,7 @@ class BrassStream(FrameStream):
             raise ValueError("Supply lip_hz before applying pressure")
         if slide is not None:
             if not self._slide or not in_range(slide, -.05*self._slide, 1.05*self._slide):
-                raise ValueError("Invalid handslide travel in metres")
+                raise ValueError("Invalid slide travel in metres")
             end[2] = np.clip(slide, 0., self._slide)
         values, wrong = (pistons, rotors) if self._pistons else (rotors, pistons)
         if wrong is not None:

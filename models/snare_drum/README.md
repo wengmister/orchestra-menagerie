@@ -22,13 +22,13 @@ bare instrument has no support, so it falls until something holds it.
 python -m mujoco.viewer --mjcf scene.xml
 ```
 
-Strike the `strike` site. Joint `wires` reports the motion of the snare wires.
-The model has no mallet or stick.
+Strike the `strike` site. The snare wires rest on the lower head and joint
+`wires` reports their motion. The model has no mallet or stick.
 
 ## Sources and limits
 
 Each head is one moving coordinate at its center. The frequencies come from
-other drums. Wire tension and clearance are assumed.
+other drums. The tension of the wires and their load on the head are assumed.
 
 See [how the model was built](../../docs/modeling/percussion.md) for dimensions, forces and sources.
 

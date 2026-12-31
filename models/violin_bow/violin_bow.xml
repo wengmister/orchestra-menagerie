@@ -1,6 +1,6 @@
 <mujoco model="violin_bow">
   <compiler angle="radian" />
-  <option timestep="6.25e-06" integrator="Euler" cone="elliptic" impratio="10" ccd_tolerance="1e-10" ccd_iterations="150" />
+  <option timestep="1e-06" integrator="Euler" cone="elliptic" impratio="10" ccd_tolerance="1e-10" ccd_iterations="150" />
   <worldbody>
     <body name="violin_bow">
       <freejoint name="root" />
@@ -10,7 +10,7 @@
       <geom name="ferrule" type="box" size="0.006 0.004 0.003" pos="0 -0.0185 -0.0115" rgba=".76 .76 .74 1" priority="3" friction="1.25 .005 .001" condim="6" mass="0" solref=".004 1" solimp=".97 .997 .0008" />
       <geom name="stick" type="capsule" size="0.004" fromto="0 -0.6655 0.008 0 0.0565 0.008" rgba=".5 .21 .08 1" priority="3" friction="1.25 .005 .001" condim="6" mass="0" solref=".004 1" solimp=".97 .997 .0008" />
       <geom name="tip" type="box" size="0.005 0.003 0.011" pos="0 -0.6665 -0.003" rgba=".65 .36 .14 1" priority="3" friction="1.25 .005 .001" condim="6" mass="0" solref=".004 1" solimp=".97 .997 .0008" />
-      <geom name="hair" type="box" size="0.005 0.3235 0.0004" pos="0 -0.346 -0.014" mass="0" priority="2" friction=".09 .0001 .0001" solref=".012 1" solimp=".8 .99 .001" rgba=".93 .88 .74 1" />
+      <geom name="hair" type="box" size="0.0047 0.3232 0.0001" margin="0.0003" pos="0 -0.346 -0.014" mass="0" priority="2" friction=".09 .0001 .0001" solref=".012 1" solimp=".8 .99 .001" rgba=".93 .88 .74 1" />
       <site name="grip" pos="0 0 0" size="0.002" group="4" rgba="0 .8 .9 0" />
       <site name="hair_start" pos="0 -0.0225 -0.014" size="0.002" group="4" rgba="0 .8 .9 0" />
       <site name="hair_end" pos="0 -0.6695 -0.014" size="0.002" group="4" rgba="0 .8 .9 0" />

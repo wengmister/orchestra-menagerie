@@ -13,7 +13,10 @@ from .percussion import ImpactContact
 from .woodwinds import WIND
 
 LIPS = {"trumpet": 308., "tuba": 103., "trombone": 205., "bass_trombone": 103., "french_horn": 192.}
-BOWS = {"violin": dict(ribbon_width=.007, dispersive=True), "viola": dict(ribbon_width=.008),
+# Width of the bow contact in m. The violin's 2 mm is a workaround. Real bows carry about 10 mm of
+# hair, but the hairs in this model are rigid and a wide contact sounds too noisy. 1 to 3 mm comes
+# closest to recordings. The other widths were chosen for a steady grip. See docs/audio.md.
+BOWS = {"violin": dict(ribbon_width=.002, dispersive=True), "viola": dict(ribbon_width=.008),
         "cello": dict(ribbon_width=.003), "double_bass": dict(ribbon_width=.007)}
 
 

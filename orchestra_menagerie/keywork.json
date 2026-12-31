@@ -1,0 +1,154 @@
+{
+ "flute": {
+  "lowest": 60,
+  "keys": [
+   {"name": "L4", "label": "G sharp", "x_mm": 352, "y_mm": 18, "face": "front", "hinge": "-y", "stands": "closed", "travel_mm": 2.75, "force_gf": 30},
+   {"name": "R2b", "label": "D trill", "x_mm": 420, "y_mm": -17, "face": "front", "hinge": "+y", "stands": "closed", "travel_mm": 2.75, "force_gf": 30},
+   {"name": "R4", "label": "E flat", "x_mm": 486, "y_mm": -16, "face": "front", "hinge": "+y", "stands": "closed", "travel_mm": 2.75, "force_gf": 30},
+   {"name": "R4b", "label": "low C sharp", "x_mm": 505, "y_mm": -10, "face": "front", "hinge": "+y", "stands": "open", "travel_mm": 3.15, "force_gf": 30},
+   {"name": "R4c", "label": "low C", "x_mm": 498, "y_mm": 8, "face": "front", "hinge": "+y", "stands": "open", "travel_mm": 3.15, "force_gf": 30, "pad": "drawn"}
+  ],
+  "holes": [
+   {"midi": 61, "note": "C#4", "shut": ["R4c"], "tuned_with": ["L1", "L2", "L3", "R1", "R2", "R3", "LT", "R4b"]},
+   {"midi": 62, "note": "D4", "shut": ["R4b", "R4c"], "tuned_with": ["L1", "L2", "L3", "R1", "R2", "R3", "LT"]},
+   {"midi": 63, "note": "D#4", "opens": ["R4"], "tuned_with": ["L1", "L2", "L3", "R1", "R2", "R3", "LT", "R4"]},
+   {"midi": 64, "note": "E4", "shut": ["R3"], "tuned_with": ["L1", "L2", "L3", "R1", "R2", "LT"]},
+   {"midi": 65, "note": "F4", "shut": ["R2"], "tuned_with": ["L1", "L2", "L3", "R1", "LT"]},
+   {"midi": 66, "note": "F#4", "shut": ["R1"], "tuned_with": ["L1", "L2", "L3", "R3", "LT"]},
+   {"midi": 67, "note": "G4", "shut": ["R1", "R2", "R3"], "tuned_with": ["L1", "L2", "L3", "LT"]},
+   {"midi": 68, "note": "G#4", "opens": ["L4"], "tuned_with": ["L1", "L2", "L3", "LT", "L4"]},
+   {"midi": 69, "note": "A4", "shut": ["L3"], "tuned_with": ["L1", "L2", "LT"]},
+   {"midi": 70, "note": "A#4", "shut": ["L2"], "tuned_with": ["L1", "R1", "LT"]},
+   {"midi": 71, "note": "B4", "shut": ["L2", "R1"], "tuned_with": ["L1", "LT"]},
+   {"midi": 72, "note": "C5", "shut": ["LT"], "tuned_with": ["L1"]},
+   {"midi": 73, "note": "C#5", "shut": ["L1"], "tuned_with": []},
+   {"midi": 74, "note": "D5", "opens": ["R2b"], "size": 4, "tuned_with": ["L1", "R2b"]}
+  ]
+ },
+ "piccolo": {
+  "stations_mm": [104, 126, 146, 186, 206, 226],
+  "lowest": 74,
+  "keys": [
+   {"name": "L4", "label": "G sharp", "x_mm": 164, "y_mm": 18, "face": "front", "hinge": "-y", "stands": "closed", "travel_mm": 1.6, "force_gf": 30},
+   {"name": "R2b", "label": "D trill", "x_mm": 196, "y_mm": -18, "face": "front", "hinge": "+y", "stands": "closed", "travel_mm": 1.6, "force_gf": 30},
+   {"name": "R4", "label": "E flat", "x_mm": 245, "y_mm": -14, "face": "front", "hinge": "+y", "stands": "closed", "travel_mm": 1.6, "force_gf": 30}
+  ],
+  "holes": [
+   {"midi": 75, "note": "D#5", "opens": ["R4"], "tuned_with": ["L1", "L2", "L3", "R1", "R2", "R3", "LT", "R4"]},
+   {"midi": 76, "note": "E5", "shut": ["R3"], "tuned_with": ["L1", "L2", "L3", "R1", "R2", "LT"]},
+   {"midi": 77, "note": "F5", "shut": ["R2"], "tuned_with": ["L1", "L2", "L3", "R1", "LT"]},
+   {"midi": 78, "note": "F#5", "shut": ["R1"], "tuned_with": ["L1", "L2", "L3", "R3", "LT"]},
+   {"midi": 79, "note": "G5", "shut": ["R1", "R2", "R3"], "tuned_with": ["L1", "L2", "L3", "LT"]},
+   {"midi": 80, "note": "G#5", "opens": ["L4"], "tuned_with": ["L1", "L2", "L3", "LT", "L4"]},
+   {"midi": 81, "note": "A5", "shut": ["L3"], "tuned_with": ["L1", "L2", "LT"]},
+   {"midi": 82, "note": "A#5", "shut": ["L2"], "tuned_with": ["L1", "R1", "LT"]},
+   {"midi": 83, "note": "B5", "shut": ["L2", "R1"], "tuned_with": ["L1", "LT"]},
+   {"midi": 84, "note": "C6", "shut": ["LT"], "tuned_with": ["L1"]},
+   {"midi": 85, "note": "C#6", "shut": ["L1"], "tuned_with": []},
+   {"midi": 86, "note": "D6", "opens": ["R2b"], "size": 4, "tuned_with": ["L1", "R2b"]}
+  ]
+ },
+ "oboe": {
+  "vents": ["LT", "LTb"],
+  "key_lift_mm": [2, 2, 2, 2.4, 1.7, 2.7, 1],
+  "lowest": 59,
+  "keys": [
+   {"name": "L4", "label": "G sharp", "x_mm": 211, "y_mm": 16, "face": "front", "hinge": "-y", "stands": "closed", "travel_mm": 2.0, "force_gf": 60},
+   {"name": "L4b", "label": "low B", "x_mm": 230, "y_mm": 16, "face": "front", "hinge": "-y", "stands": "open", "travel_mm": 2.4, "force_gf": 60},
+   {"name": "R2b", "label": "D trill", "x_mm": 265.5, "y_mm": -17, "face": "front", "hinge": "+y", "stands": "closed", "travel_mm": 2.0, "force_gf": 60},
+   {"name": "R4", "label": "E flat", "x_mm": 331, "y_mm": -14, "face": "front", "hinge": "+y", "stands": "closed", "travel_mm": 2.0, "force_gf": 60},
+   {"name": "R4b", "label": "low C sharp", "x_mm": 350, "y_mm": -12, "face": "front", "hinge": "+y", "stands": "open", "travel_mm": 2.4, "force_gf": 60},
+   {"name": "R4c", "label": "low C", "x_mm": 341, "y_mm": 7, "face": "front", "hinge": "+y", "stands": "open", "travel_mm": 2.4, "force_gf": 60},
+   {"name": "LTb", "label": "second octave", "x_mm": 139, "y_mm": 0, "face": "rear", "hinge": "+x", "stands": "closed", "travel_mm": 1.0, "force_gf": 90}
+  ],
+  "holes": [
+   {"midi": 60, "note": "C4", "shut": ["L4b"], "tuned_with": ["L1", "L2", "L3", "R1", "R2", "R3", "R4c"]},
+   {"midi": 61, "note": "C#4", "shut": ["R4c", "L4b"], "tuned_with": ["L1", "L2", "L3", "R1", "R2", "R3", "R4b"]},
+   {"midi": 62, "note": "D4", "shut": ["R4b", "R4c", "L4b"], "tuned_with": ["L1", "L2", "L3", "R1", "R2", "R3"]},
+   {"midi": 63, "note": "D#4", "opens": ["R4"], "tuned_with": ["L1", "L2", "L3", "R1", "R2", "R3", "R4"]},
+   {"midi": 64, "note": "E4", "shut": ["R3"], "tuned_with": ["L1", "L2", "L3", "R1", "R2"]},
+   {"midi": 65, "note": "F4", "shut": ["R2"], "tuned_with": ["L1", "L2", "L3", "R1", "R3"]},
+   {"midi": 66, "note": "F#4", "shut": ["R2", "R3"], "tuned_with": ["L1", "L2", "L3", "R1"]},
+   {"midi": 67, "note": "G4", "shut": ["R1"], "tuned_with": ["L1", "L2", "L3"]},
+   {"midi": 68, "note": "G#4", "opens": ["L4"], "tuned_with": ["L1", "L2", "L3", "L4"]},
+   {"midi": 69, "note": "A4", "shut": ["L3"], "tuned_with": ["L1", "L2"]},
+   {"midi": 70, "note": "A#4", "shut": ["L2"], "tuned_with": ["L1", "R1"]},
+   {"midi": 71, "note": "B4", "shut": ["L2", "R1"], "tuned_with": ["L1"]},
+   {"midi": 72, "note": "C5", "shut": ["L1"], "tuned_with": ["L2"]},
+   {"midi": 73, "note": "C#5", "shut": ["L1", "L2"], "tuned_with": []},
+   {"midi": 74, "note": "D5", "opens": ["R2b"], "size": 4, "tuned_with": ["L1", "R2b"]}
+  ]
+ },
+ "clarinet": {
+  "vents": ["LT"],
+  "lowest": 50,
+  "keys": [
+   {"name": "LTb", "label": "thumb hole", "x_mm": 131, "y_mm": 0, "face": "rear", "hinge": "-y", "stands": "open", "travel_mm": 2.5, "force_gf": 30},
+   {"name": "L1b", "label": "throat G", "x_mm": 99, "y_mm": 14, "face": "front", "hinge": "-y", "stands": "closed", "travel_mm": 2.5, "force_gf": 60},
+   {"name": "L4", "label": "B", "x_mm": 216, "y_mm": 16, "face": "front", "hinge": "-y", "stands": "closed", "travel_mm": 2.5, "force_gf": 60},
+   {"name": "L4b", "label": "low D sharp", "x_mm": 235, "y_mm": 16, "face": "front", "hinge": "-y", "stands": "open", "travel_mm": 2.7, "force_gf": 60},
+   {"name": "R1b", "label": "throat F sharp", "x_mm": 257, "y_mm": -14, "face": "front", "hinge": "+y", "stands": "closed", "travel_mm": 2.5, "force_gf": 60},
+   {"name": "R1c", "label": "throat G sharp", "x_mm": 276, "y_mm": -22, "face": "front", "hinge": "+y", "stands": "closed", "travel_mm": 2.5, "force_gf": 60},
+   {"name": "R4", "label": "F sharp", "x_mm": 343, "y_mm": -14, "face": "front", "hinge": "+y", "stands": "closed", "travel_mm": 2.7, "force_gf": 60},
+   {"name": "R4b", "label": "low E", "x_mm": 362, "y_mm": -10, "face": "front", "hinge": "+y", "stands": "open", "travel_mm": 2.7, "force_gf": 60},
+   {"name": "R4c", "label": "low D", "x_mm": 353, "y_mm": 8, "face": "front", "hinge": "+y", "stands": "open", "travel_mm": 2.7, "force_gf": 60}
+  ],
+  "holes": [
+   {"midi": 51, "note": "D#3", "shut": ["R4c"], "tuned_with": ["L1", "L2", "L3", "R1", "R2", "R3", "LTb", "L4b"]},
+   {"midi": 52, "note": "E3", "shut": ["L4b", "R4c"], "tuned_with": ["L1", "L2", "L3", "R1", "R2", "R3", "LTb", "R4b"]},
+   {"midi": 53, "note": "F3", "shut": ["R4b", "L4b", "R4c"], "tuned_with": ["L1", "L2", "L3", "R1", "R2", "R3", "LTb"]},
+   {"midi": 54, "note": "F#3", "opens": ["R4"], "tuned_with": ["L1", "L2", "L3", "R1", "R2", "R3", "LTb", "R4"]},
+   {"midi": 55, "note": "G3", "shut": ["R3"], "tuned_with": ["L1", "L2", "L3", "R1", "R2", "LTb"]},
+   {"midi": 56, "note": "G#3", "shut": ["R2"], "tuned_with": ["L1", "L2", "L3", "R1", "LTb"]},
+   {"midi": 57, "note": "A3", "shut": ["R1"], "tuned_with": ["L1", "L2", "L3", "R2", "LTb"]},
+   {"midi": 58, "note": "A#3", "shut": ["R1", "R2"], "tuned_with": ["L1", "L2", "L3", "LTb"]},
+   {"midi": 59, "note": "B3", "opens": ["L4"], "tuned_with": ["L1", "L2", "L3", "LTb", "L4"]},
+   {"midi": 60, "note": "C4", "shut": ["L3"], "tuned_with": ["L1", "L2", "LTb"]},
+   {"midi": 61, "note": "C#4", "shut": ["L2"], "tuned_with": ["L1", "R1", "LTb"]},
+   {"midi": 62, "note": "D4", "shut": ["L2", "L3", "R1"], "tuned_with": ["L1", "LTb"]},
+   {"midi": 63, "note": "D#4", "shut": ["L1"], "tuned_with": ["LTb"]},
+   {"midi": 64, "note": "E4", "shut": ["LT", "LTb"], "tuned_with": ["L1"]},
+   {"midi": 65, "note": "F4", "shut": ["L1", "LT", "LTb"], "tuned_with": []},
+   {"midi": 66, "note": "F#4", "opens": ["R1b"], "size": 4, "tuned_with": ["R1b"]},
+   {"midi": 67, "note": "G4", "opens": ["L1b"], "size": 4, "tuned_with": ["L1b"]},
+   {"midi": 68, "note": "G#4", "opens": ["R1c"], "size": 4, "tuned_with": ["R1c"]}
+  ]
+ },
+ "bassoon": {
+  "vents": ["LT", "LTb"],
+  "lowest": 35,
+  "keys": [
+   {"name": "LTb", "label": "second octave", "x_mm": 221, "y_mm": 0, "face": "rear", "hinge": "+x", "stands": "closed", "travel_mm": 2.5, "force_gf": 90},
+   {"name": "LTc", "label": "low C sharp", "x_mm": 242, "y_mm": 0, "face": "rear", "hinge": "-y", "stands": "open", "travel_mm": 4.2, "force_gf": 60},
+   {"name": "LTd", "label": "low C", "x_mm": 231, "y_mm": 18, "face": "rear", "hinge": "-y", "stands": "open", "travel_mm": 4.2, "force_gf": 60},
+   {"name": "LTe", "label": "low B", "x_mm": 210, "y_mm": 18, "face": "rear", "hinge": "-y", "stands": "open", "travel_mm": 4.2, "force_gf": 60},
+   {"name": "L4", "label": "C sharp", "x_mm": 311, "y_mm": 14, "face": "front", "hinge": "-y", "stands": "closed", "travel_mm": 2.5, "force_gf": 60},
+   {"name": "RT", "label": "low E", "x_mm": 471, "y_mm": 0, "face": "rear", "hinge": "+y", "stands": "open", "travel_mm": 4.2, "force_gf": 60},
+   {"name": "RTb", "label": "low D sharp", "x_mm": 450, "y_mm": 0, "face": "rear", "hinge": "+y", "stands": "open", "travel_mm": 4.2, "force_gf": 60},
+   {"name": "RTc", "label": "low D", "x_mm": 460, "y_mm": -18, "face": "rear", "hinge": "+y", "stands": "open", "travel_mm": 4.2, "force_gf": 60},
+   {"name": "R4", "label": "G sharp", "x_mm": 565, "y_mm": -14, "face": "front", "hinge": "+y", "stands": "closed", "travel_mm": 2.5, "force_gf": 60},
+   {"name": "R4b", "label": "low F sharp", "x_mm": 585, "y_mm": -10, "face": "front", "hinge": "+y", "stands": "open", "travel_mm": 4.2, "force_gf": 60},
+   {"name": "R4c", "label": "low F", "x_mm": 575, "y_mm": 8, "face": "front", "hinge": "+y", "stands": "open", "travel_mm": 4.2, "force_gf": 60}
+  ],
+  "holes": [
+   {"midi": 36, "note": "C2", "shut": ["LTe"], "tuned_with": ["L1", "L2", "L3", "R1", "R2", "R3", "LTd"]},
+   {"midi": 37, "note": "C#2", "shut": ["LTd", "LTe"], "tuned_with": ["L1", "L2", "L3", "R1", "R2", "R3", "LTc"]},
+   {"midi": 38, "note": "D2", "shut": ["LTc", "LTd", "LTe"], "tuned_with": ["L1", "L2", "L3", "R1", "R2", "R3", "RTc"]},
+   {"midi": 39, "note": "D#2", "shut": ["RTc", "LTc", "LTd", "LTe"], "tuned_with": ["L1", "L2", "L3", "R1", "R2", "R3", "RTb"]},
+   {"midi": 40, "note": "E2", "shut": ["RTb", "RTc", "LTc", "LTd", "LTe"], "tuned_with": ["L1", "L2", "L3", "R1", "R2", "R3", "RT"]},
+   {"midi": 41, "note": "F2", "shut": ["RT", "RTb", "RTc", "LTc", "LTd", "LTe"], "tuned_with": ["L1", "L2", "L3", "R1", "R2", "R3", "R4c"]},
+   {"midi": 42, "note": "F#2", "shut": ["R4c", "RT", "RTb", "RTc", "LTc", "LTd", "LTe"], "tuned_with": ["L1", "L2", "L3", "R1", "R2", "R3", "R4b"]},
+   {"midi": 43, "note": "G2", "shut": ["R4b", "R4c", "RT", "RTb", "RTc", "LTc", "LTd", "LTe"], "tuned_with": ["L1", "L2", "L3", "R1", "R2", "R3"]},
+   {"midi": 44, "note": "G#2", "opens": ["R4"], "tuned_with": ["L1", "L2", "L3", "R1", "R2", "R3", "R4"]},
+   {"midi": 45, "note": "A2", "shut": ["R3"], "tuned_with": ["L1", "L2", "L3", "R1", "R2"]},
+   {"midi": 46, "note": "A#2", "shut": ["R2"], "tuned_with": ["L1", "L2", "L3", "R1", "R3"]},
+   {"midi": 47, "note": "B2", "shut": ["R2", "R3"], "tuned_with": ["L1", "L2", "L3", "R1"]},
+   {"midi": 48, "note": "C3", "shut": ["R1"], "tuned_with": ["L1", "L2", "L3"]},
+   {"midi": 49, "note": "C#3", "opens": ["L4"], "tuned_with": ["L1", "L2", "L3", "L4"]},
+   {"midi": 50, "note": "D3", "shut": ["L3"], "tuned_with": ["L1", "L2"]},
+   {"midi": 51, "note": "D#3", "shut": ["L2"], "tuned_with": ["L1", "L3"]},
+   {"midi": 52, "note": "E3", "shut": ["L2", "L3"], "tuned_with": ["L1"]},
+   {"midi": 53, "note": "F3", "shut": ["L1"], "tuned_with": []}
+  ]
+ }
+}

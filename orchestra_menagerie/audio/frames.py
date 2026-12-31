@@ -26,6 +26,12 @@ def _registry():
             "celesta": KeyStream, **dict.fromkeys(PERCUSSION, ImpactStream)}
 
 
+@cache
+def _keyed():
+    from .keywork import VOICE, KeyworkStream
+    return dict.fromkeys(VOICE, KeyworkStream)
+
+
 def instruments():
     """Names of the 28 instruments that make sound."""
     return tuple(_registry())
@@ -36,12 +42,13 @@ class AcousticInstrument:
 
     radiation="native" returns the raw simulated sound. "listening" adds a fixed
     response fitted to recordings of real instruments. Each family documents its
-    own step() arguments.
+    own step() arguments. full_keys=True selects the full-key variant of the
+    piccolo, flute, oboe, clarinet or bassoon.
     """
 
-    def __new__(cls, name, *args, **kwargs):
+    def __new__(cls, name, *args, full_keys=False, **kwargs):
         if cls is AcousticInstrument:
-            cls = _registry().get(name)
+            cls = (_keyed() if full_keys else _registry()).get(name)
             if cls is None:
                 raise ValueError(f"No sound model for {name!r}")
         return super().__new__(cls)

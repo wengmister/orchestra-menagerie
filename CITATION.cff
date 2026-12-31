@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: If you use these models, please cite this repository.
 title: "Orchestra Menagerie: Physically Playable Musical Instruments for Robotic Manipulation in MuJoCo"
 type: software
-version: 0.1.0
+version: 0.2.0
 license: Apache-2.0
 repository-code: https://github.com/wengmister/orchestra-menagerie
 authors:

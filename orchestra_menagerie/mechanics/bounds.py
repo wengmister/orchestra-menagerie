@@ -4,7 +4,7 @@ import mujoco as mj
 
 
 def board_limits(m, guard=1.e-6, *, details=False):
-    """Lower bounds on the two-axis excursion admitting no flex/board contact.
+    """Lower bounds on the three-axis excursion admitting no flex/board contact.
 
     For unmodified 28-span Menagerie bowed models. Fixed or free root.
     Call only after rejecting unknown topology, contacts, and solver overrides.
@@ -36,8 +36,8 @@ def board_limits(m, guard=1.e-6, *, details=False):
         a = m.flex_vertadr[i]
         ids = m.flex_vertbodyid[a:a+29]
         nodes = m.body_pos[ids]
-        # Exact worst-case gain from (q_down, q_side) to displacement.
-        axes = m.jnt_axis[m.body_jntadr[ids[1:-1],None] + [0,1]]
+        # Exact worst-case gain from (q_down, q_side, q_along) to displacement.
+        axes = m.jnt_axis[m.body_jntadr[ids[1:-1],None] + [0,1,2]]
         gain = np.linalg.norm(axes,ord=2,axis=(1,2))
         for g, (collides, normals, support) in meshes.items():
             if not collides[i]:
@@ -62,8 +62,7 @@ def _planes(m, meshes):
     if list(meshes) != list(range(6)):
         raise ValueError("Expected six board meshes")
     table = np.zeros((4, 6, 2+28*4))
-    axes = m.jnt_axis[1:].reshape(4,27,2,3)[:,0]
-    frames = np.concatenate((axes,np.cross(axes[:,0],axes[:,1])[:,None,:]),axis=1)
+    frames = m.jnt_axis[1:].reshape(4,27,3,3)[:,0]
     rest = m.body_pos[m.flex_vertbodyid].reshape(4,29,3) @ frames.transpose(0,2,1)
     for k,(g,(collides,normals,support)) in enumerate(meshes.items()):
         if not collides.all() or not 1<=len(normals)<=28:

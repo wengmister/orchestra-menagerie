@@ -82,10 +82,23 @@ on trumpet or tuba, or measure the instrument you intend to use.
 
 ## Strings and bows
 
-In a free vibration check with MuJoCo 4.2.0, the largest open-string pitch error across the
-16 strings was about 0.32 cents. This measures the simulated string's fundamental frequency.
-The [test](../tests/test_strings.py) allows a 0.5% frequency difference. The
-[measurement code](../tests/string_rig.py) tracks string motion directly, before audio synthesis.
+[The violin vibrato experiment](vibrato.md) measures how finger motion, fingertip
+deformation and string stretch affect fingerboard forces, slip and pitch. A calibrated
+stroke reproduces the approximate force swings of one published example. Pressure
+timing depends on the assumed angle of motion and differs across loads.
+
+The [rigid-tip test](../tests/test_longitudinal.py) presses each of the 16 strings
+at quarter length with 0.35 N, then pulls toward the bridge and toward the nut
+with 0.04 N from the same pressed state. It compares the resulting displacement
+difference to the [elastic prediction](modeling/bowed_strings.md#stretch-along-the-string)
+within 2.5%. The largest observed difference was 0.44% on MuJoCo 4.0.1 and 4.2.0.
+The test needs no fingertip model. It checks how the mechanism
+implements the chosen stiffness. Only the violin uses published extension rates.
+
+The [free vibration test](../tests/test_strings.py) checks the fundamental of
+each open string within 0.5% of its target. The [measurement code](../tests/string_rig.py)
+tracks string motion directly, before audio synthesis. On the same two versions,
+the largest error across these 16 strings was 0.31 cents.
 
 For the violin bow, [moving known weights](modeling/bowed_strings.md#moving-added-masses-on-the-violin-bow)
 reproduced the reported balance point within 1.1 mm in four additional configurations.
@@ -97,7 +110,9 @@ the stick or hair bends. The swing weights of the other three bows are estimates
 The [brass tests](../tests/test_audio_brass.py) check pitch and release. The [bowed string tests](../tests/test_audio_bowed.py)
 check how vibration continues through a bow reversal. A pitch match alone says little about tone.
 Timbre, attack and decay have not been validated across the full range of notes and dynamics
-for any instrument.
+for any instrument. The noise of the violin bow has been
+[compared with four collections of recordings](audio.md#width-of-the-bow-contact). Its 2 mm contact
+is a workaround for rigid bow hair.
 
 The [listening response](audio.md#recordings-behind-the-listening-response) uses curves
 fitted to recordings. Playback synthesizes the sound from the player's inputs. Record the

@@ -6,7 +6,7 @@ from operator import index
 import mujoco as mj
 import numpy as np
 
-from .. import load
+from .. import get, load
 from .._data import MECHANICS_LIBRARY, is_built
 from .pair import local_pair, source_tree
 from .parameters import strings_parameters, panels_parameters, harp_parameters
@@ -30,10 +30,10 @@ def _library():
             pointer.owner = value
             return pointer
 
-    for fn in (lib.strings_step, lib.panels_step, lib.harp_step):
+    for fn in (lib.strings3_step, lib.panels_step, lib.harp_step):
         fn.argtypes = [Vector]*5+[c_int,c_int]
         fn.restype = c_int
-    lib.strings_step.argtypes += [c_void_p, c_void_p, c_int, c_int, Vector, Vector]
+    lib.strings3_step.argtypes += [c_void_p, c_void_p, c_int, c_int, Vector, Vector]
     return lib
 
 
@@ -63,19 +63,36 @@ class Instrument:
     generalized forces. The final step always goes through mj_step.
     """
 
-    def __init__(self, name, *, preview=False):
-        m = load(name, "scene" if preview else name)
+    def __init__(self, name, *, preview=False, intermediate_strings=False):
+        """Select a 200 µs bowed instrument with intermediate_strings=True."""
+        if intermediate_strings:
+            from ..generator import xml
+
+            source = xml(name, intermediate_strings=True)
+            if preview:
+                scene = get(name).xml("scene").read_text(encoding="utf8")
+                m = mj.MjModel.from_xml_string(scene, assets={f"{name}.xml": source.encode()})
+            else:
+                m = mj.MjModel.from_xml_string(source)
+        else:
+            m = load(name, "scene" if preview else name)
         self._model, self._data = m, mj.MjData(m)
         self._fn = None
         self.last_fast_steps = 0
         self._settings = (m.opt.timestep, m.opt.integrator, m.opt.solver)
+        # The reduced grid has added joint inertia. Its 50 steps per 10 ms
+        # run in MuJoCo, outside the fixed-size, zero-armature catalog kernel.
+        if intermediate_strings:
+            return
         if m.nflex:
             _validate(m)
             self._params, self._planes = strings_parameters(m)
-            self._tree = source_tree(name)
+            # MuJoCo 4.2 merges the two neighboring contacts at a vertex.
+            self._paired = tuple(map(int, mj.__version__.split('.')[:2])) < (4, 2)
+            self._tree = source_tree(name) if self._paired else None
             self._pairs = {}
             self._active = None
-            self._fn = _library().strings_step
+            self._fn = _library().strings3_step
         elif name == "harp":
             _validate(m)
             self._params = harp_parameters(m)
@@ -115,7 +132,7 @@ class Instrument:
     def _board(self, n):
         """A previous MuJoCo contact is only a hint. Recheck geometry every tick."""
         d = self.data
-        if n > 32 and d.ncon == 2:
+        if self._paired and n > 32 and d.ncon == 2:
             a, b = d.contact[0], d.contact[1]
             course, edge, mesh = int(a.flex[1]), int(a.elem[1]), int(a.geom[0])
             if (0 <= course < 4 and 0 <= edge < 27 and 0 <= mesh < 6
@@ -134,7 +151,7 @@ class Instrument:
     def _step(self, n, loads):
         m, d = self.model, self.data
         # Replaying from mj_resetData must take the same initial path.
-        if m.nflex and d.time == 0.:
+        if self._fn and m.nflex and d.time == 0.:
             self._active = None
         done = fast = 0
         if (self._fn and n>1 and not m.opt.disableflags and not m.opt.enableflags
@@ -142,11 +159,20 @@ class Instrument:
                 and not np.any(d.xfrc_applied) and not m.opt.density and not m.opt.viscosity
                 and mj.get_mjcb_control() is None and mj.get_mjcb_passive() is None
                 and mj.get_mjcb_contactfilter() is None):
+            # For merged contacts, tiny free-flight roundoff can decide which
+            # adjacent edge survives. Replay the whole impact block through
+            # MuJoCo. The unpaired kernel only mutates positions and velocities.
+            replay_impact = m.nflex and not self._paired
+            if replay_impact:
+                q0, v0 = d.qpos.copy(), d.qvel.copy()
             while done < n-1:
                 drive = d.qfrc_applied if loads is None else loads[done:].ravel()
                 extra = self._board(n) if m.nflex else ()
                 used = self._fn(self._params, d.qpos, d.qvel, drive, m.opt.gravity,
                                 n-done-1, loads is not None, *extra)
+                if replay_impact and used < n-1:
+                    d.qpos[:], d.qvel[:] = q0, v0
+                    break
                 d.time += used*m.opt.timestep
                 done += used
                 fast += used

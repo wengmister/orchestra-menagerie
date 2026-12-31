@@ -59,7 +59,7 @@ class Brass(unittest.TestCase):
                     for _ in range(round(.08/(model.opt.timestep*8))):
                         mj.mj_step(model, data, nstep=8)
                         positions.append(data.qpos[index])
-                        inputs = dict(dt=8*model.opt.timestep, pistons=data.qpos)
+                        inputs = dict(dt=8*model.opt.timestep, pistons=data.qpos[:p["valves"]])
                         self.assertFalse(muted.step(**inputs).any())
                         y = voice.step(pressure=pressure, **inputs)
                         self.assertTrue(np.isfinite(y).all())

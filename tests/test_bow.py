@@ -6,6 +6,7 @@ import numpy as np
 
 import orchestra_menagerie as om
 import bow_loads as study
+import bow_tilt
 from helpers import MODELS, advance, assert_stable, courses, family, fixed, touches
 
 
@@ -51,7 +52,8 @@ class Bow(unittest.TestCase):
                 m = fixed(name).compile()
                 d = mj.MjData(m)
                 mj.mj_forward(m, d)
-                hair = m.geom("hair").size
+                # The margin rounds the edges and completes the published size.
+                hair = m.geom("hair").size+m.geom("hair").margin
                 self.assertAlmostEqual(2000*hair[1], p["hair_mm"])
                 self.assertAlmostEqual(2000*hair[0], p["hair_width_mm"])
                 nose = m.site("hair_end").pos[1]-.001*p["head_mm"]
@@ -105,12 +107,30 @@ class Bow(unittest.TestCase):
                     norm = np.array([0,-np.sin(angle),np.cos(angle)])
                     along = np.array([0,np.cos(angle),np.sin(angle)])
                     # Tilt to the crown tangent and advance the hair surface by 50 µm.
-                    middle, height = -hair.pos[1], hair.size[2]-hair.pos[2]
+                    middle, height = -hair.pos[1], hair.size[2]+hair.margin[0]-hair.pos[2]
                     q = d.joint("bow/root").qpos
                     q[:3] = pt+along*middle+norm*(height+s.radius-.00005)
                     q[3:] = [np.cos(.5*angle),np.sin(.5*angle),0,0]
                     mj.mj_forward(m,d)
                     self.assertEqual(touches(m,d),{frozenset(("bow/hair",f"string{i}"))})
+
+    def test_tilted_bow(self):
+        # A sharp edge knocks the bow along a thin string once the string sinks in deeper than its
+        # radius. The transverse strings at their coarser step sink in that far.
+        soft = dict(longitudinal=False)
+        for name, i, how in (("violin", 3, dict(soft)), ("violin", 3, dict(soft, press=1., drop=.003)),
+                             ("viola", 3, dict(soft, drop=.003)),
+                             ("violin", 3, dict(press=5., drop=.005, intermediate_strings=True))):
+            with self.subTest(name=name, course=i, **how):
+                knock, load, contact = bow_tilt.play(name, i, 15, sharp=True, **how)
+                # MuJoCo 4.2 also resolves the sharp control without a knock.
+                # Require the original failure only on the affected engine.
+                if mj.__version__ == "4.0.1":
+                    self.assertGreater(knock, 20.)
+                rounded = bow_tilt.play(name, i, 15, **how)
+                self.assertLess(rounded[0], 6.)
+                self.assertAlmostEqual(rounded[1]/load, 1., delta=.03)
+                self.assertGreater(rounded[2], contact-.01)
 
     def test_drop(self):
         # Let the free bow fall a few millimetres onto the two middle strings.
