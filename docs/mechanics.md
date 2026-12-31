@@ -24,7 +24,8 @@ with a distinct prefix and keep the instrument free if the robot needs to hold i
 
 - **Time step.** MuJoCo uses the parent scene's settings. Start with the model that needs the
   smallest step. Catalog bowed strings need 1–6.25 µs, brass and woodwinds 125 µs, and keyboards
-  500 µs. The harp uses 10 µs and percussion uses 6.25 µs. Each model's README lists its time step. The [intermediate strings](#choosing-bowed-strings)
+  500 µs. The harp uses 10 µs and percussion uses 6.25 µs.
+  Each model's README lists its time step. The [intermediate strings](#choosing-bowed-strings)
   keep stretch at 200 µs. The [training strings](training_strings.md) run at 1 ms.
   Recheck stability after attaching hands or other bodies to the scene.
 - **Contact.** Check [which parts stop a fingertip](contact.md) before reusing a grip.
@@ -67,9 +68,11 @@ In a combined scene pass the instrument's attachment prefix, for example
 instant. For a stopped string pass the measured contact distance from the nut as
 `sensor.read(data, stop_m)`. Use the resulting `sound_stop_m` and the measured
 normal force in an [audio finger contact](audio.md#bowed-strings). Omit that
-contact when the string is free. The acoustic stop is the distance from the nut that gives the same wave travel time
-in the sound model as the stretched string has in the simulation. It can differ from the
-physical point where the finger touches the string. The sensor applies no force.
+contact when the string is free.
+
+The **acoustic stop** is the distance from the nut that gives the sound model
+the same wave travel time as the stretched string. It can differ from the physical
+point where the finger touches the string. The sensor applies no force.
 
 ## Faster stepping
 
@@ -106,7 +109,7 @@ change after creating an `Instrument`.
 The violin, viola, cello and double bass use the full reference model by default.
 The intermediate grid keeps the longitudinal slides with fewer moving points per string.
 Use `python -m orchestra_menagerie.generator --intermediate-strings --out variants`
-to generate all four MJCFs, or add `--model cello` to select one.
+to generate all four MuJoCo XML models, or add `--model cello` to select one.
 
 ```python
 from orchestra_menagerie.mechanics import Instrument, Orchestra

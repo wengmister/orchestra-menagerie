@@ -55,7 +55,8 @@ smaller step if another part of the scene needs it. In a mixed scene give the se
 
 ## Use the finger contact calibration
 
-The intermediate MJCF provides a **geom default** named `violin_string_pad`. The
+The intermediate violin’s MuJoCo XML file defines a set of contact settings named
+`violin_string_pad`. A collision shape (a MuJoCo `geom`) can inherit these settings. The
 benchmark automatically applies it to the centre of the compliant fingertip. An
 existing hand needs to opt in on its string-facing surface. For example, a sphere
 on a separately sprung skin body can use
@@ -283,7 +284,7 @@ The intermediate downward compliance was within 0.3% at quarter length and about
 between nodes. The sliding tip stayed in contact for 80–100% of the sampled windows
 against 95–100% in full. On the E string at quarter length the sliding reaction reached
 157 mN against 110 mN in full, a 43% overestimate. Residual displacement after lifting
-was 41–49 µm RMS against 5–30 µm. The added inertia matters even when static stiffness agrees.
+had a root mean square of 41–49 µm, compared with 5–30 µm in the full model. The added inertia matters even when static stiffness agrees.
 
 The separate physical bow test uses `benchmarks.training_strings.play("violin", i, n,
 training=False, intermediate=True)` for each string at two and seven semitones. Both

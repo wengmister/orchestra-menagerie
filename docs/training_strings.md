@@ -26,10 +26,12 @@ spec = mujoco.MjSpec.from_string(xml("cello", fixed=True, training_strings=True)
 | Step | 1 to 6.25 µs | 1 ms |
 | Coordinates of the strings | 324 | 16 |
 | CPU time for 10 ms, one core | 110 to 740 ms, violin slowest | 0.1 ms |
-| MuJoCo Warp, 2048 worlds | not tried | 4.2 to 4.5 million steps/s |
+| MuJoCo Warp, 2,048 parallel simulations | not tried | 4.2 to 4.5 million steps/s |
 
-Each timing has one fingertip and a guided bow on the instrument, on an Intel Core Ultra 9 285K and an
-RTX 5080. A scene with robot hands is slower.
+Each simulation includes one fingertip and a guided bow. The CPU measurements
+use an Intel Core Ultra 9 285K. MuJoCo Warp runs many independent copies on the
+GPU, here an RTX 5080. The reported rate totals the steps across all copies.
+A scene with robot hands is slower.
 
 ## How it works
 

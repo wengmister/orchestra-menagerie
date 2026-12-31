@@ -170,8 +170,11 @@ slip averages 1.42 mm/s. With translation alone (`slide`), slip increases to
 9.64 mm/s, contact travel falls to 1.40 mm and vibrato width falls to 11.0 cents.
 Both cases maintain contact. The `air` control gives open A.
 
-For span length `s`, strain changes tension to `T = T₀ + EA (s/h − 1)` and mass
-conservation changes linear density by `h/s`. At the original wave speed the same
+For each span, `h` is its length on the open string and `s` is its current length.
+The initial tension is `T₀`. The [axial rigidity](modeling/bowed_strings.md#stretch-along-the-string)
+`EA` sets how much the tension changes as the string stretches.
+The new tension is `T = T₀ + EA (s/h − 1)`. The same mass now spans length `s`,
+so the linear density changes by a factor of `h/s`. At the original wave speed the same
 travel time corresponds to length `sqrt(h s T₀/T)`. The rig sums the portions between
 the contact and bridge, including the partial span at the finger. Subtracting that
 sum from the scale length gives `sound_stop_m` for the [audio engine](audio.md#bowed-strings).

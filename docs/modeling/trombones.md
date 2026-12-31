@@ -10,7 +10,7 @@ sets the 0.562 inch bore, 9½ inch bell, closed F wrap and two independent
 rotors. Use the 0.592 inch stocking from the [Allied 50/50B B220
 entry](https://www.alliedsupplycorp.com/home/page/tech-tools-widgets)
 and a [1½G cup](https://shop.marshallmusic.com/p-2786-bach-bass-trombone-mouthpiece-1-1-2g.aspx)
-of 27 mm. Transfer the tenor rim OD and mass as placeholders.
+of 27 mm. Use the tenor mouthpiece’s outer rim diameter and mass as estimates.
 The [IfM survey, Table 1](https://www.ifm-zwota.de/leichtb.pdf#page=1)
 gives 2.2–2.6 kg. Assign the midpoint to the assembly excluding mouthpiece.
 The survey does not establish mouthpiece inclusion or model identity.
@@ -52,10 +52,11 @@ works, but its parameters are borrowed from the horn.
    for 700 mm tubes, 0.25 mm wall and 0.1 mm radial running gap. Use a
    [100 mm stocking](https://www.yamaha.com/en/musical_instrument_guide/trombone/manufacturing/manufacturing003.html)
    0.3 mm larger in diameter than the shaft. [Allied's Slide Tubing Finder](https://www.alliedsupplycorp.com/home/page/tech-tools-widgets)
-   lists 0.578 inch stocking OD for the 42/42B. Add twice the gap and
-   wall to get 15.3812 mm outer OD. Two [reported clear gaps](https://trombonechat.com/viewtopic.php?t=18492)
+   lists an outside diameter of 0.578 inches for the 42/42B stocking,
+   the wider section at the end of the inner tube. Allowing for the gap and
+   wall on each side gives the outer tube a diameter of 15.3812 mm. Two [reported clear gaps](https://trombonechat.com/viewtopic.php?t=18492)
    of 88 and 93 mm for Bach 42 slides give 106 mm center pitch after
-   averaging, adding one OD and rounding. These approximate dimensions
+   averaging, adding one outer tube diameter and rounding. These approximate dimensions
    describe the guide and collision radii. Capsules are solid proxies,
    with self-contact disabled and ideal axial guidance.
 4. [Ekdahl, KTH, printed p. 24](https://www.mech.kth.se/thesis/2001/lic/lic_2001_gitte_ekdahl.pdf#page=30)
@@ -85,7 +86,7 @@ study's 737 g value does not identify the bare moving outer slide.
 Approximate oil shear with two partially wetted cylindrical bearings.
 For [Bach slide oil](https://connselmer.com/accessories/lubricants/bach-synthetic-plus-slide-oil-bso1zsg)
 at 13.5 cSt, assumed 800 kg/m³ and 50% effective coverage, use
-c = 2π × stocking OD × wetted length × dynamic viscosity / radial gap,
+c = 2π × stocking outside diameter × wetted length × dynamic viscosity / radial gap,
 about 0.498 N·s/m. Damping and friction are held fixed through travel
 and orientation. Actual wetting, side loads, misalignment, air pressure,
 rotational play, friction transitions and viscous forces need measurement.

@@ -11,7 +11,7 @@ Five instruments offer [additional keys and linked tone holes](../full_keys.md).
 
 The main shaft runs along local +X from its head joint. Front fingers press
 in −Z and the left thumb presses in +Z. Positions are in metres, forces in
-newtons and angles in radians in MJCF. The catalog uses mm, g and gram-force.
+newtons and angles in radians in the MuJoCo XML files. The catalog uses mm, g and gram-force.
 
 On the low clarinets and the saxophone the neck curves back past the thumb,
 toward −Z, and the bell opens on the finger side, toward +Z. The saxophone bell
