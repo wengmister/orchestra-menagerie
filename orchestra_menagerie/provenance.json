@@ -177,7 +177,7 @@
   "models": {
     "violin": {
       "family": "bowed",
-      "scope": "Four flexible strings that bend, stop on the fingerboard and touch the bow, tuned to G3 D4 A4 E5.",
+      "scope": "Four flexible strings that bend, can be pressed onto the fingerboard and touch the bow, tuned to G3 D4 A4 E5.",
       "limits": "Body shape, support surfaces and inertia are estimates. The string cores are assumed to take half the diameter, except on the E string.",
       "extra": [
         [
@@ -195,7 +195,7 @@
     },
     "viola": {
       "family": "bowed",
-      "scope": "Four flexible strings that bend, stop on the fingerboard and touch the bow, tuned to C3 G3 D4 A4.",
+      "scope": "Four flexible strings that bend, can be pressed onto the fingerboard and touch the bow, tuned to C3 G3 D4 A4.",
       "limits": "Body shape, support surfaces and inertia are estimates. The string cores are assumed to take half the diameter.",
       "extra": [
         [
@@ -219,7 +219,7 @@
     },
     "cello": {
       "family": "bowed",
-      "scope": "Four flexible strings that bend, stop on the fingerboard and touch the bow, tuned to C2 G2 D3 A3.",
+      "scope": "Four flexible strings that bend, can be pressed onto the fingerboard and touch the bow, tuned to C2 G2 D3 A3.",
       "limits": "Body shape, endpin and inertia are estimates. The string cores are assumed to take half the diameter.",
       "extra": [
         [
@@ -240,7 +240,7 @@
     },
     "double_bass": {
       "family": "bowed",
-      "scope": "Four flexible strings that bend, stop on the fingerboard and touch the bow, tuned to E1 A1 D2 G2.",
+      "scope": "Four flexible strings that bend, can be pressed onto the fingerboard and touch the bow, tuned to E1 A1 D2 G2.",
       "limits": "Body shape, endpin and inertia are estimates. The string cores are assumed to take half the diameter.",
       "extra": [
         [
@@ -261,7 +261,7 @@
     },
     "violin_bow": {
       "family": "bow",
-      "scope": "A rigid violin bow with the measured mass, balance point and swing weight of one real bow.",
+      "scope": "A rigid violin bow with the measured mass, balance point and swing weight (moment of inertia) of one laboratory bow with test masses attached.",
       "limits": "The stick and hair do not bend. Rotation about the long axis is an estimate. The stick and hair lengths come from a different bow than the mass and balance.",
       "extra": [
         [
@@ -301,7 +301,7 @@
     "viola_bow": {
       "family": "bow",
       "scope": "A rigid viola bow with a typical mass and balance point.",
-      "limits": "The stick and hair do not bend. No measurement of this kind of bow was found, so the swing weight is scaled from the violin bow and could be off by about 15%. The balance point is a recommended value, not a measurement of one bow.",
+      "limits": "The stick and hair do not bend. No measurement of this kind of bow was found, so the swing weight (moment of inertia) is scaled from the violin bow and could be off by about 15%. The balance point is a recommended value, not a measurement of one bow.",
       "extra": [
         [
           "published",
@@ -360,7 +360,7 @@
     "cello_bow": {
       "family": "bow",
       "scope": "A rigid cello bow with the mass, length and balance point of one real bow.",
-      "limits": "The stick and hair do not bend. No measurement of this kind of bow was found, so the swing weight is scaled from the violin bow and could be off by about 15%.",
+      "limits": "The stick and hair do not bend. No measurement of this kind of bow was found, so the swing weight (moment of inertia) is scaled from the violin bow and could be off by about 15%.",
       "extra": [
         [
           "published",
@@ -417,7 +417,7 @@
     "double_bass_bow": {
       "family": "bow",
       "scope": "A rigid French-style double bass bow with typical mass, length and balance point.",
-      "limits": "The stick and hair do not bend. No measurement of this kind of bow was found, so the swing weight is scaled from the violin bow and could be off by about 15%. Bass bows vary more than the others, and German-style bows have a different frog and grip.",
+      "limits": "The stick and hair do not bend. No measurement of this kind of bow was found, so the swing weight (moment of inertia) is scaled from the violin bow and could be off by about 15%. Bass bows vary more than the others, and German-style bows have a different frog and grip.",
       "extra": [
         [
           "derived",
@@ -468,7 +468,7 @@
     },
     "french_horn": {
       "family": "rotary",
-      "scope": "A double horn in F and B-flat with three finger levers, a thumb change lever and four rotors linked to them. The right hand can enter the bell.",
+      "scope": "A double horn in F and B-flat with three finger levers, a thumb lever that switches between F and B-flat, and four rotors linked to them. The right hand can enter the bell.",
       "limits": "The outline follows a Yamaha YHR-567GDB, but the rotor sizes are Conn parts. The levers are too light: published measurements on another horn need about three times the force at rest and at full travel. Thumb lever layout, inertia and damping are estimates.",
       "extra": [],
       "ranges": {
@@ -508,7 +508,7 @@
     },
     "trombone": {
       "family": "slide",
-      "scope": "A tenor trombone with a freely sliding outer handslide and a rotary F attachment.",
+      "scope": "A tenor trombone with a freely sliding outer handslide and a thumb-operated valve (F attachment) that lowers the pitch.",
       "limits": "Dimensions and masses follow a historical Bach 42B catalog. Slide friction is an estimate, and a stop keeps the slide from coming off. The trigger mechanism is borrowed from the horn model.",
       "extra": [
         [
@@ -556,8 +556,8 @@
     },
     "bass_trombone": {
       "family": "slide",
-      "scope": "A bass trombone with a freely sliding outer handslide and two independent rotor paddles in F and G-flat.",
-      "limits": "Bore and bell follow a Bach 50B3. Total mass is the middle of a published range, the slide reach comes from the tenor, and both paddle mechanisms are borrowed from the horn model.",
+      "scope": "A bass trombone with a freely sliding outer handslide and two independent thumb-operated valves in F and G-flat.",
+      "limits": "Bore and bell follow a Bach 50B3. Total mass is the middle of a published range, the slide reach comes from the tenor, and both valve mechanisms are borrowed from the horn model.",
       "extra": [
         [
           "derived",
@@ -959,7 +959,7 @@
     "piano": {
       "family": "keyboard",
       "scope": "An 88-key concert grand. Every key throws its own hammer, and three pedals move.",
-      "limits": "The hammer stays linked to its key: there is no escapement, repetition or rebound, and the strings do not move. Every key has the same inertia, taken from one measured key. The pedals act on nothing in the model.",
+      "limits": "The hammer stays linked to its key: it is not released before the string (escapement) and does not rebound, and the strings do not move. Every key has the same inertia, taken from one measured key. The pedals act on nothing in the model.",
       "extra": [
         [
           "published",
@@ -1485,7 +1485,7 @@
     "saxophone": {
       "family": "woodwind",
       "scope": "Six front keys for the fingers and one rear key for the left thumb. Each key has its own spring, pad and stop.",
-      "limits": "Pad openings and forces follow a Yamaha service manual. Linked G and octave keys are left out. The neck and bow are estimates. Seven keys cannot play every chromatic fingering.",
+      "limits": "Pad openings and forces follow a Yamaha service manual. Linked G and octave keys are left out. The neck and the bottom bend are estimates. Seven keys cannot play every chromatic fingering.",
       "extra": [
         [
           "reported",

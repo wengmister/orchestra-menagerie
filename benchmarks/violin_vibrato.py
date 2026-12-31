@@ -78,7 +78,7 @@ CASES = {
 
 def rig(g, *, spec=None):
     """Three independent sprung contact elements on a common moving support."""
-    # Only the two historical controls turn off longitudinal motion.
+    # Only the transverse and legacy cases turn off longitudinal motion.
     if spec is None:
         spec = (om.get("violin").spec() if g.rigidity else
                 mj.MjSpec.from_string(xml("violin", longitudinal=False)))

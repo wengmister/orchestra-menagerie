@@ -1,4 +1,4 @@
-# Violin transfer
+# Comparing the violin string models
 
 The **intermediate violin** uses fewer points per string than the full model.
 The benchmark pairs it with a fingertip whose contact settings apply only to the string.
@@ -7,7 +7,7 @@ onset of sustained sliding within 2.2 ms of the full violin on MuJoCo 4.0.1 and 
 It still exaggerates longitudinal motion during rolling and takes longer to settle
 after a fast stroke. Check these effects and impacts on the full violin.
 
-The reference here is the simulated catalog violin. These tests replay prescribed finger
+The [glossary](glossary.md#strings-and-bows) explains the violin terms. The reference here is the simulated catalog violin. These tests replay prescribed finger
 movements to measure the response of the string model.
 
 | Violin | Physics step | String coordinates | Use |
@@ -33,8 +33,8 @@ The last command runs all gestures and rigid probes. Allow several minutes per f
 Use `--case roll`, `slide`, `offset` or `probes` to select one. The
 [benchmark](../benchmarks/violin_transfer.py) writes JSON summaries and, for each gesture,
 a sensor CSV, pitch CSV and normalized WAV per model. Use separate output folders for different
-engines and record the Git revision. Include `full` in `--models` for signed trace errors.
-Add `original` to compare the intermediate violin with the previous fingertip settings.
+MuJoCo versions and record the Git revision. Include `full` in `--models` for signed trace errors.
+Add `original` to also run the intermediate violin with the full violin's fingertip settings.
 For example, use `--case slide --models full original intermediate`.
 
 ```python
@@ -72,34 +72,41 @@ The class supplies the test pad's collision masks (8 and 2), friction (0.75, 0.0
 Use separate contacts for the flanks that press the board. The class alone does
 not create the [test probe and skin springs](vibrato.md).
 
-The pad's higher priority overrides the flex's contact settings. With the original
-`solref="0.00015 1"` and `solimp="0.99 0.999 0.0001 0.5 2"`, the reduced model often
+The pad's higher priority overrides the flex's contact settings. With the full violin's
+`solref="0.00015 1"` and `solimp="0.99 0.999 0.0001 0.5 2"`, the intermediate model often
 held the string too long, then jumped and briefly lost contact. At a 0.2 ms step,
 `solref="0.0019 0.28"` and `solimp="0.97 0.999 0.0001 0.5 2"` spread the response
 over more steps and let the surface creep as the shear builds. These are numerical
 settings chosen using the sweep and vibrato gestures. All trials use the same
 finger geometry, skin springs, friction and commanded motion for a given gesture.
-One setting covers all loads, speeds and both engines. The bow, rigid probes,
-board contacts, full and training models retain their previous settings.
+One setting covers all loads, all speeds and both MuJoCo versions. The bow, the rigid probes,
+the board contacts and the full and training models do not use it.
 
 ## Sliding and reversing
 
-The [slip benchmark](../benchmarks/violin_slip.py) compares the full violin, the
-original intermediate and the revised intermediate at 5 kHz. The A string is
-pressed for 200 ms before the backing travels 5.4 mm toward the bridge, rests
+The [slip benchmark](../benchmarks/violin_slip.py) samples three violins at 5 kHz. They are the
+full violin, the intermediate violin with `violin_string_pad`, and the intermediate violin with the
+full violin's pad settings. The last one shows what the pad settings contribute.
+
+The fingertip hangs on springs from a moving [support](vibrato.md#what-moves). It presses the
+A string for 200 ms before the support travels 5.4 mm toward the bridge, rests
 for 60 ms, travels 10.8 mm toward the nut and rests again. Each leg has 5 ms
-acceleration and braking ramps. The backing stays level with zero commanded
+acceleration and braking ramps. The support stays level with zero commanded
 rotation. The pad can still roll on its springs.
 
 Use `--case sweep` for all nine combinations of 1.95, 2.35 and 2.65 mm equivalent
-preload depth with 30, 60 and 120 mm/s backing speed. Full-model mean normal
+preload depth with 30, 60 and 120 mm/s support speed. Full-model mean normal
 loads ranged from 2.28 to 2.96 N. Depth sets the press command, and the measured
 force varies with motion. Contact area and pressure in pascals are unknown.
 Use `--case check` for two pairs held back during calibration, 2.15 mm at
 45 mm/s and 2.50 mm at 90 mm/s. The default runs both groups and writes a
 JSON report per group plus named NumPy sensor arrays for each trial.
 
-| Sweep, MuJoCo 4.0.1 | Full | Original | Intermediate |
+In the table, near-stick duration is the longest time the finger stays almost still during a
+stroke. Sustained onset is the moment when steady sliding starts. See the
+[exact definitions](#reading-the-slip-report).
+
+| Sweep, MuJoCo 4.0.1 | Full | Intermediate, full violin's pad | Intermediate |
 | --- | ---: | ---: | ---: |
 | Lowest loaded fraction in any trial | 100% | 97.81% | 100% |
 | Highest observed slip speed (mm/s) | 148 | 1,010 | 141 |
@@ -111,16 +118,17 @@ JSON report per group plus named NumPy sensor arrays for each trial.
 | Sustained onset error, matched legs only (ms) | — | 10.70 | 0.70 |
 
 At 2.35 mm and 30 mm/s the longest nearly stationary interval on the return
-stroke lasted 18.8 ms in full, 189.4 ms originally and 19.0 ms after calibration.
-Across the sweep the revised interval was within 1.8 ms on reversal. The initial
+stroke lasted 18.8 ms on the full violin and 19.0 ms on the intermediate one. With the full
+violin's pad settings the intermediate violin held for 189.4 ms.
+Across the sweep the intermediate interval was within 1.8 ms on reversal. The initial
 grip was harder to reproduce, with errors up to 6 ms. The finger also took up to
 2.8 ms longer to return to slow creep after a stop. Very brief spikes in the full
 model can still be absent in the intermediate trace.
 
 On MuJoCo 4.2.0 the sweep gave 0.79 mm/s signed velocity error, 0.020 N string
-shear error and 0.72 ms mean onset error for the revised pad. Both engines found
+shear error and 0.72 ms mean onset error for the intermediate violin. Both versions found
 all four onsets in the **held-out trials** within 1 ms. Mean velocity error there
-was 0.91 mm/s on 4.0.1 and 0.71 mm/s on 4.2.0. All revised trials stayed loaded.
+was 0.91 mm/s on 4.0.1 and 0.71 mm/s on 4.2.0. On the intermediate violin the finger stayed loaded in every trial.
 
 ### Reading the slip report
 
@@ -173,12 +181,9 @@ With just the benchmark process at Windows Above Normal priority, mean work was
 per 1,040. The worst finish was 40.91 ms. The benchmark leaves process priority
 unchanged by default.
 
-To separate computing cost from waiting, we also measured the simulation thread's
-CPU time around each unpaced pass with `time.thread_time()`. For each gesture
-we ran original, revised, revised, original with two seconds of held motion.
-Across roll and slide the mean CPU time per block changed from 6.25 to 5.92 ms
-on 4.0.1 and from 5.27 to 5.53 ms on 4.2.0. The small differences went in
-opposite directions.
+The pad settings do not change the computing cost in a consistent way. Across roll and slide, the
+simulation thread used 5.92 ms of CPU time per block with `violin_string_pad` and 6.25 ms with
+the full violin's pad settings on 4.0.1. On 4.2.0 it used 5.53 and 5.27 ms.
 
 These runs show enough average throughput for one fixed violin with a compliant
 fingertip and prescribed audio bow. **A 10 ms deadline was unreliable under load.**
@@ -187,7 +192,7 @@ without sound.
 Test your own scene with any added hands or physical bow. See the separate
 [orchestra timings](performance.md) for simultaneous instruments.
 
-## What changed in the strings
+## How the intermediate strings are built
 
 Merging adjacent intervals reduces each string from 28 spans to 12.
 The retained nodes are 0, 1, 4, 6, 8, 9, 10, 12, 14, 19, 24, 25 and 28.
@@ -200,7 +205,7 @@ straight-string stiffness estimate is `k = (1/a + 1/b) S`. Use tension for trans
 motion and axial rigidity for longitudinal motion. The armature is
 `max(0, factor × dt² × k − node mass)`. The factor is 2 for transverse motion at the two
 bow stations and 1 elsewhere. Span damping is `0.25 × dt × S / span length`, in addition
-to the original flex edge damping. Flex contact uses a 0.5 ms time constant and impedance
+to the full model's flex edge damping. Flex contact uses a 0.5 ms time constant and impedance
 0.994. Increasing it to 0.996 halved the G string's sampled contact time under the
 sliding rigid tip at quarter length. We chose the grid, inertia and contact parameters using the roll,
 sliding probes and bow tests. They change transients and make the mechanical modes
@@ -208,18 +213,18 @@ unsuitable for synthesizing pitch.
 
 ## Finger motion and sound
 
-The [vibrato rig](vibrato.md) holds the violin fixed and rolls a compliant fingertip on
-the A string. Only the backing trajectory is prescribed. `slide` removes rotation and
+The [vibrato rig](vibrato.md#what-moves) holds the violin fixed and rolls a compliant fingertip on
+the A string. Only the motion of its support is prescribed. `slide` removes rotation and
 `offset` moves the centre 2 mm toward the bridge. Each trial begins with 400 ms of setup
 motion followed by two seconds of scoring. The full and intermediate violins use the same
-0.2 ms backing and spring updates. Training uses its native 1 ms step and update.
+0.2 ms support and spring updates. Training uses its native 1 ms step and update.
 `training_matched` steps and updates at 0.2 ms, keeping the training springs, contacts
 and implicitfast integrator. This control matches the clocks only.
 
 At 1 kHz the rig reads force and position and streams the same continuous bow stroke
 through the [audio solver](audio.md#bowed-strings). The flexible strings use the
 stretch-corrected sound stop. Training uses the measured contact location directly.
-Only the central pad touches the stopped capsule. The flanks touch the board. The training
+Only the central pad touches the string. The flanks touch the board. The training
 joint limit supplies no mesh reaction and the string cannot stretch, so the report omits
 total board force and bridge tension for training.
 
@@ -227,20 +232,21 @@ The table uses MuJoCo 4.0.1. String shear is tangential force along the string. 
 includes all fingertip contacts projected toward the bridge. Each force column gives twice
 the fitted amplitude at 5.2 Hz. Errors are root mean square differences of the **signed**
 1 kHz samples from full, including lost contacts, without shifting the traces. Slip is mean
-absolute axial surface speed during contact. Width and rate come from the waveform.
+absolute axial surface speed during contact. Width and rate come from the waveform. Rows marked
+"full pad" use the intermediate violin with the full violin's pad settings.
 
 | Gesture and model | String (N) | Tip (N) | String / tip error (N) | Slip (mm/s) | Contact | Width (cents) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Roll, full | 0.917 | 1.943 | — | 1.42 | 100% | 41.47 |
-| Roll, original | 0.912 | 1.947 | 0.019 / 0.014 | 0.45 | 100% | 41.00 |
+| Roll, intermediate, full pad | 0.912 | 1.947 | 0.019 / 0.014 | 0.45 | 100% | 41.00 |
 | Roll, intermediate | 0.930 | 1.961 | 0.027 / 0.010 | 1.34 | 100% | 41.36 |
 | Roll, training | 0.965 | 1.955 | 0.083 / 0.116 | 13.79 | 100% | 41.81 |
 | Roll, matched training | 0.962 | 1.939 | 0.036 / 0.009 | 0.51 | 100% | — |
 | Offset, full | 0.977 | 1.935 | — | 1.30 | 100% | 41.70 |
-| Offset, original | 0.962 | 1.941 | 0.050 / 0.043 | 0.41 | 100% | 42.90 |
+| Offset, intermediate, full pad | 0.962 | 1.941 | 0.050 / 0.043 | 0.41 | 100% | 42.90 |
 | Offset, intermediate | 0.996 | 1.957 | 0.027 / 0.013 | 1.36 | 100% | 41.98 |
 | Slide, full | 4.602 | 6.143 | — | 9.64 | 100% | 10.98 |
-| Slide, original | 4.634 | 5.918 | 0.237 / 0.377 | 0.95 | 99.9% | 6.61 |
+| Slide, intermediate, full pad | 4.634 | 5.918 | 0.237 / 0.377 | 0.95 | 99.9% | 6.61 |
 | Slide, intermediate | 4.607 | 5.942 | 0.026 / 0.268 | 9.73 | 100% | 11.13 |
 | Slide, training | 0.327 | 0.354 | 1.648 / 2.184 | 124.87 | 87.8% | — |
 | Slide, matched training | 4.576 | 5.879 | 0.177 / 0.334 | 7.71 | 99.65% | 7.01 |
@@ -254,13 +260,15 @@ even though longitudinal displacement stayed zero.
 
 In the roll the intermediate board carried 2.18 N on average against 2.19 N in full.
 Median peak-to-peak board shear was 1.81 N in both and downward swing was 0.431
-versus 0.446 N. Rolling string shear error increased from 0.019 to 0.027 N as sliding
-error fell from 0.237 to 0.026 N. At quarter length, axial travel increased from
-5.29 to 7.79 µm peak to peak against 4.46 µm in full.
-With **MuJoCo 4.2.0**, it increased from 8.91 to 10.37 µm against 5.03 µm in full.
-Vertex contacts are merged differently in that engine. Rolling shear still agreed
-within 2%, but roll width fell from 40.72 to 39.36 cents against 40.96 cents in full.
-Use one engine for both sides of a comparison.
+versus 0.446 N.
+
+Compared with the full violin's pad settings, `violin_string_pad` lowers the string shear error in
+sliding from 0.237 to 0.026 N and raises it in rolling from 0.019 to 0.027 N. It also raises the
+axial travel at quarter length from 5.29 to 7.79 µm peak to peak, against 4.46 µm in full.
+With **MuJoCo 4.2.0**, which merges vertex contacts differently, that travel rises from 8.91 to
+10.37 µm against 5.03 µm in full. Rolling shear still agrees within 2%, but the roll width is
+39.36 cents instead of 40.72, against 40.96 cents in full.
+Use one MuJoCo version for both sides of a comparison.
 
 ## Independent contact checks
 
@@ -288,7 +296,7 @@ had a root mean square of 41–49 µm, compared with 5–30 µm in the full mode
 
 The separate physical bow test uses `benchmarks.training_strings.play("violin", i, n,
 training=False, intermediate=True)` for each string at two and seven semitones. Both
-engines held the string on the board throughout the scored interval. The mean hair
+MuJoCo versions held the string on the board throughout the scored interval. The mean hair
 force was 0.91–0.98 N, but contact lasted only 57.9–68.6% of the interval, compared with
 [94–99% in full](training_strings.md#agreement-with-the-full-strings). A 2.5× press,
 a 5 mm drop and their combination kept the hair above the strings. The combined test

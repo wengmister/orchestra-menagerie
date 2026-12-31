@@ -7,7 +7,7 @@ Requires MuJoCo 4.0.1 or later.
 </p>
 
 A bass trombone with a freely sliding outer handslide and two independent
-rotor paddles in F and G-flat.
+thumb-operated valves in F and G-flat.
 
 | Mass | Moving coordinates | Time step |
 | --- | --- | --- |
@@ -29,7 +29,7 @@ Joints `rotor0` to `rotor1` turn from 0 to π/2 rad.
 ## Sources and limits
 
 Bore and bell follow a Bach 50B3. Total mass is the middle of a published
-range, the slide reach comes from the tenor, and both paddle mechanisms are
+range, the slide reach comes from the tenor, and both valve mechanisms are
 borrowed from the horn model.
 
 See [how the model was built](../../docs/modeling/trombones.md) for dimensions, forces and sources.

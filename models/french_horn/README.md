@@ -6,8 +6,9 @@ Requires MuJoCo 4.0.1 or later.
   <img src="french_horn.png" width="500" alt="French horn">
 </p>
 
-A double horn in F and B-flat with three finger levers, a thumb change lever
-and four rotors linked to them. The right hand can enter the bell.
+A double horn in F and B-flat with three finger levers, a thumb lever that
+switches between F and B-flat, and four rotors linked to them. The right hand
+can enter the bell.
 
 | Mass | Moving coordinates | Time step |
 | --- | --- | --- |
@@ -23,8 +24,8 @@ python -m mujoco.viewer --mjcf scene.xml
 ```
 
 Press the sites `button0` to `button3`. Joints `rotor0` to `rotor3` turn from
-0 to π/2 rad. The fourth lever is the thumb change between the F and B-flat
-sides.
+0 to π/2 rad. The fourth lever, for the thumb, switches between the F and
+B-flat tubing.
 
 ## Sources and limits
 

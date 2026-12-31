@@ -24,7 +24,8 @@ python -m mujoco.viewer --mjcf scene.xml
 
 Press the sites `button0` to `button5` with the index, middle and ring fingers
 of the left and then the right hand. The left thumb presses `button6`, which
-opens the register vent. Joints `key0` to `key6` report the travel in rad.
+opens the register vent, a small hole that shifts the instrument to its upper
+range. Joints `key0` to `key6` report the travel in rad.
 
 ## Sources and limits
 

@@ -76,11 +76,11 @@ def handles(name):
     p = MODELS[name]
     family = p["family"]
     if family == "bowed":
-        return (f"Strings 0 to 3 run from low to high over a {p['scale_mm']} mm scale. Sites "
+        return (f"Strings 0 to 3 run from low to high. The vibrating part is {p['scale_mm']} mm long. Sites "
                 "`string0_nut` and `string0_bridge`, and their counterparts on the other strings, "
-                "mark the ends. Each string bends and stretches under contact. Read "
-                "`string0_14_along` for midpoint motion toward the bridge and "
-                "`string0_span_27` for the last span's length. Each string is a flex, so read "
+                "mark its ends. Each string bends and stretches under contact. Read "
+                "joint `string0_14_along` for midpoint motion toward the bridge and "
+                "tendon `string0_span_27` for the last span's length. Each string is a flex, so read "
                 "`contact.flex` rather than "
                 "`contact.geom` on its side of a contact.")
     if family == "bow":
@@ -101,11 +101,12 @@ def handles(name):
         text = (f"Press the sites `button0` to `button{count-1}`. " if count > 1 else "Press the site `button0`. ")
         text += f"Joints {rotors} turn from 0 to π/2 rad."
         if family == "rotary":
-            return text+" The fourth lever is the thumb change between the F and B-flat sides."
+            return text+" The fourth lever, for the thumb, switches between the F and B-flat tubing."
         return (f"Hold the fixed brace at `support` and move the handslide at `grip`. Joint `slide` "
                 f"extends from 0 to {p['travel_mm']*.001:g} m. ")+text
     if family == "woodwind":
-        thumb = "closes the thumb hole" if name in ("flute", "piccolo") else "opens the register vent"
+        thumb = "closes the thumb hole" if name in ("flute", "piccolo") else ("opens the register "
+                 "vent, a small hole that shifts the instrument to its upper range")
         return ("Press the sites `button0` to `button5` with the index, middle and ring fingers of the "
                 f"left and then the right hand. The left thumb presses `button6`, which {thumb}. "
                 "Joints `key0` to `key6` report the travel in rad.")

@@ -6,8 +6,8 @@ Requires MuJoCo 4.0.1 or later.
   <img src="violin_bow.png" width="500" alt="Violin bow">
 </p>
 
-A rigid violin bow with the measured mass, balance point and swing weight of
-one real bow.
+A rigid violin bow with the measured mass, balance point and swing weight
+(moment of inertia) of one laboratory bow with test masses attached.
 
 | Mass | Moving coordinates | Time step |
 | --- | --- | --- |

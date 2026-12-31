@@ -29,9 +29,10 @@ Each key throws a hammer, tracked by the sites `hammer21_crown` to
 
 ## Sources and limits
 
-The hammer stays linked to its key: there is no escapement, repetition or
-rebound, and the strings do not move. Every key has the same inertia, taken
-from one measured key. The pedals act on nothing in the model.
+The hammer stays linked to its key: it is not released before the string
+(escapement) and does not rebound, and the strings do not move. Every key has
+the same inertia, taken from one measured key. The pedals act on nothing in
+the model.
 
 See [how the model was built](../../docs/modeling/keyboards.md) for dimensions, forces and sources.
 

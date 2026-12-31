@@ -14,17 +14,11 @@ Switch demos in the header. Both use browser adaptations of the 0.2.0 models.
 The quartet uses rigid cello strings for contact. Studio uses simplified strings and
 seven-key woodwinds. [Demo source and setup](https://github.com/wengmister/orchestra-concert)
 
-[Models](#models) · [Simulation](docs/mechanics.md) · [Sound](docs/audio.md) · [Performance](docs/performance.md) · [Validation](docs/validation.md) · [Contributing](CONTRIBUTING.md)
-
-**Upgrading from 0.1.0?** Rebuild the native solvers and recreate saved states for
-[bowed strings](docs/mechanics.md#upgrading-bowed-strings) and the
-[trumpet](docs/modeling/piston_valves.md#third-valve-slide).
-Read each model’s `opt.timestep`. Check [new contacts and part names](docs/contact.md#names-that-changed)
-before reusing a grip, and adjust [tuba mouth supports](docs/modeling/piston_valves.md#direction-of-the-tuba-mouthpiece).
+[Models](#models) · [Simulation](docs/mechanics.md) · [Sound](docs/audio.md) · [Performance](docs/performance.md) · [Validation](docs/validation.md) · [Glossary](docs/glossary.md) · [Contributing](CONTRIBUTING.md)
 
 ## Get started
 
-The Python package requires Python 3.10 or later and MuJoCo 4.0.1 or later in the 4.x series.
+The Python package requires Python 3.11 or later and MuJoCo 4.0.1 or later in the 4.x series.
 Each [model folder](models) also works on its own. To try the trumpet, open its preview in MuJoCo.
 
 ```sh
@@ -36,6 +30,7 @@ python -m mujoco.viewer --mjcf models/trumpet/scene.xml
 
 The preview turns gravity off. Use `trumpet.xml` for a free instrument that a hand or stand must support.
 Each model’s README lists where to make contact and which joints to read.
+The [glossary](docs/glossary.md) explains music terms such as nut, bridge and register.
 
 For the Python interface, run `pip install -e .` from the repository root.
 For [sound](docs/audio.md#play-the-trumpet), use `pip install -e ".[audio]"` and build
@@ -49,6 +44,7 @@ spec = om.get("trumpet").spec()    # Editable instrument for your scene
 ```
 
 - **Add a hand or bow.** [Compose a scene](docs/mechanics.md#compose-a-scene) and check the time step and contact settings.
+- **Plan a grip.** See [which parts a hand can touch](docs/contact.md) and what they are called.
 - **Choose a string model.** Compare [full, intermediate and training strings](docs/mechanics.md#choosing-bowed-strings) for violin, viola, cello and double bass.
 - **Explore woodwind keywork.** Generate the [full-key variant](docs/full_keys.md) for five instruments.
 - **Study finger slip and vibrato.** [Replay the same gesture](docs/violin_transfer.md) on full, intermediate and training strings.

@@ -6,8 +6,8 @@ Requires MuJoCo 4.0.1 or later.
   <img src="trombone.png" width="500" alt="Tenor trombone">
 </p>
 
-A tenor trombone with a freely sliding outer handslide and a rotary F
-attachment.
+A tenor trombone with a freely sliding outer handslide and a thumb-operated
+valve (F attachment) that lowers the pitch.
 
 | Mass | Moving coordinates | Time step |
 | --- | --- | --- |

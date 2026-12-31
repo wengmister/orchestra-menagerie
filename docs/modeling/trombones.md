@@ -1,13 +1,16 @@
 # Trombones
 
+This page records where the numbers in the models come from, and the choices we made. You do not
+need it to use the models. The [glossary](../glossary.md#brass) explains the instrument terms.
+
 Hold the fixed brace at `support` and move the outer slide at `grip`. The tenor model has one
-trigger and the bass model has two. The slide moves along the X axis.
+trigger, a thumb lever that turns a rotor and opens extra tubing. The bass model has two. The slide moves along the X axis.
 
 ## B♭/F/G♭ bass
 
 The [Bach 50B3](https://connselmer.eu/products/bach-50b3-bass-trombone/)
-sets the 0.562 inch bore, 9½ inch bell, closed F wrap and two independent
-rotors. Use the 0.592 inch stocking from the [Allied 50/50B B220
+sets the 0.562 inch bore, 9½ inch bell, compact (closed) F tubing and two independent
+rotors. Use the 0.592 inch stocking, the thicker end of the inner slide tube, from the [Allied 50/50B B220
 entry](https://www.alliedsupplycorp.com/home/page/tech-tools-widgets)
 and a [1½G cup](https://shop.marshallmusic.com/p-2786-bach-bass-trombone-mouthpiece-1-1-2g.aspx)
 of 27 mm. Use the tenor mouthpiece’s outer rim diameter and mass as estimates.
@@ -15,11 +18,11 @@ The [IfM survey, Table 1](https://www.ifm-zwota.de/leichtb.pdf#page=1)
 gives 2.2–2.6 kg. Assign the midpoint to the assembly excluding mouthpiece.
 The survey does not establish mouthpiece inclusion or model identity.
 
-Retain the same closed length, rear crook, grip and stroke as the B♭ tenor
+Retain the same closed length, rear U-bend, grip and stroke as the B♭ tenor
 below. Estimate the heavier moving assembly by adding the difference in
 tube wall mass to 262 g. With unchanged fittings this adds
 π × 0.25 × (0.592 − 0.578) × 25.4 × (1400 + 53π) × 0.00853 g,
-giving 266 g after rounding. Both paddles use the provisional tenor
+giving 266 g after rounding. Both thumb levers (paddles) use the provisional tenor
 action. The second linkage and loop are schematic. Measured bass travel, slide inertia,
 trigger forces and drag are still missing.
 

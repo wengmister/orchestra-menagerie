@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Require Python 3.11, the oldest version that MuJoCo 4 supports.
+- Explain music and project terms in a [glossary](docs/glossary.md) and in the guides.
+- Correct the guides on the direction of the [tuba mouthpiece](docs/modeling/piston_valves.md#direction-of-the-tuba-mouthpiece),
+  the [part names](docs/contact.md#part-names) of drums and woodwinds, the harp pedals and
+  the [listening response](docs/audio.md#recordings-behind-the-listening-response).
+
 ## 0.2.0
 
 - Hands can now touch more [instrument parts](docs/contact.md), including valve tubing,
@@ -14,9 +22,18 @@
 - Rounded bow hair edges reduce jolts when a bow tilts. The [violin preset](docs/audio.md#width-of-the-bow-contact)
   reduces bow noise. [Snare wires](docs/modeling/percussion.md#snare-strainer) now rest against the lower head.
 
-**Upgrading from 0.1.0** — Rebuild with `python -m orchestra_menagerie.build`.
-Recreate trumpet and [bowed-string states and loads](docs/mechanics.md#upgrading-bowed-strings),
-use each model's `opt.timestep`, and recheck grips and tuba mouth supports.
+### Upgrading from 0.1.0
+
+- Rebuild the native solvers with `python -m orchestra_menagerie.build`.
+- Recreate saved states and loads of the bowed instruments. Each has 324 string coordinates
+  instead of 216, because the strings also move lengthwise. Look up joints by name.
+- Recreate saved states and loads of the trumpet. The joint `slide` follows its three valves.
+- Read `opt.timestep` from each model. The bowed instruments no longer all step at 6.25 µs.
+- Recheck grips. Many parts that were only drawn now have contact, a [name](docs/contact.md#part-names)
+  and group 0 instead of 2. On the violin, viola, cello and double bass, `body0` to `body8`
+  replace `upper`, `waist` and `lower`.
+- Move supports that hold the tuba at the mouth. The mouthpiece now opens toward +Y, and its
+  site moved from (355, −110, −90) to (355, −35, −105) mm.
 
 ## 0.1.0
 
@@ -32,7 +49,7 @@ Initial development version.
 
 - 28 passive instruments and four bows, each with a standalone MuJoCo model and a preview scene.
 - A Python loader, editable model specifications and a generator for custom variants.
-- Continuous, sample-free synthesis with native and listening responses for all 28 instruments.
+- Continuous, sample-free synthesis for all 28 instruments, with a listening response for all but the glockenspiel.
 - An optional CPU solver for independent instrument simulations.
 - Parameter sources, documented assumptions and tests for the mechanisms, audio and packaging.
 

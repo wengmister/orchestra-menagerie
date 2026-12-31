@@ -98,7 +98,7 @@ implements the chosen stiffness. Only the violin uses published extension rates.
 The [free vibration test](../tests/test_strings.py) checks the fundamental of
 each open string within 0.5% of its target. The [measurement code](../tests/string_rig.py)
 tracks string motion directly, before audio synthesis. On the same two versions,
-the largest error across these 16 strings was 0.31 cents.
+the largest error across these 16 strings was 0.31 cents. A cent is 1/100 of a semitone.
 
 For the violin bow, [moving known weights](modeling/bowed_strings.md#moving-added-masses-on-the-violin-bow)
 reproduced the reported balance point within 1.1 mm in four additional configurations.
@@ -114,8 +114,9 @@ for any instrument. The noise of the violin bow has been
 [compared with four collections of recordings](audio.md#width-of-the-bow-contact). Its 2 mm contact
 is a workaround for rigid bow hair.
 
-The [listening response](audio.md#recordings-behind-the-listening-response) uses curves
-fitted to recordings. Playback synthesizes the sound from the player's inputs. Record the
+The [listening response](audio.md#recordings-behind-the-listening-response) of most instruments
+uses curves fitted to recordings. The violin's was designed by ear, the contrabass clarinet's is an
+estimate, and the glockenspiel has none. Playback synthesizes the sound from the player's inputs. Record the
 response setting when comparing audio across experiments.
 
 ## Where the parameters come from
