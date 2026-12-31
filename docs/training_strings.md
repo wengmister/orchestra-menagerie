@@ -2,12 +2,13 @@
 
 The full models of the violin, viola, cello and double bass use steps of 1 to 6.25 µs.
 The training variant uses two sprung pieces per string and steps at 1 ms. It supports
-contact with a finger and bow. See the [limits](#limits) before transferring a result
+contact with a finger and bow. The [glossary](glossary.md#strings-and-bows) explains the music
+terms. See the [limits](#limits) before transferring a result
 to the full instrument.
 
-For longitudinal motion, [intermediate strings](mechanics.md#choosing-bowed-strings)
-keep stretch at 0.2 ms steps on all four instruments.
-The [transfer benchmark](violin_transfer.md) compares both variants with the full violin.
+If the strings have to stretch lengthwise, use the [intermediate strings](mechanics.md#choosing-bowed-strings).
+They run at 0.2 ms steps on all four instruments.
+The [string model comparison](violin_transfer.md) compares both variants with the full violin.
 
 ```sh
 python -m orchestra_menagerie.generator --training-strings --out variants          # all four
@@ -26,10 +27,12 @@ spec = mujoco.MjSpec.from_string(xml("cello", fixed=True, training_strings=True)
 | Step | 1 to 6.25 µs | 1 ms |
 | Coordinates of the strings | 324 | 16 |
 | CPU time for 10 ms, one core | 110 to 740 ms, violin slowest | 0.1 ms |
-| MuJoCo Warp, 2048 worlds | not tried | 4.2 to 4.5 million steps/s |
+| MuJoCo Warp, 2,048 parallel simulations | not tried | 4.2 to 4.5 million steps/s |
 
-Each timing has one fingertip and a guided bow on the instrument, on an Intel Core Ultra 9 285K and an
-RTX 5080. A scene with robot hands is slower.
+Each simulation includes one fingertip and a guided bow. The CPU measurements
+use an Intel Core Ultra 9 285K. MuJoCo Warp runs many independent copies on the
+GPU, here an RTX 5080. The reported rate totals the steps across all copies.
+A scene with robot hands is slower.
 
 ## How it works
 
@@ -40,7 +43,7 @@ bows only. All values come from the [catalog](../orchestra_menagerie/catalog.jso
 - **The stopped piece** covers the fingerboard and stays parallel to it. A joint limit halts it at board
   height. The force that closes the gap is nearly the same along the string, because the gap grows while
   the string gets softer. One spring therefore serves all stops. It has the mean closing force and mean
-  gap over the semitones up to the next open string, a fifth or, on the double bass, a fourth.
+  gap over the semitones up to the pitch of the next string. That is seven semitones, or five on the double bass.
 - **The bowed piece** runs from the end of the fingerboard to the bridge. Its spring has the point
   stiffness of the real string halfway along.
 - **The contact surface of the bowed piece** is hidden and thicker than the string, with its crest at the same
@@ -51,6 +54,8 @@ bows only. All values come from the [catalog](../orchestra_menagerie/catalog.jso
 
 ## Read a stopped note
 
+A finger stops a string by pressing it onto the fingerboard. This shortens the vibrating part.
+
 | Element | Meaning |
 | --- | --- |
 | Geom `string1_stopped` | Touches the finger |
@@ -58,7 +63,7 @@ bows only. All values come from the [catalog](../orchestra_menagerie/catalog.jso
 | Joint `string1_stopped_down` | At the upper end of its range when the string is on the board |
 | Stiffness × upper range of that joint | Force that closes the gap |
 
-A finger stops the note when it presses down harder than the closing force. The rest of its force is
+The string is on the board when the finger presses down harder than the closing force. The rest of its force is
 on the board. Judge every finger by its own force. The piece moves as a whole, so one firm finger
 also brings the string to the board under a light one.
 
@@ -109,7 +114,7 @@ In MuJoCo Warp 4.0.1 all four load and step. After 0.6 s of finger and bow the p
 
 ## Limits
 
-- **A string does not slip out from under a finger as a full string does.** The stopped piece is straight and
+- **A string slips out from under a finger at a different point than a full string.** The stopped piece is straight and
   stiff, while a full string bends and stretches around the fingertip. We pulled a pressing fingertip sideways
   2 semitones above the open string and noted when the string first left the board.
 

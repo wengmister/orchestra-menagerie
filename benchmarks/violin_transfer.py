@@ -151,7 +151,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--case", choices=(*CASES, "probes", "all"), default="all")
     parser.add_argument("--models", nargs="+", choices=MODELS, default=DEFAULT_MODELS,
-                        help="include original to replay the intermediate with the old pad settings")
+                        help="include original to replay the intermediate with the full violin's pad settings")
     parser.add_argument("--seconds", type=float, default=2., help="held gesture after 400 ms of setup")
     parser.add_argument("--paced", action="store_true", help="also pace the faster variants in real time")
     parser.add_argument("--out", type=Path, default=Path("build/violin-transfer"))

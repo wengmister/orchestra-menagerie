@@ -1,6 +1,8 @@
 """Non-colliding decoration for the bowed and piston models."""
 import math
 
+from .plates import carve
+
 MAPLE, EDGE, EBONY = ".57 .195 .052", ".86 .49 .17", ".09 .073 .069"
 GOLD, RIM = ".8 .48 .1", ".99 .76 .36"
 
@@ -36,28 +38,20 @@ def surface(name, rows, color, loop=False):
 
 
 def strings(layout):
-    """Skin, edges and string ends. The generator draws the scroll, pegs and tailpiece."""
-    L = layout.scale
+    """Carved top, back, sides, decoration and the string ends."""
     w = layout.neck_r
     z = layout.top-.012*layout.length
-    outline = layout.outline
-    rows = []
-    for x, y in outline:
-        r = y*L
-        a = layout.x(x)
-        back = layout.top-layout.depth
-        rows.append([(a, -r, back), (a, r, back), (a, r, z),
-                     (a, 0, layout.top), (a, -r, z)])
-    asset, trim = surface("body", rows, MAPLE, True)
-    for sign in (-1, 1):
-        for height in (z, back):
-            trim += pipe([(layout.x(x), sign*y*L, height) for x,y in outline], .004*L, EDGE)
-        soundhole = [(.856,.096),(.864,.084),(.875,.084),(.907,.103),
-                     (.999,.118),(1.05,.146),(1.05,.16),(1.042,.164)]
-        # Inlay the line into the arched top, within the body's contact surface.
-        hole = [(layout.x(x), sign*y*L, z+.003*L) for x,y in soundhole]
-        for i,(a,b) in enumerate(zip(hole,hole[1:])):
-            trim += rod(a, b, .005*L, EBONY, f"soundhole{(sign+1)//2}_{i}")
+    colors = dict(belly=".71 .335 .105", back=MAPLE, ribs=".436 .135 .042",
+                  rolled_edge=EDGE, purfling=".084 .038 .018", inlay=".895 .617 .278",
+                  lining=".053 .028 .019")
+    asset, trim = "", ""
+    for name, points, triangles in carve(layout):
+        color = colors[name.removeprefix("front_").removeprefix("rear_")]
+        vertices = vec(c for p in points for c in p)
+        faces = " ".join(str(i) for f in triangles for i in f)
+        asset += (f'<mesh name="{name}" inertia="shell" vertex="{vertices}" '
+                  f'face="{faces}"/>')
+        trim += f'<geom type="mesh" mesh="{name}" class="trim" rgba="{color} 1"/>'
     trim += rod(layout.neck_start,layout.neck_end,w,MAPLE)
     head = layout.x(1.425) - .001*layout.p["tailpiece_mm"]
     for i,(nut,bridge) in enumerate(layout.lines):

@@ -28,7 +28,7 @@ The XML files are generated. Edit [`catalog.json`](orchestra_menagerie/catalog.j
 python -m orchestra_menagerie.generator --model trumpet --render
 ```
 
-This rewrites the MJCF, scene, README and preview of that model. Add a line to its `CHANGELOG.md`.
+This rewrites the model’s MuJoCo XML file (MJCF), scene, README and preview. Add a line to its `CHANGELOG.md`.
 Write variants somewhere else with `--out`, together with `--fixed`, `--rigid-strings`,
 `--training-strings`, `--intermediate-strings`, `--full-keys`, `--plain`, `--strainer off`, `--ring X Z INNER` or `--valve-action light`.
 For [intermediate strings](docs/mechanics.md#choosing-bowed-strings), run

@@ -1,25 +1,28 @@
 # Trombones
 
+This page records where the numbers in the models come from, and the choices we made. You do not
+need it to use the models. The [glossary](../glossary.md#brass) explains the instrument terms.
+
 Hold the fixed brace at `support` and move the outer slide at `grip`. The tenor model has one
-trigger and the bass model has two. The slide moves along the X axis.
+trigger, a thumb lever that turns a rotor and opens extra tubing. The bass model has two. The slide moves along the X axis.
 
 ## B♭/F/G♭ bass
 
 The [Bach 50B3](https://connselmer.eu/products/bach-50b3-bass-trombone/)
-sets the 0.562 inch bore, 9½ inch bell, closed F wrap and two independent
-rotors. Use the 0.592 inch stocking from the [Allied 50/50B B220
+sets the 0.562 inch bore, 9½ inch bell, compact (closed) F tubing and two independent
+rotors. Use the 0.592 inch stocking, the thicker end of the inner slide tube, from the [Allied 50/50B B220
 entry](https://www.alliedsupplycorp.com/home/page/tech-tools-widgets)
 and a [1½G cup](https://shop.marshallmusic.com/p-2786-bach-bass-trombone-mouthpiece-1-1-2g.aspx)
-of 27 mm. Transfer the tenor rim OD and mass as placeholders.
+of 27 mm. Use the tenor mouthpiece’s outer rim diameter and mass as estimates.
 The [IfM survey, Table 1](https://www.ifm-zwota.de/leichtb.pdf#page=1)
 gives 2.2–2.6 kg. Assign the midpoint to the assembly excluding mouthpiece.
 The survey does not establish mouthpiece inclusion or model identity.
 
-Retain the same closed length, rear crook, grip and stroke as the B♭ tenor
+Retain the same closed length, rear U-bend, grip and stroke as the B♭ tenor
 below. Estimate the heavier moving assembly by adding the difference in
 tube wall mass to 262 g. With unchanged fittings this adds
 π × 0.25 × (0.592 − 0.578) × 25.4 × (1400 + 53π) × 0.00853 g,
-giving 266 g after rounding. Both paddles use the provisional tenor
+giving 266 g after rounding. Both thumb levers (paddles) use the provisional tenor
 action. The second linkage and loop are schematic. Measured bass travel, slide inertia,
 trigger forces and drag are still missing.
 
@@ -52,10 +55,11 @@ works, but its parameters are borrowed from the horn.
    for 700 mm tubes, 0.25 mm wall and 0.1 mm radial running gap. Use a
    [100 mm stocking](https://www.yamaha.com/en/musical_instrument_guide/trombone/manufacturing/manufacturing003.html)
    0.3 mm larger in diameter than the shaft. [Allied's Slide Tubing Finder](https://www.alliedsupplycorp.com/home/page/tech-tools-widgets)
-   lists 0.578 inch stocking OD for the 42/42B. Add twice the gap and
-   wall to get 15.3812 mm outer OD. Two [reported clear gaps](https://trombonechat.com/viewtopic.php?t=18492)
+   lists an outside diameter of 0.578 inches for the 42/42B stocking,
+   the wider section at the end of the inner tube. Allowing for the gap and
+   wall on each side gives the outer tube a diameter of 15.3812 mm. Two [reported clear gaps](https://trombonechat.com/viewtopic.php?t=18492)
    of 88 and 93 mm for Bach 42 slides give 106 mm center pitch after
-   averaging, adding one OD and rounding. These approximate dimensions
+   averaging, adding one outer tube diameter and rounding. These approximate dimensions
    describe the guide and collision radii. Capsules are solid proxies,
    with self-contact disabled and ideal axial guidance.
 4. [Ekdahl, KTH, printed p. 24](https://www.mech.kth.se/thesis/2001/lic/lic_2001_gitte_ekdahl.pdf#page=30)
@@ -85,7 +89,7 @@ study's 737 g value does not identify the bare moving outer slide.
 Approximate oil shear with two partially wetted cylindrical bearings.
 For [Bach slide oil](https://connselmer.com/accessories/lubricants/bach-synthetic-plus-slide-oil-bso1zsg)
 at 13.5 cSt, assumed 800 kg/m³ and 50% effective coverage, use
-c = 2π × stocking OD × wetted length × dynamic viscosity / radial gap,
+c = 2π × stocking outside diameter × wetted length × dynamic viscosity / radial gap,
 about 0.498 N·s/m. Damping and friction are held fixed through travel
 and orientation. Actual wetting, side loads, misalignment, air pressure,
 rotational play, friction transitions and viscous forces need measurement.

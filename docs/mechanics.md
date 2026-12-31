@@ -2,11 +2,12 @@
 
 Use MuJoCo for scenes where a hand, bow or support touches an instrument. For independent
 instruments driven by applied forces, you can also use the [faster solver](#faster-stepping).
+The [glossary](glossary.md) explains the music terms on this page.
 
 ## Compose a scene
 
 After [installing the Python package](../README.md#get-started), try attaching a free bow to a
-scene with a fixed violin. Removing the violin's root joint holds it in place.
+scene with a fixed violin. Removing the root joint fixes the violin in place. A free root lets the whole instrument translate and rotate.
 
 ```python
 import orchestra_menagerie as om
@@ -24,8 +25,9 @@ with a distinct prefix and keep the instrument free if the robot needs to hold i
 
 - **Time step.** MuJoCo uses the parent scene's settings. Start with the model that needs the
   smallest step. Catalog bowed strings need 1–6.25 µs, brass and woodwinds 125 µs, and keyboards
-  500 µs. Each model's README lists its time step. The [intermediate strings](#choosing-bowed-strings)
-  keep stretch at 200 µs. The [training strings](training_strings.md) run at 1 ms.
+  500 µs. The harp uses 10 µs and percussion uses 6.25 µs.
+  Each model's README lists its time step. The [lighter string models](#choosing-bowed-strings)
+  run at 200 µs and 1 ms.
   Recheck stability after attaching hands or other bodies to the scene.
 - **Contact.** Check [which parts stop a fingertip](contact.md) before reusing a grip.
   Instrument parts with `contype=2` and `conaffinity=1` touch hands, bows and floors with
@@ -43,11 +45,11 @@ the pad must come from the hand model. The [vibrato experiment](vibrato.md) adds
 its own fingertip only for that experiment.
 
 Use the instrument's timestep for the whole scene. Violin uses 1 µs, viola 2.5 µs,
-cello 6.25 µs and double bass 5 µs. When adding a hand to an older scene, look up
-joints by name. The extra axis changes the positions of later joints in the state
-array. For example, `string2_9_along` on the full violin and `string2_5_along` on the
-intermediate violin measure bridgeward displacement at a quarter of the third string's
-length. Strings are numbered from zero, low to high. The sensor finds that point on either grid.
+cello 6.25 µs and double bass 5 µs. Look up joints by name, because their positions in
+the state array depend on the string model. For example, `string2_9_along` on the full
+violin and `string2_5_along` on the intermediate violin measure displacement toward the bridge
+at a quarter of the A string's length. Strings are numbered from zero, low to high.
+`StringSensor` finds that point on either grid.
 
 ```python
 import mujoco as mj
@@ -64,11 +66,15 @@ print(reading.axial_m, reading.bridge_tension_N)
 
 In a combined scene pass the instrument's attachment prefix, for example
 `StringSensor(model, 2, prefix="left/")`. Read geometry and contacts at the same
-instant. For a stopped string pass the measured contact distance from the nut as
+instant. A **stopped** string is one that a finger presses onto the fingerboard. For it, pass the
+measured contact distance from the nut (the ridge at the peg end) as
 `sensor.read(data, stop_m)`. Use the resulting `sound_stop_m` and the measured
 normal force in an [audio finger contact](audio.md#bowed-strings). Omit that
-contact when the string is free. The sensor estimates the change in wave travel
-time due to stretch. It supplies no force and requires no particular hand.
+contact when the string is free.
+
+The **acoustic stop** is the distance from the nut that gives the sound model
+the same wave travel time as the stretched string. It can differ from the physical
+point where the finger touches the string. The sensor applies no force.
 
 ## Faster stepping
 
@@ -102,10 +108,19 @@ change after creating an `Instrument`.
 
 ### Choosing bowed strings
 
-The violin, viola, cello and double bass use the full reference model by default.
-The intermediate grid keeps the longitudinal slides with fewer moving points per string.
+The violin, viola, cello and double bass use the full reference model by default. The lighter
+versions run faster and leave out part of the behavior.
+
+| Strings | Generator option | Time step | String coordinates | Stretch lengthwise | Use for |
+| --- | --- | ---: | ---: | --- | --- |
+| Full | none | 1 to 6.25 µs | 324 | Yes | Reference results, free vibration and plucking |
+| Intermediate | `--intermediate-strings` | 200 µs | 132 | Yes | Pressing, sliding and rolling a finger |
+| [Training](training_strings.md) | `--training-strings` | 1 ms | 16 | No | Fast tests with a finger and a bow |
+| Rigid | `--rigid-strings` | 1 ms | 0 | No | Tasks that do not need the strings to move |
+
+The intermediate strings keep the full model's lengthwise motion with fewer moving points per string.
 Use `python -m orchestra_menagerie.generator --intermediate-strings --out variants`
-to generate all four MJCFs, or add `--model cello` to select one.
+to generate all four MuJoCo XML models, or add `--model cello` to select one.
 
 ```python
 from orchestra_menagerie.mechanics import Instrument, Orchestra
@@ -126,15 +141,8 @@ coordinates and 10,000 steps per 10 ms, usually with 9,999 native solver steps i
 The calibrated [violin fingertip](violin_transfer.md) is specific to the violin.
 The reduced grid and added inertia change rapid transients and free vibration.
 Recompute load indices and the number of rows for `replay` when switching models.
-
-### Upgrading bowed strings
-
-Version 0.1.0 used 216 string coordinates and 6.25 µs steps for all four
-bowed instruments. The extra `along` slides change the state layout. Rebuild both
-native libraries, recreate any saved states, and use joint names and
-`model.opt.timestep` to construct loads. For a transverse-only comparison,
-`xml("violin", longitudinal=False)` still generates the older grid for ordinary
-MuJoCo. For exact replay of a 0.1.0 experiment, keep its original package and models.
+For a full model whose strings do not stretch, use `xml("violin", longitudinal=False)` from
+`orchestra_menagerie.generator`.
 
 ## How it works
 

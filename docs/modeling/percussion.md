@@ -1,5 +1,8 @@
 # Orchestral percussion
 
+This page records where the numbers in the models come from, and the choices we made. You do not
+need it to use the models. The [glossary](../glossary.md#percussion) explains the instrument terms.
+
 Each drumhead, cymbal or bar moves in one direction when struck. Moving the strike point
 on the same surface leaves that motion unchanged. The [sound engine](../audio.md#percussion)
 uses the impact and damping inputs to generate sound. Supply your own stick or mallet.
@@ -37,6 +40,10 @@ decorative features, fastener positions and instrument supports are estimates.
 
 ## Drums
 
+A drumhead vibrates in patterns called modes. The pair (m, n) counts the m straight lines and n
+circles that stay still, and on a drumhead the edge counts as a circle. In the (0,1) mode the whole
+head moves up and down together.
+
 For the film budgets, use [Mylar polyester density](https://www.grafixplastics.com/grafix-plastics/plastic-film-plastic-sheet-faq/mylar_what/mylar_prop/)
 of 1.39 g/cm³ and convert each mil to 0.0254 mm. These are representative
 head constructions. The catalog does not identify the exact films on any
@@ -60,8 +67,8 @@ determine that shape. Air and coatings add no separate inertia here.
   identifies a 14 × 6.5 inch maple shell, ten rods per side and 3.7 kg
   weight. The listing has a truncated diameter in one bullet. Its heading
   and description agree on 14 inches. Use a
-  [10 mil batter](https://remo.com/product/ambassador-coated) and a
-  [3 mil snare side](https://remo.com/product/ambassador-hazy-snare-side).
+  [10 mil upper head (batter)](https://remo.com/product/ambassador-coated) and a
+  [3 mil lower head (snare side)](https://remo.com/product/ambassador-hazy-snare-side).
   [Voigtsberger and Ziegenhals, p. 5](https://www.ifm-zwota.de/snare09.pdf#page=5)
   identify 180 and 330 Hz in-phase and opposed (0,1) motion in a different
   tuning study. A single 4 g moving wire bundle at 290 Hz, Q = 12,
@@ -92,7 +99,7 @@ different uncoupled head tunings, vent and shell vibrations remain unresolved.
 
 ### Snare strainer
 
-The strainer is on by default. It presses the wires against the lower head with 0.5 N. The joints
+The strainer is the lever that holds the snare wires against the drum. It is on by default and presses the wires against the lower head with 0.5 N. The joints
 `wires` and `resonant` have spring references that balance this load, so every joint rests at zero. Switch it off
 to drop the wires 10 mm clear of the head, in a variant or in a compiled model.
 
@@ -105,17 +112,16 @@ model.qpos_spring[model.joint("wires").qposadr[0]] = .01  # m, positive is down
 model.qpos_spring[model.joint("resonant").qposadr[0]] = 0
 ```
 
-Up to version 0.1.0 the wires hung 0.1 mm below the head. The drum had no contact at rest and kept
-the two published frequencies. But soft strokes hardly moved the wires, and after hard ones they stopped within
-some 30 ms. The frequencies still hold with the strainer off, which is how the
-[test](../../tests/test_percussion.py) checks them. With it on, the 4 g of wires ride on a 2.8 g head and change both.
+With the strainer off, the drum has the two published frequencies, and the [test](../../tests/test_percussion.py)
+checks them that way. With it on, the 4 g of wires ride on a 2.8 g head and change both.
 
-The load is an assumption. We dropped a 100 g ball on the head with 20 momenta spread evenly over the 565 blows
-of a robot playing a march, 0.007 to 0.1 N s. `t20` is the time in which the speed of the wires falls by 20 dB.
+The load is an assumption. To choose it, we dropped a 100 g ball on the head with 20 momenta from 0.007 to 0.1 N s,
+the range of strokes in a march. Without any load, wires that hang just below the head hardly move in soft strokes and
+stop within some 30 ms after hard ones. `t20` is the time in which the speed of the wires falls by 20 dB.
 
 | Wires | Peak speed in the softest, middle and hardest stroke | `t20` | On the head |
 | --- | ---: | ---: | --- |
-| 0.1 mm below, as before | 0, 0.09, 0.23 m/s | 26 to 31 ms | Touch it now and then |
+| No load, 0.1 mm below the head | 0, 0.09, 0.23 m/s | 26 to 31 ms | Touch it now and then |
 | **0.5 N** | 0.03, 0.11, 0.25 m/s | 102 to 104 ms | Leave it in the hardest quarter |
 | 2 N | 0.03, 0.11, 0.30 m/s | 102 to 104 ms | Never leave it |
 | Strainer off | 0 m/s | – | Never touch it |
@@ -132,10 +138,10 @@ The flexural input comes from Perrin, Swallowe, Zietlow and Moore, *The normal m
 of cymbals*, Proceedings of the Institute of Acoustics,
 [Figure 4](https://web.archive.org/web/20250429084910/https://www.ioa.org.uk/system/files/proceedings/r_perrin_gm_swallowe_sa_zietlow_tr_moore_the_normal_modes_of_cymbals.pdf#page=3),
 whose low-amplitude interferometry on an 18 inch crash cymbal identified
-a 64 Hz (3,0) mode. A uniform disk trial shape `(r/R)³ cos(3θ)` gives the
+a 64 Hz (3,0) mode, with three still lines and no still circle. A uniform disk trial shape `(r/R)³ cos(3θ)` gives the
 effective mass fraction `1/(8 × 0.82⁶)` at the strike site. The 1 mm
 sheet, 12 mm hole diameter, turned profile and fixed hub reference are
-approximations. The bell and bow share the same normal displacement. The
+approximations. The raised center (bell) and the wide surface around it (bow) share the same normal displacement. The
 hole remains open through the collidable sectors. The model omits stand
 swing, higher modes and the amplitude-dependent transfer between modes.
 
@@ -149,7 +155,7 @@ into the base, with no separate lid or accessories. We interpret f2–c5 as
 MIDI 77 through 108. Each frequency is `442 × 2^((midi − 69)/12)` Hz.
 
 Use [AISI 1095](https://www.azom.com/article.aspx?ArticleID=6561) as the
-material analogue. The 7.85 g/cm³ density and low end of its 190–210 GPa
+substitute material. The 7.85 g/cm³ density and low end of its 190–210 GPa
 elastic modulus range make a pair of adjacent low bars fit the available
 case depth. The alloy and exact bar lengths are unknown. For each
 [free-free Euler–Bernoulli beam](https://euphonics.org/10-3-1-measuring-stiffness-by-beam-vibration/)

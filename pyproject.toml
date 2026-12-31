@@ -10,7 +10,7 @@ readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 authors = [{ name = "Zhengyang Kris Weng" }]
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = ["mujoco>=4.0.1,<5"]
 keywords = ["mujoco", "robotics", "manipulation", "music", "simulation"]
 classifiers = [

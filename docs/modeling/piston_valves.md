@@ -1,5 +1,8 @@
 # Trumpet and tuba
 
+This page records where the numbers in the models come from, and the choices we made. You do not
+need it to use the models. The [glossary](../glossary.md#brass) explains the instrument terms.
+
 The pistons move straight down and springs return them. The trumpet has 16 mm of measured
 travel. The tuba uses an estimated 25.8 mm. Both models combine parts from several sources.
 For tasks that depend on finger force, try the [light and heavy springs](#spring-scenarios).
@@ -58,7 +61,7 @@ for [A0141081 listed for YTR-1335](https://www.soundhouse.co.jp/en/products/deta
 
 **Tuba.** In the [709 × 1176 Yamaha image](https://usa.yamaha.com/files/9EF61E8B83ED4F3C9B494120BB1A7AA0_12073_tcm152-1738693.jpg)
 the buttons lie at (265,417), (229,417), (194,417), (167,423). The playing
-face is at (601,535), bell at (444,87) and bottom bow at v = 1150.
+face is at (601,535), bell at (444,87) and bottom U-bend at v = 1150.
 See also the [Yamaha catalog, p. 36](https://data.yamaha.com/files/download/brochure/5/1401895/W255R6P.pdf#page=37).
 Use 464 pixels for the bell width and 1063 pixels from rim center to bottom
 for the approximate vertical scale. Allow for tilt and perspective.
@@ -67,9 +70,10 @@ for the approximate vertical scale. Allow for tilt and perspective.
     v = 417 − (0.98 Z + 0.20 Y) × 1063/1018
 
 The bell center is X = 205 and the bottom lies about 700 mm below the
-buttons. Use 50 mm bow radius, 22 mm mouthpiece outer radius and 32 mm
+buttons. Use 50 mm U-bend radius, 22 mm mouthpiece outer radius and 32 mm
 case diameter from widths near 105, 46 and 34 pixels. Set the playing
-face near (355,−110,−90) assuming Y = −110. The first three buttons have
+face near (355,−35,−105). The photograph leaves its depth open, so choose Y = −35
+to keep the tube behind the mouthpiece clear of the bell. The first three buttons have
 34 mm pitch. Offset the fourth to (−59,−28,0), assuming depth explains
 its vertical image offset. Use the [25 mm button listed for YBB-321](https://topebandsupplyco.com/products/yamaha-finger-button-tuba-and-sousaphones-lacquer-or-silver-with-or-without-pearl-inlay-25mm).
 Assume 175 mm cases and use an approximate 33 mm stem from the
@@ -79,7 +83,7 @@ Assume 175 mm cases and use an approximate 33 mm stem from the
 [TR-11B4, 16.46 mm](https://usa.yamaha.com/musical-instruments/brass-woodwinds/products/mouthpieces/trumpets/)
 and [BB-67C4, 32.06 mm](https://usa.yamaha.com/musical-instruments/brass-woodwinds/products/mouthpieces/tubas/).
 The 32 contact capsules fit the inner diameter at segment midpoints and
-outer diameter at vertices. Assume outward normals +X on trumpet and −Y
+outer diameter at vertices. The mouthpieces open toward +X on trumpet and +Y
 on tuba. Cup taper, pipe routing and shell inertia remain approximations.
 
 Use 4 mm thick buttons, a 2 mm gap at full stroke for compressed pads
@@ -99,26 +103,22 @@ right, about 0.37 m from the right shoulder, with the first valve under the inde
 [Yamaha's guide](https://www.yamaha.com/en/musical_instrument_guide/tuba/mechanism/) describes top-action tubas. It shows a player
 whose right arm reaches the valves from behind the bell.
 
-Up to version 0.1.0 the mouthpiece opened toward −Y. The model had taken the
-[Yamaha image](https://usa.yamaha.com/files/9EF61E8B83ED4F3C9B494120BB1A7AA0_12073_tcm152-1738693.jpg) for the player's view, but it shows
-the side of the audience: the leadpipe crosses in front of the bell and the back of the cup faces the camera. The player had the bell
-and valves on the left, 0.67 m from the right shoulder.
-
-The cup now sits at (355, −35, −105) mm instead of (355, −110, −90) mm. This keeps the leadpipe clear of the bell and lands 3 pixels from the image.
-The `mouthpiece` site, the rim, the cup and the leadpipe have moved, so change scenes that hold the tuba at the player's mouth.
-Buttons, travel, forces and sound are the same.
+The [Yamaha image](https://usa.yamaha.com/files/9EF61E8B83ED4F3C9B494120BB1A7AA0_12073_tcm152-1738693.jpg) shows the tuba from the
+audience's side. The leadpipe, the tube that carries the mouthpiece, crosses in front of the bell, and the back of the cup faces the camera.
+The cup of the model sits at (355, −35, −105) mm. This keeps the leadpipe clear of the bell and projects within 3 pixels of the cup in the image.
 
 ## Third valve slide
 
-Written D4 and C♯4 use valves 1 and 3 or all three. Their tubes are tuned one by one, so together they are too
-short. In this model the two notes are 30 and 54 cents sharp by tube length. Players push the third slide out with a finger in its ring.
+Trumpet music writes notes two semitones higher than they sound. Written D4 and C♯4, which sound as C4 and B3, use valves 1 and 3
+or all three. Their tubes are tuned one by one, so together they are too short. In this model the two notes are 30 and 54 cents
+(hundredths of a semitone) too high by tube length. Players push the third slide out with a finger in its ring.
 
 The joint `slide` moves the outer part of the third valve's loop toward the bell, from 0 to 35 mm. It stays where it is left.
 
 | Written note | Valves | Slide in | In tune at |
 | --- | --- | ---: | ---: |
-| D4 | 1, 3 | 30 cents sharp | 17 mm |
-| C♯4 | 1, 2, 3 | 54 cents sharp | 32 mm |
+| D4 | 1, 3 | 30 cents too high | 17 mm |
+| C♯4 | 1, 2, 3 | 54 cents too high | 32 mm |
 
 - **Travel.** [A brass teaching text](https://pressbooks.palni.org/brasstechniquesandpedagogy/?p=218) gives roughly 1/3 inch for D4
   and 1/2 inch for C♯4, 8 and 13 mm, and says that the distance varies. The model needs more than twice as much. One reason is that each
@@ -135,7 +135,7 @@ The joint `slide` moves the outer part of the third valve's loop toward the bell
   We assume 1 N of dry friction, about twice the weight of the slide, and 2 N·s/m from the oil. The slide holds with the bell straight up or down and through a trill. MuJoCo
   lets it creep by 25 µm per second when it hangs.
 
-The slide is part of the default model. Pushed in it changes neither forces nor pitch, so we added no switch. It adds one joint after the valves. States recorded with an older trumpet do not fit.
+The slide is part of the default model. Pushed in, it changes neither forces nor pitch. Its joint follows the three valves.
 
 ### Another place for the ring
 

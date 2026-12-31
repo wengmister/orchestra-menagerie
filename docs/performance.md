@@ -53,9 +53,8 @@ python benchmarks/physics.py --ensemble-only --blocks 100 --seconds 3
 python benchmarks/physics.py --ensemble-only --blocks 100 --seconds 3 --intermediate-strings
 ```
 
-The extra axis increases each bowed instrument's string coordinates from
-216 to 324. The violin's stiff axial springs require a step of 1 µs instead of 6.25 µs.
-That raises the number of updates per block from 1,600 to 10,000. Even when
+Each full bowed instrument has 324 string coordinates. The violin's strings are stiff
+along their length and need a step of 1 µs, or 10,000 updates per block. Even when
 9,999 of them use the native solver, the violin alone can exceed the budget.
 
 [Intermediate strings](mechanics.md#choosing-bowed-strings) reduce the grid and
@@ -75,9 +74,9 @@ machine. Other jobs, including CUDA kernel compilation, competed for CPU time.
 | Intermediate | 5.52 and 5.16 ms | 79 and 81 |
 
 The intermediate ensemble stayed under 10 ms on average. Occasional long
-blocks still delayed subsequent ones. In an earlier test changing only the
-violin, the full viola became the slowest player and the group averaged
-9.10 and 9.14 ms. That test had a different background load.
+blocks still delayed subsequent ones. If only the violin is changed, the full viola
+becomes the slowest player. The group then averaged 9.10 and 9.14 ms in a separate
+test under a different background load.
 
 These independent scenes contain no hands, external contacts or audio.
 See the [finger and sound test](violin_transfer.md#real-time-test) for a single violin.

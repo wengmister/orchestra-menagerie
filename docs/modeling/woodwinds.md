@@ -1,39 +1,42 @@
 # Woodwinds
 
+This page records where the numbers in the models come from, and the choices we made. You do not
+need it to use the models. The [glossary](../glossary.md#woodwinds) explains the instrument terms.
+
 The eleven [models](../../README.md#woodwinds) cover the [Philharmonia woodwind list](https://philharmonia.co.uk/resources/instruments/).
-Each instrument has six finger keys and a thumb key.
+Each default instrument has six finger keys and a thumb key.
 The tables give contact locations, key travel and estimated forces. Several instruments
 share the action of a related size. These seven keys cover the
 [plain fingerings](../audio.md#woodwinds) and omit some chromatic fingerings.
-The [full-key variant](../full_keys.md) of five instruments adds the missing keys.
+Five instruments offer [additional keys and linked tone holes](../full_keys.md).
 
 ## Playing surfaces
 
 The main shaft runs along local +X from its head joint. Front fingers press
 in −Z and the left thumb presses in +Z. Positions are in metres, forces in
-newtons and angles in radians in MJCF. The catalog uses mm, g and gram-force.
+newtons and angles in radians in the MuJoCo XML files. The catalog uses mm, g and gram-force.
 
 On the low clarinets and the saxophone the neck curves back past the thumb,
 toward −Z, and the bell opens on the finger side, toward +Z. The saxophone bell
-is turned 30° from the front keys to the player's left. The bocal of the cor
-anglais bends toward −Z as well. The other instruments are laid out flat in the
+is turned 30° from the front keys to the player's left. The bocal, the thin curved tube
+between reed and body, bends toward −Z on the cor anglais (English horn) as well. The other instruments are laid out flat in the
 XY plane, including the bocals of both bassoons.
 
 | Handle | Interpretation |
 | --- | --- |
 | `button0` through `button5` | Left index, middle and ring, then right index, middle and ring. Each site sits on its own `capN`. |
-| `button6` | Rear B touch on the transverse flutes. On the others a rocker opens one register vent. |
+| `button6` | Thumb key for the note B on flute and piccolo. On the others a rocker opens the register vent, a small hole that shifts the instrument to its upper range. |
 | `key0` through `key6` | Positive hinge displacement depresses the touch. The lower limit is released. |
 | `seatN`, `holeN` | Moving pad face center and matching stationary seat center. These coincide at the closed stop. |
 | `thumb`, `grip` | Right support and adjacent shaft reference. The low clarinets and contrabassoon have an `endpin_tip`. |
 | `mouthpiece`, `bore`, `bell` | Reed tip or lip opening, start of the distal flare and center of the open exit. |
 
 These are independent control surfaces. Six fingers plus a register switch
-cannot specify all chromatic, forked and alternate fingerings. Side levers,
-extra cups and bridges on the seven-key models are fixed. See the [contact guide](../contact.md) for solid hardware. A solid touch with an inlay
-stands in for a ring or uncovered hole. The physical aperture of a finger
-seal, paired pads, split G, low extensions, compound octave and whisper
-mechanisms, and elastic pad compression are omitted. The reed or lip plate
+cannot specify every fingering a player uses. Side levers,
+extra cups and bridges on the seven-key models are fixed. See the [contact guide](../contact.md) for solid hardware. A solid touch, the part a finger presses,
+stands in for a ring or uncovered hole. The models leave out holes that a finger
+closes directly, linked pads, extensions to lower notes, and the additional octave and
+whisper keys that open or close small vents. Pads do not compress. The reed or lip plate
 provides a rigid placement reference. [The audio model](../audio.md#woodwinds)
 places its own tone holes, because real keywork moves pads far from the
 fingers. The mesh does not solve airflow.
@@ -63,7 +66,7 @@ sources as follows.
 - [Cor anglais](https://philharmonia.co.uk/resources/instruments/cor-anglais/)
   uses 930 mm. The [Triebert museum record](https://museumvleeshuis.be/sites/vleeshuis/files/Triebert%20English%20horn%20AV.2000.001.072_0.pdf)
   supplies a 5.5 mm minimum joint bore, 18.1 mm at the bell joint and
-  8.7 mm reed tip. This historic donor differs from modern keywork.
+  8.7 mm reed tip. This historical instrument differs from a modern one.
 - [Bass clarinet](https://philharmonia.co.uk/resources/instruments/bass-clarinet/)
   uses 1320 mm. The [Selmer Privilège sheet](https://komora.com/assets/files/certificates_brochures/selmer-paris-clarinet-bass-c-eb-privilege.pdf)
   gives a 23.5 mm upper joint and 2.9 kg for the low E-flat version.
@@ -97,21 +100,22 @@ at 2.4 kg. Accessory, reed and bocal conventions may differ.
 Page numbers refer to the PDF sequence in [Yamaha Specs for Tecs](https://media.rainpos.com/12567/Yamaha_Specs_For_Tecs_rev_4.11.2006.pdf).
 Openings are pad seat to tone-hole edge, measured at the front where
 specified. The catalog takes individual readings or range midpoints.
-Entries below follow the seven-touch order. Transferring a part or
+Entries below follow the order of `button0` to `button6`. Letters such as C, A and G are
+the names of the keys in the manual. Transferring a part or
 a midpoint to a simplified mechanism is a modeling choice.
 
-| Stack | Opening source and selection | Representative pad diameter |
+| Instrument | Opening source and selection | Pad diameter (mm) |
 | --- | --- | --- |
 | Flute | [p. 18](https://media.rainpos.com/12567/Yamaha_Specs_For_Tecs_rev_4.11.2006.pdf#page=18) student C A G-upper F E D B | p. 19, 18.3 |
 | Piccolo | p. 26 same order | p. 3, 8.7 |
 | Oboe and cor anglais | p. 29 YOB-211 B A G F# E-lower D lower octave | Borrow p. 48, 12.7 |
 | B-flat and E-flat clarinet | [p. 34](https://media.rainpos.com/12567/Yamaha_Specs_For_Tecs_rev_4.11.2006.pdf#page=34) substitute the C#/G# opening on the left and A-flat/E-flat on the right, then register. The ring rows lack direct openings. | p. 48, 12.7 and 10.2 |
 | Bass clarinet | p. 49 YCL-230 E/B D/A C/G B-flat/F A/E G/D register | p. 39, 18 |
-| Contrabass clarinet | p. 49 YCL-621/622 C/G linked upper group, A/E linked pair, G/D, lower register | Borrow p. 39 (YCL-221 bass clarinet), 22.2 |
-| Bassoons | p. 31 YFG-812/821 openings 28–30 on wing, 12, 14 and 15 on boot, vent 31 | p. 32, 17.2 and 22 |
-| Alto sax | [pp. 58–59](https://media.rainpos.com/12567/Yamaha_Specs_For_Tecs_rev_4.11.2006.pdf#page=58) YAS-23 B A G F E D body pip | p. 63, 24.4 |
+| Contrabass clarinet | p. 49 YCL-621/622 C/G linked upper group, A/E linked pair, G/D, lower register vent | Borrow p. 39 (YCL-221 bass clarinet), 22.2 |
+| Bassoons | p. 31 YFG-812/821 openings 28–30 on the wing (upper) joint, 12, 14 and 15 on the boot (bottom) joint, vent 31 | p. 32, 17.2 and 22 |
+| Alto sax | [pp. 58–59](https://media.rainpos.com/12567/Yamaha_Specs_For_Tecs_rev_4.11.2006.pdf#page=58) YAS-23 B A G F E D and the small vent on the body (body pip) | p. 63, 24.4 |
 
-The touch diameters use one representative cup per stack, reduced to
+The touch diameters use one representative pad cup per instrument, reduced to
 72% on a register vent. Yamaha's service tolerances differ by instrument.
 For example the flute opening tolerance is +0.5/−0.2 mm and bassoon
 ±0.3 mm. A transferred action has additional unquantified uncertainty.
@@ -130,7 +134,7 @@ include the player's action, so they cannot validate passive spring forces.
 Approximate axial positions come from the same PDF images. Render each
 page with the long side at 920 pixels except p. 5 at 550. Affinely map
 the first two ruler coordinates to the indicated millimetres, read the
-six finger centers and round. Use origin at the start of the main stock.
+six finger centers and round. Use origin at the start of the main tube.
 The omitted proximal lengths are assumed. For E-flat multiply B-flat
 positions from the reed by 489.52/664, then subtract 76 mm and round.
 The remaining folded and extended layouts use estimated hand spacing.
@@ -146,7 +150,7 @@ The remaining folded and extended layouts use estimated hand spacing.
 
 Each cup pivots on a shaft. With arm length a, hole radius h and
 opening g, angular travel is atan(g/(a+h)). Assume h = 76% of pad
-radius and an arm equal to the maximum of 1.42 pad radii, 0.86 stock
+radius and an arm equal to the maximum of 1.42 pad radii, 0.86 tube
 radii and 8.5 mm. At half travel the effective arm is the vertical
 button Jacobian in magnitude. Multiply this by the target force
 (1 gf = 0.00980665 N) and divide by half travel plus preload angle
@@ -157,13 +161,13 @@ table explore preload and damping, with unknown real distributions.
 
 Cup, pearl and stamped arm masses use equivalent sheets and disks with
 assumed densities in kg/m³ of 8600 for metal, 2400 for pearl and 500
-for padding. The residual mass follows the tapered annular stock.
+for padding. The residual mass follows the wall of the tapered tube.
 Three-point Gaussian quadrature integrates its moments, weighting metal,
 maple and dark wood by assumed relative densities 8.5, 0.65 and 1.1.
 Fixed fittings are absorbed into that distribution. The free body budget
 includes all seven actions. Only the final flare has open wall collisions.
 Proximal tube contacts are cylindrical approximations. Bends, bore contour
-between stations, stock walls, key mounts, reed dimensions, rear offsets
+between stations, tube walls, key mounts, reed dimensions, rear offsets
 and guard clearances remain estimates.
 
 [The tests](../../tests/test_woodwinds.py) check path length, mass, open distal wall, actual

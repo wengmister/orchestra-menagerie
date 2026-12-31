@@ -1,8 +1,12 @@
 # French horn and rotary valves
 
+This page records where the numbers in the models come from, and the choices we made. You do not
+need it to use the models. The [glossary](../glossary.md#brass) explains the instrument terms.
+
 The left hand operates three finger levers and a thumb lever. The layout follows a Yamaha YHR-567GDB.
 The [Yamaha specification](https://jp.yamaha.com/musical-instruments/brass-woodwinds/products/frenchhorns/yhr-567gdb/specs.html)
-gives four rod-linked rotors, F/B♭ full double, 12 mm bore and HR-32C4 mouthpiece.
+gives four rod-linked rotors, two complete sets of tubing in F and B♭ (a full double horn), 12 mm bore and
+HR-32C4 mouthpiece.
 The horn defaults to F. Pressing the thumb lever selects B♭. The real change
 lever is [reversible](https://jp.yamaha.com/musical-instruments/brass-woodwinds/products/frenchhorns/yhr-567gdb/).
 The [sound engine](../audio.md#brass) uses the four rotor angles to calculate the sounding tube length.
@@ -11,7 +15,7 @@ The [sound engine](../audio.md#brass) uses the four rotor angles to calculate th
 
 [Kurosawa Wind Ochanomizu's comparison](https://www.kurosawagakki.com/sh_windocha/review/yamaha-hanshoyer-horn.html)
 lists the measuring tools and the measurements in the left column. Use
-2.59 kg total, 308 mm wrap diameter, 309 mm bell and 52 mm lever length.
+2.59 kg total, 308 mm diameter across the coiled tubing (the wrap), 309 mm bell and 52 mm lever length.
 Mouthpiece inclusion in the weighing is unclear. Assign no additional mass.
 The inner rim diameter is [17.48 mm for HR-32C4](https://usa.yamaha.com/musical-instruments/brass-woodwinds/products/mouthpieces/frenchhorns/).
 
@@ -24,7 +28,8 @@ With X right and Y up, project mm to pixels using
 Use about 150 pixels for the mouthpiece outside diameter (24 mm).
 The bell ellipse suggests a tilt of about 12°. Depth, the thumb location,
 branch paths, hook and wrap cross sections are estimates. A 46 px
-reprojection check catches layout and sign errors. It reuses the fit image.
+reprojection check catches layout and sign errors. It uses the same photograph, so it is
+not an independent test.
 
 In [Kurosawa's 800 × 600 lever detail](https://www.kurosawagakki.com/sh_windocha/review/img/yamaha_hanshoyer_furenchihorun/y5.png),
 adjacent pivot centers are about 66 px apart. A 49 px wide pad gives

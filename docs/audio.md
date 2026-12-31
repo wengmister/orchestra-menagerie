@@ -2,6 +2,7 @@
 
 `orchestra_menagerie.audio` generates sound from contacts, joint positions and breath.
 A half-pressed valve can shift the pitch, and a missed key stays silent.
+The [glossary](glossary.md) explains the music terms on this page.
 
 ## Play the trumpet
 
@@ -14,15 +15,16 @@ python -m orchestra_menagerie.build
 python examples/play_trumpet.py trumpet.wav
 ```
 
-To drive the trumpet from Python, send the piston positions, air pressure and lip frequency
-at each simulation step.
+Send piston and slide positions in metres, breath pressure in pascals and lip frequency
+in hertz. Each call below produces 10 ms of audio. For a moving slide, pass its measured
+position as `slide` alongside the three piston positions.
 
 ```python
 from orchestra_menagerie.audio import AcousticInstrument
 
 trumpet = AcousticInstrument("trumpet", radiation="listening")
 for _ in range(100):
-    block = trumpet.step(dt=.01, pressure=3700., lip_hz=308., pistons=(.016, 0., 0.))
+    block = trumpet.step(dt=.01, pressure=3700., lip_hz=308., pistons=(.016, 0., 0.), slide=0.)
 ```
 
 [`examples/play_trumpet.py`](../examples/play_trumpet.py) presses simulated valves with forces and
@@ -38,7 +40,8 @@ recording of every instrument.
 - The number of samples varies when `dt` is not a whole number of samples. It can be zero. Append
   every block.
 - Keep calling `step` after the player stops, to hear the sound decay.
-- `radiation="native"` is the raw simulation. `radiation="listening"` adds a fixed response fitted to
+- `radiation="native"` returns the raw simulation. `radiation="listening"` shapes the
+  sound for playback. [Most responses](#recordings-behind-the-listening-response) are fitted to
   recordings. Neither setting normalizes the level.
 - The sample rate is 48 kHz. Bowed strings also run at 32 to 96 kHz.
 - Invalid input raises `ValueError` and leaves the instrument unchanged.
@@ -51,8 +54,9 @@ All values use SI units.
 ### Bowed strings
 
 `bow_contacts=[BowContact(string, velocity, force, position)]` gives the speed of the hair along the
-bow, its normal force, and the distance from the **bridge**.
-`finger_contacts=[FingerContact(string, position, force)]` gives the distance from the **nut**.
+bow, its normal force, and the distance from the **bridge**, which holds the strings up on the body.
+`finger_contacts=[FingerContact(string, position, force)]` gives the distance from the **nut**,
+the ridge at the peg end of the fingerboard.
 Strings run from 0 (lowest) to 3. Report every contact in every call. A contact that is left out has
 been released.
 
@@ -70,11 +74,12 @@ harmonic. Valves and slide keep their last position when left out.
 | --- | --- |
 | Trumpet | `pistons`, one travel in m per valve, and `slide` of the third valve in m |
 | Tuba | `pistons`, one travel in m per valve |
-| French horn | `rotors`, four angles in rad. The fourth changes sides. |
+| French horn | `rotors`, four angles in rad. The fourth switches between the F and B-flat tubing. |
 | Trombone, bass trombone | `slide` in m, and `rotors` with one or two angles in rad |
 
 The trumpet's `slide` lengthens the tube only while the third valve is down. Read it from the joint `slide`
 of the model. By tube length [written D4 is in tune at 17 mm and C♯4 at 32 mm](modeling/piston_valves.md#third-valve-slide).
+A B-flat trumpet sounds two semitones lower than written, so these notes sound as C4 and B3.
 The lips also pull on the pitch, so set `lip_hz` together with the slide.
 
 ### Woodwinds
@@ -83,12 +88,13 @@ The lips also pull on the pitch, so set `lip_hz` together with the slide.
 `keys` out opens them all. `key_limits` on the instrument gives the closed positions. Flute and piccolo
 also accept `jet_time`, the travel time of the air jet in seconds.
 
-The tone holes are tuned for plain fingerings. Close zero to six front keys from the
-top and hold the thumb key on flutes. They cannot sit under the pads of the mechanical model,
-because the linkages of a real instrument move the pads far from the fingers. Leaking pads and forked
-fingerings follow from the air column and are not tuned. Seven keys cannot play every chromatic note.
+For the seven-key model, close zero to six front keys in order from the top.
+On flute and piccolo, also hold the thumb key. These are the combinations used for tuning.
+The simulated openings in the air column can be far from the visible pads because
+the model simplifies the mechanical linkages. Partial presses and combinations that
+skip a key follow from the air column. Seven keys cannot play every chromatic note.
 Use `full_keys=True` in both the generator and `AcousticInstrument` for the
-[full-key variant](full_keys.md). Supply one angle per entry of `voice.key_names`.
+[full-key variant](full_keys.md). Supply one angle per entry of the instrument's `key_names`.
 
 ### Harp, piano and celesta
 
@@ -97,7 +103,7 @@ Leaving it out plucks the string. A contact with zero displacement damps it.
 
 `key_contacts=[KeyContact(key, rise, velocity)]` gives the height and upward speed of the hammer above
 its rest position. The note sounds when the hammer passes 94% of its travel. Leaving the key out drops
-the damper. On the piano, `sustain` is the angle of `pedal_sustain` in rad. Keys and strings count from
+the damper, the felt that silences the string. On the piano, `sustain` is the angle of `pedal_sustain` in rad. Keys and strings count from
 0 in the bass.
 
 ### Percussion
@@ -107,9 +113,14 @@ with a time offset into the interval. `surface` is the bar of the glockenspiel, 
 `damper_contacts=[DamperContact(force, surface)]` mutes. The snare drum also takes `wire_velocity`,
 the speed of its `wires` joint.
 
-**The level of the snare wires depends on how you pass the blow.** The table gives the share of the power above 1 kHz in
-the first quarter second, with the listening response. The strokes had 0.015 to 0.08 N s and touched the head for 6 to
-8 ms. The wires moved as in the [model](modeling/percussion.md#snare-strainer).
+**The level of the snare wires depends on how you pass the blow.** One `ImpactContact` with the whole momentum
+excites the head more than the same momentum spread over 8 ms, so the head covers the rattle of the wires. If you
+pass each blow once and miss the rattle, multiply `wire_velocity` by 2 to 3. If you pass the force in every physics
+step, the wires already dominate and need no gain.
+
+The table gives the share of the power above 1 kHz in the first quarter second, with the listening response. The
+strokes had 0.015 to 0.08 N s and touched the head for 6 to 8 ms. The wires moved as in the
+[model](modeling/percussion.md#snare-strainer).
 
 | | Share above 1 kHz |
 | --- | ---: |
@@ -118,12 +129,10 @@ the first quarter second, with the listening response. The strokes had 0.015 to 
 | The same with three times the `wire_velocity` | −6 to −2 dB |
 | Force pulse passed in every physics step | −1.0 to −0.2 dB |
 
-A single impulse excites the head more than the same momentum spread over 8 ms, so it covers the wires.
-Passed step by step the head is softer and the wires already dominate. No single gain fits both, so we left it as it was.
-If you pass each blow once and miss the rattle, multiply the speed of the wires by 2 to 3. The recordings are
-[VSCO 2 CE](https://github.com/sgossner/VSCO-2-CE), [Philharmonia](https://philharmonia.co.uk/resources/sound-samples/) and the
-[Dynamic Percussion Dataset](https://zenodo.org/records/3773752) by Elias Nieminen, CC BY 4.0, as measured
-earlier on the research branch. How hard those drums were struck is unknown.
+The recordings come from [VSCO 2 CE](https://github.com/sgossner/VSCO-2-CE),
+[Philharmonia](https://philharmonia.co.uk/resources/sound-samples/) and the
+[Dynamic Percussion Dataset](https://zenodo.org/records/3773752) by Elias Nieminen, CC BY 4.0. How hard those
+drums were struck is unknown.
 
 ## Several players
 
@@ -147,12 +156,13 @@ the ensemble and the audio device. See [performance](performance.md).
 
 ## What is simulated
 
-- **Bowed strings** are four waveguides with stick-slip friction on a shared, moving bridge.
+- **Bowed strings** are four waveguides, delay lines that carry a wave along the string. The bow hair drags
+  each string along until it slips back (stick-slip friction). All four share a moving bridge.
 - **Brass** couples an oscillating lip to the resonances of the tube, then sends the pressure through
-  wall loss, nonlinear steepening and the bell. A valve half way down gives a tube half way between
+  wall loss, the steepening of loud waves and the bell. A valve half way down gives a tube half way between
   the two lengths. Leakage through half-open ports is not modeled.
 - **Woodwinds** couple a jet or reed to an air column shortened by its open holes.
-- **Harp, keyboards and percussion** add up decaying modes, excited by the pluck, hammer or blow.
+- **Harp, keyboards and percussion** add up decaying vibrations of single frequencies (modes), excited by the pluck, hammer or blow.
   Strings do not excite each other.
 
 See [sound validation](validation.md#sound) for the limits of the pitch and tone checks.
@@ -196,7 +206,7 @@ Turning off the separate bow noise did not bring 7 mm level with the recordings.
 bow position of the players are unknown, so this supports a narrow contact without measuring one.
 
 The viola keeps 8 mm, the cello 3 mm and the double bass 7 mm. These were chosen for a steady grip on
-earlier simulated strokes. In 16 viola notes by one player, 2 mm was closer between 1 and 3 kHz on 12.
+the string in simulated strokes. In 16 viola notes by one player, 2 mm was closer between 1 and 3 kHz on 12.
 In 16 double bass notes there was no clear preference. The cello was not measured.
 
 `python benchmarks/bow_tone.py width viola` prints the noise of simulated viola strokes for each width.
@@ -205,7 +215,7 @@ In 16 double bass notes there was no clear preference. The cello was not measure
 
 How hard should a player press? This table counts clean notes among eight, the four open strings and
 the notes five semitones above them. The bow is 30 mm from the bridge and holds its speed and force.
-A clean note slips once per period, stays within 25 cents and keeps its harmonics 18 dB above the noise.
+A clean note slips once per period, stays within 25 cents (a quarter of a semitone) and keeps its harmonics 18 dB above the noise.
 
 | Force | 0.05 m/s | 0.07 | 0.10 | 0.14 | 0.20 | 0.28 | 0.40 | 0.55 | 0.70 |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -234,9 +244,15 @@ table says nothing about attacks. Run `python benchmarks/bow_tone.py sweep` to r
 
 ## Recordings behind the listening response
 
-Playback uses no recorded samples. The response curves use measurements from these collections.
-The violin is the exception. Its response was designed by ear, and recordings only informed the
-[width of the bow contact](#width-of-the-bow-contact).
+Playback uses no recorded samples. Most response curves were fitted to measurements from the
+collections below. There are three exceptions.
+
+- **Violin.** The response was designed by ear. Recordings only informed the
+  [width of the bow contact](#width-of-the-bow-contact).
+- **Contrabass clarinet.** The response is an estimate and was not fitted to recordings.
+- **Glockenspiel.** There is no response curve, so `listening` and `native` sound the same.
+
+These are the collections:
 
 - [TinySOL 4.0](https://zenodo.org/records/3659365) by Carmine-Emanuele Cella, Daniele Ghisi, Vincent
   Lostanlen, Fabien Lévy, Joshua Fineberg and Yan Maresz,

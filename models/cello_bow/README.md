@@ -28,8 +28,8 @@ mass. The stick points along Y and the hair faces −Z.
 ## Sources and limits
 
 The stick and hair do not bend. No measurement of this kind of bow was found,
-so the swing weight is scaled from the violin bow and could be off by about
-15%.
+so the swing weight (moment of inertia) is scaled from the violin bow and
+could be off by about 15%.
 
 See [how the model was built](../../docs/modeling/bowed_strings.md) for dimensions, forces and sources.
 

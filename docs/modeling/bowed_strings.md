@@ -1,12 +1,18 @@
 # Bowed strings and bows
 
+This page records where the numbers in the models come from, and the choices we made. You do not
+need it to use the models. The [glossary](../glossary.md#strings-and-bows) explains the instrument terms.
+
 The violin, viola, cello and double bass combine dimensions from several instruments.
-The table gives the main distances in millimetres. Use the [catalog](../../orchestra_menagerie/catalog.json)
+The table gives the main distances. All lengths in this section are in millimetres. Use the [catalog](../../orchestra_menagerie/catalog.json)
 for the full geometry and the [string data](../../orchestra_menagerie/strings.json) for each string.
 
 [Setup](#setup) · [Bows](#bows) · [String tension and bending](#string-tension-and-bending)
 
 ## Setup
+
+The speaking length is the part of an open string that vibrates, from the nut to the bridge. Action is
+the height of the lowest and highest string above the bridge end of the fingerboard.
 
 | Model | Speaking length | Body | Nut span | Bridge span | Board length | Board widths | Low to high action |
 | --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
@@ -21,7 +27,7 @@ for the full geometry and the [string data](../../orchestra_menagerie/strings.js
 - [William Harris Lee sizing charts](https://whlee.com/news/string-teacher-tips/) supply body and board lengths, first-to-fourth string spacing, board projection, tailpiece length and bridge foot width. The rows used are 4/4 violin, medium viola, 4/4 cello and 3/4 bass. The viola feet span the middle of the 48–50 range. This chart uses 330, 375, 695 and 1060 for speaking length. We adopted the string manufacturer's lengths to keep the tuning model consistent.
 - [V. Richelieu fingerboard specifications](https://www.vrichelieu.com/tips-for-fingerboard-fittings) give width pairs for regular violin, 16-inch viola and bass, and edge heights for all four. Widths were applied over the catalog lengths, shortening the nominal viola and bass boards by 5 and 28. [David Alabaster](https://guitars.davidalabaster.com/cello-specification-pricing/) supplies the cello widths.
 - Action means vertical clearance **from the underside of the string** to the upper surface at the bridge end of the board. Low and high values use the midpoints of [these workshop ranges](https://adbowsllc.com/2019/11/12/checking-over-a-setup-on-a-violin-viola-and-cello/) for violin through cello. [Medium-low bass setup](https://www.theluthier.us/neck-geometry-and-playability) gives 8, 7, 6, 5. Other inner values are linear interpolations.
-- The violin nut clearance of 0.25 uses the low end described in the workshop article. Viola, cello and bass nut clearances are estimates. Violin and viola relief of 0.5 follows the Richelieu specifications. Cello and bass relief are estimates. Crown radii are design choices. No measured bridge template has been digitized.
+- The violin nut clearance of 0.25 uses the low end described in the workshop article. Viola, cello and bass nut clearances are estimates. Relief is the shallow hollow along the board, `scoop_mm` in the catalog. Violin and viola relief of 0.5 follows the Richelieu specifications. Cello and bass relief are estimates. Crown radii are design choices. No measured bridge template has been digitized.
 
 ### Construction and checks
 
@@ -35,10 +41,25 @@ Convex sections follow the body outline. The scroll, pegs and tailpiece have the
 approximates the body's inertia. Its center of mass is estimated. For tasks involving a chin rest,
 endpin or string crossing, check the clearances and support points on the intended instrument.
 
+### Carved body
+
+The visible top is an arched plate with two open, f-shaped sound holes. Through them you see the
+inside of the back. The plate edges are rounded and overhang the sides, and three thin bands draw the
+inlaid border (purfling). On the 356 mm violin the upper ends of the sound holes are
+[42 mm apart](https://www.makingtheviolin.pro/front/marking-and-fluting-the-f-holes/), and their inner
+notches line up with the bridge. The other instruments use the same shape scaled to their own size.
+The colors follow the [Gould violin](https://www.metmuseum.org/art/collection/search/503045) in the
+Metropolitan Museum of Art.
+
+These meshes have no mass and no contact. The simpler body sections described above still stop a finger,
+also over the sound holes. [The plate tests](../../tests/test_carved_plates.py) check that each top is a
+closed surface with two openings and cast rays through both ends and the middle of every sound hole.
+
 ## Bows
 
-Each instrument has its own bow. All four are rigid, with friction on the hair but no rosin law, camber or
-flex. The balance point and swing weight are measured from the frog end of the hair.
+Each instrument has its own bow. All four are rigid, with friction on the hair but no model of rosin, of the
+curve of the stick (camber) or of bending. The balance point and swing weight are measured from the frog end of the hair,
+next to the hand. Swing weight is the moment of inertia about that point.
 
 | Bow | Mass | Balance | Swing weight | Total length | Hair | Head | Frog | Ribbon |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -124,9 +145,9 @@ of the same outside with the round one on MuJoCo 4.0.1.
 
 On MuJoCo 4.2.0 the sharp ribbon also stayed below 6 N in all four cases.
 For example, the first stroke peaked at 0.46 N with sharp edges and 0.42 N with round edges.
-The test checks the force limit, mean load and contact time on both engines.
+The test checks the force limit, mean load and contact time on both MuJoCo versions.
 
-The first three use strings without stretch at 6.25 µs steps. The distributed violin at 1 µs steps lets the E string
+The first three use a violin and viola whose strings do not stretch, at 6.25 µs steps. The catalog violin at 1 µs steps lets the E string
 sink in by 0.12 mm at most, even with 8 N after a 5 mm drop, and gave no knocks with either ribbon. Cello and
 double bass strings are thicker and gave none either. Run `python tests/bow_tilt.py` with the repository root
 and its `tests` folder on `PYTHONPATH` to repeat the comparison.
@@ -155,7 +176,7 @@ The [sound engine](../audio.md#bowed-strings) computes the audible vibration sep
 
 ### String measurements
 
-[Charlotte G. M. Desvages, *Physical Modelling of the Bowed String and Applications to Sound Synthesis*, PhD thesis, University of Edinburgh, 2018, pp. xxix–xxx](https://era.ed.ac.uk/server/api/core/bitstreams/339a88bd-99b0-4a6d-b0f4-3dff86a836b2/content#page=30) compiles estimates and measurements from Pickering, Percival and Guettler. The bass source is an unpublished report. [The data file](../../orchestra_menagerie/strings.json) records the speaking length, linear density, radius and reference tension. These are representative courses from the literature. No commercial string set or individual instrument is claimed.
+[Charlotte G. M. Desvages, *Physical Modelling of the Bowed String and Applications to Sound Synthesis*, PhD thesis, University of Edinburgh, 2018, pp. xxix–xxx](https://era.ed.ac.uk/server/api/core/bitstreams/339a88bd-99b0-4a6d-b0f4-3dff86a836b2/content#page=30) compiles estimates and measurements from Pickering, Percival and Guettler. The bass source is an unpublished report. [The data file](../../orchestra_menagerie/strings.json) records the speaking length, linear density, radius and reference tension. These are representative strings from the literature. No commercial string set or individual instrument is claimed.
 
 The source uses 320, 380, 690 and 1060 mm. The catalog uses [Pirastro's 325, 370, 690 and 1060 mm](https://www.pirastro.com/public_pirastro/pages/en/Vibrating-String-Length/). Retuning a given string to the same fundamental at a different length requires changing the tension. The model preserves linear density and radius and computes tension at the catalog length. Its frequency convention is equal temperament and A4 = 440 Hz.
 
@@ -164,7 +185,7 @@ The source uses 320, 380, 690 and 1060 mm. The catalog uses [Pirastro's 325, 370
 The model includes linear bending. It follows the pinned stiff-string equation in Desvages, §2.1, with both the displacement and bending moment zero at each end. The instrument body is rigid. Frequency, force and stiffness are separate observables.
 
 - For speaking length L in metres, linear density μ in kg/m and open frequency f in Hz, total string mass is μL. The ideal tension-only estimate is T₀ = μ(2Lf)² in newtons.
-- Young's modulus E is in pascals. For a circular core of radius r, flexural rigidity EI = Eπr⁴/4 in N·m². The [data file](../../orchestra_menagerie/strings.json) uses the thesis moduli and its **assumption** that a wound core has half the overall radius. We model the violin E as plain and every other course as wound. Bass E = 200 GPa is an assumed steel value. The construction of these particular courses has not been measured. Changing a core fraction from 0.5 to 1 multiplies EI by 16.
+- Young's modulus E is in pascals. For a circular core of radius r, flexural rigidity EI = Eπr⁴/4 in N·m². The [data file](../../orchestra_menagerie/strings.json) uses the thesis moduli and its **assumption** that a wound core has half the overall radius. We model the violin E as plain and every other string as wound. Bass E = 200 GPa is an assumed steel value. The construction of these particular strings has not been measured. Changing a core fraction from 0.5 to 1 multiplies EI by 16.
 - For a mode n, let q = nπ/L. Then (2πfₙ)² = (Tq² + EI q⁴)/μ. To tune the first mode, set T = T₀ − EI(π/L)². The correction is small but significant to the parameter definition.
 - Under a small transverse point load at x, the tension-only stiffness is TL/[x(L−x)] in N/m. This follows by summing the transverse restoring forces from the two straight sections. See [Zollner, §1.5.1](https://www.gitec-forum-eng.de/wp-content/uploads/2020/08/poteg-1-5-1-deconvolution-dispersion.pdf#page=1). This limiting expression gives 4T/L at midspan and 2.78 times that at 10% of scale.
 - With bending, solve EI y'''' − T y'' = P δ(x−a) with pinned ends. At the load point a, define λ = √(EI/T). The static compliance y(a)/P equals [a(L−a)/L − λ sinh(a/λ) sinh((L−a)/λ) / sinh(L/λ)] / T. [The implementation](../../orchestra_menagerie/generator/strings.py) uses decaying exponentials to avoid overflow. Stiffness is the inverse compliance. The result is valid before board contact.
@@ -216,9 +237,9 @@ span direction. Lengthening the span by Δh adds EA Δh/h to tension. A slack sp
 carries no elastic tension. The small transverse stiffness T/h already comes from
 the change of direction, so the transverse tendons contribute damping only.
 
-For each interior point, two further fixed tendons penalize the difference in adjacent slopes, one per direction. With neighbouring lengths h₁, h₂ and slope difference Δ, the bending energy is EI‖Δ‖²/(h₁+h₂). A localized displacement checks the passive restoring work of both mechanisms for every course and transverse axis. Endpoints have no slope constraint.
+For each interior point, two further fixed tendons penalize the difference in adjacent slopes, one per direction. With neighbouring lengths h₁, h₂ and slope difference Δ, the bending energy is EI‖Δ‖²/(h₁+h₂). A localized displacement checks the passive restoring work of both mechanisms for every string and transverse axis. Endpoints have no slope constraint.
 
-The nodal spacing limits off-node accuracy. For a load at fraction a between two nodes, the linear interpolant underestimates tension-only compliance by h·a(1−a)/T. This error grows relative to the correct value close to an anchor. Bending introduces a further challenge because a grid coarser than λ cannot resolve the neighborhood of a concentrated load. Numerical dispersion can outweigh the physical shift of high partials. A stopped note with a short residual length has fewer effective spans, so the open-string frequency test cannot certify high positions.
+The nodal spacing limits off-node accuracy. For a load at fraction a between two nodes, the linear interpolant underestimates tension-only compliance by h·a(1−a)/T. This error grows relative to the correct value close to an anchor. Bending introduces a further challenge because a grid coarser than λ cannot resolve the neighborhood of a concentrated load. Numerical dispersion can outweigh the physical shift of high partials, the upper frequencies in a note. A stopped note with a short residual length has fewer effective spans, so the open-string frequency test cannot certify high positions.
 
 The mesh uses approximately equal increments of log(u/(1−u)) between 5% and 95%, where u = x/L. The mesh concentrates nodes near the ends. This bounds the estimated relative interpolation error for a tension-only point load in that region to 5.77%. Loads in the first or last 5% can still have much larger errors.
 
@@ -231,7 +252,7 @@ the fast longitudinal motion. The [stability check](../../tests/test_longitudina
 covers small oscillations around a taut string.
 
 Upper partials are flat because the mesh has only 28 spans. On the violin the fundamental is within
-0.3 cents, the fifth harmonic is 43 cents flat and the tenth 144 cents flat. The [audio model](../audio.md)
+0.3 cents (hundredths of a semitone), the fifth harmonic is 43 cents flat and the tenth 144 cents flat. The [audio model](../audio.md)
 solves the strings separately and does not inherit this error.
 
 ### Checks

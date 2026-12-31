@@ -6,8 +6,8 @@ Requires MuJoCo 4.0.1 or later.
   <img src="cello.png" width="500" alt="Cello">
 </p>
 
-Four flexible strings that bend, stop on the fingerboard and touch the bow,
-tuned to C2 G2 D3 A3.
+Four flexible strings that bend, can be pressed onto the fingerboard and touch
+the bow, tuned to C2 G2 D3 A3.
 
 | Mass | Moving coordinates | Time step |
 | --- | --- | --- |
@@ -22,12 +22,12 @@ bare instrument has no support, so it falls until something holds it.
 python -m mujoco.viewer --mjcf scene.xml
 ```
 
-Strings 0 to 3 run from low to high over a 690 mm scale. Sites `string0_nut`
-and `string0_bridge`, and their counterparts on the other strings, mark the
-ends. Each string bends and stretches under contact. Read `string0_14_along`
-for midpoint motion toward the bridge and `string0_span_27` for the last
-span's length. Each string is a flex, so read `contact.flex` rather than
-`contact.geom` on its side of a contact.
+Strings 0 to 3 run from low to high. The vibrating part is 690 mm long. Sites
+`string0_nut` and `string0_bridge`, and their counterparts on the other
+strings, mark its ends. Each string bends and stretches under contact. Read
+joint `string0_14_along` for midpoint motion toward the bridge and tendon
+`string0_span_27` for the last span's length. Each string is a flex, so read
+`contact.flex` rather than `contact.geom` on its side of a contact.
 
 ## Sources and limits
 

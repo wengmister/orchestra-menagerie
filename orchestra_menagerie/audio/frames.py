@@ -41,8 +41,8 @@ class AcousticInstrument:
     """One playing instrument. Keep it alive for the whole performance.
 
     radiation="native" returns the raw simulated sound. "listening" adds a fixed
-    response fitted to recordings of real instruments. Each family documents its
-    own step() arguments. full_keys=True selects the full-key variant of the
+    response, for most instruments fitted to recordings. The glockenspiel has
+    none. Each family documents its own step() arguments. full_keys=True selects the full-key variant of the
     piccolo, flute, oboe, clarinet or bassoon.
     """
 
