@@ -48,7 +48,7 @@ Supply a stick or mallet when simulating a percussion strike.
 | --- | --- | --- |
 | Violin family: string ends from nut to peg and from bridge to tailpiece | Yes | They are strings of 0.3 to 3 mm. The played length has its own contact |
 | Flute with full keys: pad of the low C key | Yes | It would stop the finger on the low C sharp key beside it |
-| Sound hole inlays, edges of bowed instruments, glockenspiel trim and cymbal hoop lines | Yes | The solid parts underneath stop the finger |
+| Plates and edges of bowed instruments, glockenspiel trim and cymbal hoop lines | Yes | The solid parts underneath stop the finger |
 | Piano, celesta and harp decoration | Partly | The fingertip sweep excludes these three models |
 
 `--plain` leaves out the skins and inlays. It keeps every contact.
@@ -77,5 +77,5 @@ A `*` stands for any ending, such as `3`, `_1` or nothing at all.
 | Full-key woodwinds | `pin*`, `chimney*`, `arm*` and `pad*` are solid except `pad11` of the flute |
 
 Some contact shapes are hidden in group 3. They are `body0` to `body8` on the violin family, `bell*` on trumpet,
-tuba and trombones, and `cup_contact` on all brass. On the violin family, `soundhole*`, `nut_end*` and `tail_end*`
+tuba and trombones, and `cup_contact` on all brass. On the violin family, `nut_end*` and `tail_end*`
 are visual parts in group 2 without contact.

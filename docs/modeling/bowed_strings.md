@@ -41,6 +41,20 @@ Convex sections follow the body outline. The scroll, pegs and tailpiece have the
 approximates the body's inertia. Its center of mass is estimated. For tasks involving a chin rest,
 endpin or string crossing, check the clearances and support points on the intended instrument.
 
+### Carved body
+
+The visible top is an arched plate with two open, f-shaped sound holes. Through them you see the
+inside of the back. The plate edges are rounded and overhang the sides, and three thin bands draw the
+inlaid border (purfling). On the 356 mm violin the upper ends of the sound holes are
+[42 mm apart](https://www.makingtheviolin.pro/front/marking-and-fluting-the-f-holes/), and their inner
+notches line up with the bridge. The other instruments use the same shape scaled to their own size.
+The colors follow the [Gould violin](https://www.metmuseum.org/art/collection/search/503045) in the
+Metropolitan Museum of Art.
+
+These meshes have no mass and no contact. The simpler body sections described above still stop a finger,
+also over the sound holes. [The plate tests](../../tests/test_carved_plates.py) check that each top is a
+closed surface with two openings and cast rays through both ends and the middle of every sound hole.
+
 ## Bows
 
 Each instrument has its own bow. All four are rigid, with friction on the hair but no model of rosin, of the

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- The violin, viola, cello and double bass have [carved bodies](docs/modeling/bowed_strings.md#carved-body)
+  with arched plates, open sound holes and smooth edges. Contact shapes, masses, strings and sound stay the same.
+  The visual parts named `soundhole*` are gone.
 - Require Python 3.11, the oldest version that MuJoCo 4 supports.
 - Explain music and project terms in a [glossary](docs/glossary.md) and in the guides.
 - Correct the guides on the direction of the [tuba mouthpiece](docs/modeling/piston_valves.md#direction-of-the-tuba-mouthpiece),
