@@ -106,7 +106,7 @@ Cite the version you used and report your MuJoCo version. See [CITATION.cff](CIT
 @software{weng_orchestra_menagerie,
   author  = {Weng, Zhengyang Kris},
   title   = {{Orchestra Menagerie: Physically Playable Musical Instruments for Robotic Manipulation in MuJoCo}},
-  version = {0.2.0},
+  version = {0.2.1},
   url     = {https://github.com/wengmister/orchestra-menagerie}
 }
 ```

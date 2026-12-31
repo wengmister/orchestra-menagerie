@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.1
 
 - The violin, viola, cello and double bass have [carved bodies](docs/modeling/bowed_strings.md#carved-body)
   with arched plates, open sound holes and smooth edges. Contact shapes, masses, strings and sound stay the same.
